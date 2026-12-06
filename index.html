@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#cbe8ec" />
+  <meta name="theme-color" content="#38a9b5" />
   <meta name="description" content="Click the link to see the competition results" />
   <meta property="og:description" content="Click the link to see the competition results" />
   <meta property="og:type" content="website" />
@@ -11,39 +11,39 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      /* Rich Coastal Teal & Complementary Card Palette */
-      --bg-base: #cbe8ec;
-      --bg-surface: #eaf7f9;
-      --bg-card: #daf0f3;
-      --bg-card-hover: #cde8ec;
-      --border-glass: #9fd1d8;
-      --border-strong: #6cb4be;
-      --hairline-subtle: rgba(7, 37, 43, 0.12);
+      /* Bold Teal Main Canvas (#38a9b5) & High-Contrast Light Complementary Cards */
+      --bg-base: #38a9b5;
+      --bg-surface: #eef9fa;
+      --bg-card: #e1f3f5;
+      --bg-card-hover: #d3ecf0;
+      --border-glass: #9ad1d8;
+      --border-strong: #1f7f8a;
+      --hairline-subtle: rgba(6, 32, 38, 0.13);
 
-      --text-primary: #07252b;
-      --text-secondary: #265159;
-      --text-muted: #46727a;
+      --text-primary: #062026;
+      --text-secondary: #1e4b53;
+      --text-muted: #3d6b73;
 
-      /* Colored Stat Typography Palette (High Contrast on Teal Surfaces) */
+      /* Colored Stat Typography Palette (High Contrast on Light Teal Surfaces) */
       --stat-pts: #0f766e;
       --stat-len: #0369a1;
       --stat-fish: #b45309;
       --stat-big: #c2410c;
 
       --brand-navy: #0369a1;
-      --brand-navy-dark: #07252b;
+      --brand-navy-dark: #062026;
       --brand-cobalt: #0284c7;
       --brand-tint: rgba(15, 118, 110, 0.12);
       --brand-tint-border: rgba(15, 118, 110, 0.30);
 
       /* Distinct Identity Anchor Column Tint */
-      --sticky-bg: #cde8ec;
-      --sticky-bg-hover: #bee0e5;
-      --sticky-border: #82c2cb;
+      --sticky-bg: #d4edf0;
+      --sticky-bg-hover: #c5e5e9;
+      --sticky-border: #76bec7;
 
       /* Subtle Alternating Points-Bracket Shading */
-      --group-tint-alt: #cfe9ed;
-      --group-tint-alt-border: #96cbd3;
+      --group-tint-alt: #d7eff2;
+      --group-tint-alt-border: #8ec9d1;
 
       --accent-emerald: #0f766e;
       --accent-emerald-bg: rgba(15, 118, 110, 0.14);
@@ -53,27 +53,27 @@
 
       /* Zone Colors (Rich Mineral Tones for Daylight Legibility) */
       --zone-red: #b91c1c;
-      --zone-red-bg: rgba(220, 38, 38, 0.12);
-      --zone-red-border: rgba(185, 28, 28, 0.32);
+      --zone-red-bg: rgba(220, 38, 38, 0.13);
+      --zone-red-border: rgba(185, 28, 28, 0.35);
 
       --zone-yellow: #a16207;
-      --zone-yellow-bg: rgba(202, 138, 4, 0.15);
-      --zone-yellow-border: rgba(161, 98, 7, 0.36);
+      --zone-yellow-bg: rgba(202, 138, 4, 0.16);
+      --zone-yellow-border: rgba(161, 98, 7, 0.38);
 
       --zone-green: #15803d;
-      --zone-green-bg: rgba(22, 163, 74, 0.13);
-      --zone-green-border: rgba(21, 128, 61, 0.32);
+      --zone-green-bg: rgba(22, 163, 74, 0.14);
+      --zone-green-border: rgba(21, 128, 61, 0.35);
 
       --zone-blue: #1d4ed8;
-      --zone-blue-bg: rgba(37, 99, 235, 0.12);
-      --zone-blue-border: rgba(29, 78, 216, 0.32);
+      --zone-blue-bg: rgba(37, 99, 235, 0.13);
+      --zone-blue-border: rgba(29, 78, 216, 0.35);
 
       --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-card: 0 4px 16px rgba(7, 37, 43, 0.07), 0 1px 3px rgba(7, 37, 43, 0.06);
-      --shadow-elevated: 0 10px 26px rgba(7, 37, 43, 0.12);
+      --shadow-card: 0 6px 18px rgba(6, 32, 38, 0.14), 0 1px 3px rgba(6, 32, 38, 0.10);
+      --shadow-elevated: 0 12px 28px rgba(6, 32, 38, 0.20);
       --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -93,7 +93,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg-base);
-      background-image: radial-gradient(circle at 50% -8%, rgba(13, 148, 136, 0.18) 0%, transparent 58%);
+      background-image: radial-gradient(circle at 50% -6%, rgba(255, 255, 255, 0.18) 0%, transparent 55%);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
@@ -113,9 +113,9 @@
     .hero-splash-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #f2fbfc 0%, #d8eff3 100%);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--stat-pts);
+      background: linear-gradient(135deg, #f5fcfd 0%, #e0f3f5 100%);
+      border: 1px solid rgba(6, 32, 38, 0.18);
+      border-left: 5px solid #0b5d66;
       color: var(--text-primary);
       border-radius: var(--radius-md);
       padding: 0.62rem 0.88rem;
@@ -161,9 +161,9 @@
       font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      background: rgba(15, 118, 110, 0.12);
+      background: rgba(15, 118, 110, 0.13);
       color: var(--stat-pts);
-      border: 1px solid rgba(15, 118, 110, 0.30);
+      border: 1px solid rgba(15, 118, 110, 0.32);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -205,7 +205,7 @@
       font-size: 0.96rem;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
-      box-shadow: 0 1px 2px rgba(7, 37, 43, 0.06);
+      box-shadow: 0 1px 2px rgba(6, 32, 38, 0.06);
     }
 
     .pts-pill-badge.team-total-pts {
@@ -294,18 +294,18 @@
       display: none;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(7, 37, 43, 0.94);
+      background: rgba(6, 32, 38, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(13, 148, 136, 0.75);
-      color: #eaf7f9;
+      border: 1.5px solid rgba(238, 249, 250, 0.55);
+      color: #eef9fa;
       padding: 0.64rem 1.24rem;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(7, 37, 43, 0.26), 0 3px 8px rgba(7, 37, 43, 0.16);
+      box-shadow: 0 8px 22px rgba(6, 32, 38, 0.32), 0 3px 8px rgba(6, 32, 38, 0.22);
       transition: all var(--transition-fast);
     }
 
@@ -314,10 +314,10 @@
     }
 
     .floating-back-btn:hover {
-      background: #0f766e;
-      border-color: #115e59;
+      background: #0b5d66;
+      border-color: #eef9fa;
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(7, 37, 43, 0.32);
+      box-shadow: 0 12px 26px rgba(6, 32, 38, 0.38);
     }
 
     /* =========================================================================
@@ -330,11 +330,11 @@
     }
 
     .bento-tier-label {
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--text-secondary);
+      color: #051c22;
       margin: 0 0 0.32rem 0.15rem;
     }
 
@@ -351,9 +351,9 @@
     }
 
     .bento-insight-card {
-      background: linear-gradient(145deg, #f3fcfd 0%, #d8eff3 100%);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--stat-pts);
+      background: linear-gradient(145deg, #f6fcfd 0%, #e2f4f6 100%);
+      border: 1px solid rgba(6, 32, 38, 0.18);
+      border-left: 5px solid #0b5d66;
       border-radius: 13px;
       padding: 0.86rem 0.94rem;
       text-align: left;
@@ -368,7 +368,7 @@
 
     .bento-insight-card:hover {
       transform: translateY(-2px);
-      border-color: var(--stat-pts);
+      border-color: #062026;
       box-shadow: var(--shadow-elevated);
     }
 
@@ -399,8 +399,8 @@
 
     .bento-spotlight-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
-      border-top: 3px solid var(--stat-len);
+      border: 1px solid rgba(6, 32, 38, 0.16);
+      border-top: 4px solid var(--stat-len);
       border-radius: 13px;
       padding: 0.82rem 0.92rem;
       text-align: left;
@@ -415,8 +415,8 @@
 
     .bento-spotlight-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
-      border-top-color: var(--stat-pts);
+      border-color: #062026;
+      border-top-color: #0b5d66;
       box-shadow: var(--shadow-elevated);
     }
 
@@ -470,8 +470,8 @@
 
     .bento-compact-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
-      border-top: 3px solid var(--stat-len);
+      border: 1px solid rgba(6, 32, 38, 0.16);
+      border-top: 4px solid var(--stat-len);
       border-radius: 12px;
       padding: 0.74rem 0.8rem;
       text-align: left;
@@ -491,7 +491,7 @@
 
     .bento-compact-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
+      border-color: #062026;
       box-shadow: var(--shadow-elevated);
     }
 
@@ -537,10 +537,10 @@
       transform: translateX(3px);
     }
 
-    /* Elevated Complementary Teal Cards */
+    /* Elevated Light Complementary Cards on #38a9b5 Canvas */
     .glass-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(6, 32, 38, 0.16);
       border-radius: var(--radius-lg);
       padding: 0.85rem 0.9rem;
       box-shadow: var(--shadow-card);
@@ -574,9 +574,9 @@
 
     /* Anchor Band: Top 6-Column Unified KPI Card */
     .kpi-unified-card {
-      background: linear-gradient(180deg, #f3fcfd 0%, #def1f4 100%);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--stat-pts);
+      background: linear-gradient(180deg, #f6fcfd 0%, #e3f4f6 100%);
+      border: 1px solid rgba(6, 32, 38, 0.18);
+      border-top: 4px solid #0b5d66;
       border-radius: var(--radius-lg);
       padding: 0.7rem 0.45rem;
       margin-bottom: 0.95rem;
@@ -635,7 +635,7 @@
     /* Clean Solid-Bar Vertical Chart Strip */
     .rings-strip-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(6, 32, 38, 0.16);
       border-radius: var(--radius-lg);
       padding: 0.9rem 0.7rem;
       box-shadow: var(--shadow-card);
@@ -678,10 +678,10 @@
 
     .session-donut-card.total-hero-card {
       grid-column: 1 / -1;
-      background: linear-gradient(180deg, #f3fcfd 0%, #ddf0f3 100%);
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #f6fcfd 0%, #e1f3f5 100%);
+      border: 1px solid var(--border-glass);
       border-top: 3px solid var(--stat-pts);
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 2px 8px rgba(6, 32, 38, 0.06);
     }
 
     .daily-breakdown-divider {
@@ -701,7 +701,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      background: linear-gradient(90deg, transparent, rgba(6, 32, 38, 0.35), transparent);
     }
 
     .daily-breakdown-divider span {
@@ -709,12 +709,13 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--stat-pts);
+      color: var(--text-primary);
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      padding: 0.2rem 0.8rem;
+      border: 1px solid rgba(6, 32, 38, 0.22);
+      padding: 0.2rem 0.85rem;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(6, 32, 38, 0.08);
     }
 
     .session-donut-card-title {
@@ -751,7 +752,7 @@
     }
 
     .bar-chart-slot {
-      background: var(--bg-surface);
+      background: #f6fcfd;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-sm);
       padding: 0.48rem 0.28rem 0.42rem;
@@ -858,17 +859,21 @@
 
     /* Sleek Section Header for Day 1 (Night) vs. Day 2 (Day) Performance */
     .session-sleek-header {
+      background: var(--bg-surface);
+      border: 1px solid rgba(6, 32, 38, 0.16);
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
       flex-wrap: wrap;
-      padding: 0 0.2rem;
+      padding: 0.55rem 0.85rem;
       margin-bottom: 0.65rem;
+      box-shadow: var(--shadow-card);
     }
 
     .session-sleek-title {
-      font-size: 1.02rem;
+      font-size: 1.0rem;
       font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.01em;
@@ -895,7 +900,7 @@
 
     .sh2h-metric-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(6, 32, 38, 0.16);
       border-radius: var(--radius-lg);
       padding: 0.9rem 0.98rem;
       box-shadow: var(--shadow-card);
@@ -1062,7 +1067,7 @@
       gap: 0.5rem;
       padding: 0.48rem 0.58rem;
       border-radius: var(--radius-md);
-      background: var(--bg-surface);
+      background: #f6fcfd;
       border: 1px solid var(--border-glass);
     }
 
@@ -1109,26 +1114,74 @@
       color: var(--stat-fish);
     }
 
-    /* Zone Winners Panels — Consistent Complementary Teal Surface + Crisp Colored Top Accent */
+    /* =========================================================================
+       ZONE WINNERS PANELS — RESTORED RED, YELLOW, GREEN & BLUE CARD SHADING
+       (With crisp light rows inside so angler text stays effortless to read)
+       ========================================================================= */
     .zone-winner-panel {
       background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(6, 32, 38, 0.18);
       border-radius: var(--radius-lg);
       padding: 0.85rem 0.85rem;
       box-shadow: var(--shadow-card);
     }
 
     .zone-winner-panel[data-zone="Red Zone"] {
-      border-top: 4px solid #dc2626;
+      background: linear-gradient(180deg, #fee2e2 0%, #fef2f2 45%, #fff5f5 100%);
+      border-color: rgba(185, 28, 28, 0.35);
+      border-top: 5px solid #dc2626;
     }
     .zone-winner-panel[data-zone="Yellow Zone"] {
-      border-top: 4px solid #ca8a04;
+      background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 45%, #fefce8 100%);
+      border-color: rgba(161, 98, 7, 0.38);
+      border-top: 5px solid #ca8a04;
     }
     .zone-winner-panel[data-zone="Green Zone"] {
-      border-top: 4px solid #16a34a;
+      background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 45%, #f4fdf7 100%);
+      border-color: rgba(21, 128, 61, 0.35);
+      border-top: 5px solid #16a34a;
     }
     .zone-winner-panel[data-zone="Blue Zone"] {
-      border-top: 4px solid #2563eb;
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #f4f8ff 100%);
+      border-color: rgba(29, 78, 216, 0.35);
+      border-top: 5px solid #2563eb;
+    }
+
+    /* Keep table headers & rows inside tinted zone cards crisp and high-contrast */
+    .zone-winner-panel[data-zone="Red Zone"] thead th {
+      background: #fecaca;
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+    .zone-winner-panel[data-zone="Red Zone"] tbody tr td {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(185, 28, 28, 0.20);
+    }
+
+    .zone-winner-panel[data-zone="Yellow Zone"] thead th {
+      background: #fde68a;
+      border-color: rgba(161, 98, 7, 0.38);
+    }
+    .zone-winner-panel[data-zone="Yellow Zone"] tbody tr td {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(161, 98, 7, 0.22);
+    }
+
+    .zone-winner-panel[data-zone="Green Zone"] thead th {
+      background: #bbf7d0;
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+    .zone-winner-panel[data-zone="Green Zone"] tbody tr td {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(21, 128, 61, 0.20);
+    }
+
+    .zone-winner-panel[data-zone="Blue Zone"] thead th {
+      background: #bfdbfe;
+      border-color: rgba(29, 78, 216, 0.35);
+    }
+    .zone-winner-panel[data-zone="Blue Zone"] tbody tr td {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(29, 78, 216, 0.20);
     }
 
     .zt-lbl-d1 {
@@ -1164,7 +1217,7 @@
       z-index: 32;
       border-top-right-radius: var(--radius-md);
       border-bottom-right-radius: var(--radius-md);
-      background: linear-gradient(90deg, rgba(234, 247, 249, 0) 0%, rgba(13, 148, 136, 0.20) 100%);
+      background: linear-gradient(90deg, rgba(238, 249, 250, 0) 0%, rgba(15, 118, 110, 0.22) 100%);
       transition: opacity 0.2s ease;
     }
 
@@ -1214,7 +1267,7 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      box-shadow: 0 2px 6px rgba(7, 37, 43, 0.11);
+      box-shadow: 0 2px 6px rgba(6, 32, 38, 0.11);
     }
 
     table.two-tier-sticky-table thead tr:nth-child(1) th {
@@ -1229,11 +1282,11 @@
       position: sticky;
       top: 32px;
       z-index: 29;
-      box-shadow: 0 3px 8px rgba(7, 37, 43, 0.11);
+      box-shadow: 0 3px 8px rgba(6, 32, 38, 0.11);
     }
 
     table.card-row-table thead th {
-      background: #bce1e6;
+      background: #c5e6ea;
       color: var(--text-primary);
       font-weight: 800;
       font-size: 0.76rem;
@@ -1348,19 +1401,19 @@
 
     table.two-tier-sticky-table th.group-th.overall-grp {
       color: var(--stat-pts);
-      background: #b1dce2;
+      background: #b9e1e6;
       border-left: 1px solid var(--border-strong);
     }
 
     table.two-tier-sticky-table th.group-th.d1-grp {
       color: var(--accent-indigo);
-      background: #bfd9e8;
+      background: #c4deec;
       border-left: 1px solid var(--border-strong);
     }
 
     table.two-tier-sticky-table th.group-th.d2-grp {
       color: var(--stat-fish);
-      background: #d3e5e2;
+      background: #d7e9e6;
       border-left: 1px solid var(--border-strong);
     }
 
@@ -1368,7 +1421,7 @@
       padding: 0.38rem 0.38rem;
       font-size: 0.74rem;
       text-align: center;
-      background: #cbe6ea;
+      background: #d2ebee;
       color: var(--text-secondary);
     }
 
@@ -1411,11 +1464,11 @@
 
     /* Subtle Identity Anchor Accent */
     table.two-tier-sticky-table thead tr:nth-child(1) th.identity-anchor-hdr {
-      background: #badfe5 !important;
+      background: #c1e4e9 !important;
     }
 
     table.two-tier-sticky-table thead tr:nth-child(2) th.identity-anchor-hdr {
-      background: #c7e6eb !important;
+      background: #cdebee !important;
     }
 
     /* Uppercase 2-Line Wrapped Angler & Team Names */
@@ -1670,7 +1723,7 @@
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
-      background-color: #f4fcfd;
+      background-color: #f6fcfd;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.85rem center;
@@ -1686,12 +1739,12 @@
       outline: none;
       min-width: 245px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(7, 37, 43, 0.07);
+      box-shadow: 0 2px 6px rgba(6, 32, 38, 0.08);
       transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .glass-select option {
-      background: #eaf7f9;
+      background: #eef9fa;
       color: var(--text-primary);
     }
 
@@ -1706,7 +1759,7 @@
     }
 
     .report-empty-prompt {
-      background: linear-gradient(135deg, #f3fcfd 0%, #d8eff3 100%);
+      background: linear-gradient(135deg, #f6fcfd 0%, #e1f3f5 100%);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
       padding: 1.65rem 1.2rem;
@@ -1731,12 +1784,12 @@
        TEAL TRAJECTORY & 3-STAT SUMMARY CARD (ABOVE 5 RING DIAGRAMS)
        ========================================================================= */
     .trajectory-graphic-card {
-      background: linear-gradient(180deg, #f3fcfd 0%, #ddf0f3 100%);
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #f6fcfd 0%, #e2f4f6 100%);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
       padding: 0.88rem 0.98rem;
       margin-bottom: 0.9rem;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 2px 8px rgba(6, 32, 38, 0.06);
       display: flex;
       flex-direction: column;
       gap: 0.62rem;
@@ -2003,7 +2056,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-secondary);
-      background: var(--bg-surface);
+      background: #f6fcfd;
       border: 1px solid var(--border-glass);
       padding: 0.15rem 0.54rem;
       border-radius: 999px;
@@ -2014,7 +2067,7 @@
     /* Opt-In Head-to-Head Comparison */
     .h2h-selector-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(6, 32, 38, 0.16);
       border-radius: var(--radius-lg);
       padding: 0.95rem 1rem;
       box-shadow: var(--shadow-card);
@@ -2040,8 +2093,8 @@
     }
 
     .h2h-matchup-banner {
-      background: linear-gradient(180deg, #f3fcfd 0%, #ddf0f3 100%);
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #f6fcfd 0%, #e1f3f5 100%);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 0.78rem 0.9rem;
       display: flex;
@@ -2136,6 +2189,12 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.72rem;
+    }
+
+    .h2h-cards-grid .sh2h-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      box-shadow: none;
     }
 
     .h2h-cards-grid .sh2h-metric-card:first-child {
@@ -2775,7 +2834,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.44",
+      version: "v3.8.45",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3440,7 +3499,7 @@
       const zoneSlotEl = document.getElementById("zoneNightDaySlot");
       if (zoneSlotEl) {
         zoneSlotEl.innerHTML = `
-          <div class="sh2h-metric-card" style="background: var(--bg-card); box-shadow: none;">
+          <div class="sh2h-metric-card" style="background: var(--bg-card); box-shadow: none; border: 1px solid var(--border-glass);">
             <div class="sh2h-top-row">
               <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
               <span class="sh2h-edge-badge even">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
