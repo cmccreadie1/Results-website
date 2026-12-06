@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f2f4f7" />
+  <meta name="theme-color" content="#eff2f5" />
   <meta name="description" content="Click the link to see the competition results" />
   <meta property="og:description" content="Click the link to see the competition results" />
   <meta property="og:type" content="website" />
@@ -15,10 +15,11 @@
       --bg-base: #eff2f5;
       --bg-surface: rgba(255, 255, 255, 0.80);
       --bg-card: rgba(255, 255, 255, 0.74);
-      --bg-card-hover: rgba(255, 255, 255, 0.94);
-      --glass-highlight: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: rgba(255, 255, 255, 0.96);
+      --glass-highlight: rgba(255, 255, 255, 0.94);
       --border-glass: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(56, 169, 181, 0.42);
+      --border-button: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(56, 169, 181, 0.45);
       --hairline-subtle: rgba(15, 23, 42, 0.07);
 
       --text-primary: #111827;
@@ -74,8 +75,9 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 var(--glass-highlight);
-      --shadow-elevated: 0 14px 32px rgba(15, 23, 42, 0.095), 0 3px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
-      --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-button: 0 6px 18px rgba(15, 23, 42, 0.065), 0 2px 4px rgba(15, 23, 42, 0.055), inset 0 1px 0 #ffffff;
+      --shadow-elevated: 0 14px 32px rgba(15, 23, 42, 0.10), 0 4px 10px rgba(56, 169, 181, 0.10), inset 0 1px 0 #ffffff;
+      --transition-fast: 190ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html {
@@ -95,7 +97,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 6%, rgba(255, 255, 255, 0.90) 0%, transparent 48%),
+        radial-gradient(circle at 15% 6%, rgba(255, 255, 255, 0.92) 0%, transparent 48%),
         radial-gradient(circle at 88% 12%, rgba(226, 232, 240, 0.72) 0%, transparent 50%),
         radial-gradient(circle at 50% 96%, rgba(255, 255, 255, 0.75) 0%, transparent 55%);
       background-attachment: fixed;
@@ -300,10 +302,10 @@
       display: none;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(15, 23, 42, 0.10);
+      border: 1px solid rgba(15, 23, 42, 0.12);
       color: var(--text-primary);
       padding: 0.64rem 1.24rem;
       border-radius: 999px;
@@ -321,18 +323,22 @@
 
     .floating-back-btn:hover {
       background: #ffffff;
-      border-color: rgba(56, 169, 181, 0.50);
+      border-color: rgba(56, 169, 181, 0.55);
       transform: translateY(-2px);
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff;
     }
 
+    .floating-back-btn:active {
+      transform: scale(0.97);
+    }
+
     /* =========================================================================
-       GLASS BENTO HUB NAVIGATION SYSTEM (3-TIER FRONT SPLASH HUB)
+       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (3-TIER FRONT SPLASH HUB)
        ========================================================================= */
     .bento-hub-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.82rem;
     }
 
     .bento-tier-label {
@@ -341,43 +347,76 @@
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--text-secondary);
-      margin: 0 0 0.34rem 0.16rem;
+      margin: 0 0 0.36rem 0.16rem;
     }
 
     .bento-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.66rem;
+      gap: 0.68rem;
     }
 
     .bento-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.64rem;
+      gap: 0.66rem;
+    }
+
+    /* Circular Teal Action Badge inside every front-page button */
+    .hub-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(56, 169, 181, 0.12);
+      border: 1px solid rgba(56, 169, 181, 0.30);
+      color: var(--stat-pts);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .hub-arrow.compact-arrow {
+      width: 24px;
+      height: 24px;
+      font-size: 0.94rem;
     }
 
     .bento-insight-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.86) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--border-button);
+      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
       border-radius: 16px;
-      padding: 0.88rem 0.96rem;
+      padding: 0.9rem 0.98rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.7rem;
-      box-shadow: var(--shadow-card);
+      gap: 0.72rem;
+      box-shadow: var(--shadow-button);
+      user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
     .bento-insight-card:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.96);
-      border-color: rgba(56, 169, 181, 0.45);
+      background: #ffffff;
+      border-color: rgba(56, 169, 181, 0.55);
+      border-bottom-color: rgba(56, 169, 181, 0.65);
       box-shadow: var(--shadow-elevated);
+    }
+
+    .bento-insight-card:active {
+      transform: scale(0.985) translateY(0);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .bento-insight-eyebrow {
@@ -406,34 +445,42 @@
     }
 
     .bento-spotlight-card {
-      background: var(--bg-surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.85) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--border-button);
+      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
       border-radius: 16px;
-      padding: 0.84rem 0.94rem;
+      padding: 0.86rem 0.96rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.52rem;
-      box-shadow: var(--shadow-card);
+      gap: 0.54rem;
+      box-shadow: var(--shadow-button);
+      user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
     .bento-spotlight-card:hover {
       transform: translateY(-2px);
-      background: var(--bg-card-hover);
-      border-color: rgba(56, 169, 181, 0.45);
+      background: #ffffff;
+      border-color: rgba(56, 169, 181, 0.55);
+      border-bottom-color: rgba(56, 169, 181, 0.65);
       box-shadow: var(--shadow-elevated);
+    }
+
+    .bento-spotlight-card:active {
+      transform: scale(0.985) translateY(0);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .bento-spotlight-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .bento-spotlight-title {
@@ -464,46 +511,60 @@
     .bento-live-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.16rem 0.56rem;
+      padding: 0.18rem 0.58rem;
       border-radius: 999px;
       font-size: 0.65rem;
       font-weight: 700;
       background: rgba(56, 169, 181, 0.11);
       color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.26);
+      border: 1px solid rgba(56, 169, 181, 0.28);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .bento-spotlight-card:hover .bento-live-pill {
+      background: rgba(56, 169, 181, 0.16);
+      border-color: rgba(56, 169, 181, 0.45);
     }
 
     .bento-compact-card {
-      background: var(--bg-surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.85) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--border-button);
+      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
       border-radius: 15px;
-      padding: 0.76rem 0.82rem;
+      padding: 0.78rem 0.84rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.48rem;
-      box-shadow: var(--shadow-card);
+      gap: 0.5rem;
+      box-shadow: var(--shadow-button);
+      user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
-    .bento-compact-card.accent-d1 { box-shadow: var(--shadow-card), inset 0 2px 0 rgba(67, 56, 202, 0.40); }
-    .bento-compact-card.accent-d2 { box-shadow: var(--shadow-card), inset 0 2px 0 rgba(180, 83, 9, 0.40); }
-    .bento-compact-card.accent-big { box-shadow: var(--shadow-card), inset 0 2px 0 rgba(194, 65, 12, 0.40); }
-    .bento-compact-card.accent-mystery { box-shadow: var(--shadow-card), inset 0 2px 0 rgba(56, 169, 181, 0.55); }
+    .bento-compact-card.accent-d1 { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(67, 56, 202, 0.45); }
+    .bento-compact-card.accent-d2 { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(180, 83, 9, 0.45); }
+    .bento-compact-card.accent-big { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(194, 65, 12, 0.45); }
+    .bento-compact-card.accent-mystery { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(56, 169, 181, 0.60); }
 
     .bento-compact-card:hover {
       transform: translateY(-2px);
-      background: var(--bg-card-hover);
-      border-color: rgba(56, 169, 181, 0.45);
+      background: #ffffff;
+      border-color: rgba(56, 169, 181, 0.55);
+      border-bottom-color: rgba(56, 169, 181, 0.65);
       box-shadow: var(--shadow-elevated);
+    }
+
+    .bento-compact-card:active {
+      transform: scale(0.982) translateY(0);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .bento-compact-title {
@@ -530,22 +591,22 @@
       font-size: 0.67rem;
       font-weight: 700;
       color: var(--stat-pts);
-      padding-top: 0.34rem;
+      padding-top: 0.38rem;
       border-top: 1px solid var(--hairline-subtle);
     }
 
-    .hub-arrow {
-      font-size: 1.05rem;
-      color: var(--stat-pts);
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: transform var(--transition-fast);
-    }
-
+    /* Interactive Chevron Pill Hover & Tap Response */
     .bento-insight-card:hover .hub-arrow,
     .bento-spotlight-card:hover .hub-arrow,
-    .bento-compact-card:hover .hub-arrow {
-      transform: translateX(3px);
+    .bento-compact-card:hover .hub-arrow,
+    .bento-insight-card:active .hub-arrow,
+    .bento-spotlight-card:active .hub-arrow,
+    .bento-compact-card:active .hub-arrow {
+      background: #38a9b5;
+      border-color: #38a9b5;
+      color: #ffffff;
+      transform: translateX(2px);
+      box-shadow: 0 3px 10px rgba(56, 169, 181, 0.38);
     }
 
     /* Frosted White Glass Cards */
@@ -2332,6 +2393,16 @@
       .bento-compact-title {
         font-size: 0.82rem;
       }
+      .hub-arrow {
+        width: 26px;
+        height: 26px;
+        font-size: 0.96rem;
+      }
+      .hub-arrow.compact-arrow {
+        width: 22px;
+        height: 22px;
+        font-size: 0.88rem;
+      }
 
       /* 4-Zone Night vs Day Compact Row */
       .zone-nd-row {
@@ -2575,7 +2646,7 @@
     </header>
 
     <!-- =========================================================
-         VIEW 0: FRONT SPLASH SCREEN (GLASS 3-TIER BENTO HUB)
+         VIEW 0: FRONT SPLASH SCREEN (CLICKABLE 3-TIER BENTO HUB)
          ========================================================= -->
     <main id="view-home" class="view-section active">
       <div class="bento-hub-stack">
@@ -2589,7 +2660,7 @@
                 <div class="bento-insight-title">Match Overview</div>
                 <div class="bento-insight-sub">Totals, zone charts & Night vs Day breakdown</div>
               </div>
-              <span class="hub-arrow">›</span>
+              <span class="hub-arrow" aria-hidden="true">›</span>
             </button>
 
             <button class="bento-insight-card" data-nav="myreport">
@@ -2598,7 +2669,7 @@
                 <div class="bento-insight-title">My Match Report</div>
                 <div class="bento-insight-sub">Personal trajectory, field rank rings & head-to-head</div>
               </div>
-              <span class="hub-arrow">›</span>
+              <span class="hub-arrow" aria-hidden="true">›</span>
             </button>
           </div>
         </div>
@@ -2613,7 +2684,7 @@
                   <div class="bento-spotlight-title">Individual Leaderboard</div>
                   <div class="bento-spotlight-sub">Full field standings grouped by points, with Day 1 & Day 2 splits</div>
                 </div>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow" aria-hidden="true">›</span>
               </div>
               <div class="bento-spotlight-footer">
                 <span class="bento-live-pill">Full Field Standings</span>
@@ -2626,7 +2697,7 @@
                   <div class="bento-spotlight-title">Team Leaderboard</div>
                   <div class="bento-spotlight-sub">Full 4-angler team standings & individual contributions</div>
                 </div>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow" aria-hidden="true">›</span>
               </div>
               <div class="bento-spotlight-footer">
                 <span class="bento-live-pill">4-Angler Teams</span>
@@ -2646,7 +2717,7 @@
               </div>
               <div class="bento-compact-meta">
                 <span>Night Session</span>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
@@ -2657,7 +2728,7 @@
               </div>
               <div class="bento-compact-meta">
                 <span>Day Session</span>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
@@ -2668,7 +2739,7 @@
               </div>
               <div class="bento-compact-meta">
                 <span>Top 5 Specimens</span>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
@@ -2679,7 +2750,7 @@
               </div>
               <div class="bento-compact-meta">
                 <span>Wildcard Draw</span>
-                <span class="hub-arrow">›</span>
+                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
           </div>
@@ -2868,7 +2939,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.48",
+      version: "v3.8.49",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
