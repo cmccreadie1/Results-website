@@ -1284,6 +1284,7 @@
       z-index: 29;
       box-shadow: 0 3px 8px rgba(6, 32, 38, 0.11);
     }
+    table.two-tier-sticky-table thead tr:nth-child(2) th
 
     table.card-row-table thead th {
       background: #c5e6ea;
@@ -2834,7 +2835,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.45",
+      version: "v3.8.46",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3658,11 +3659,7 @@
           <th colspan="2" class="group-th overall-grp identity-anchor-hdr">Team Overall</th>
           <th colspan="${memberSlots}" class="group-th d1-grp">Individual Angler Contributions (Best → Lowest)</th>
         </tr>
-        <tr>
-          <th class="sub-th team-pos-th identity-anchor-hdr" style="text-align:center;"></th>
-          <th class="sub-th team-name-th left-align identity-anchor-hdr"></th>
-          ${anglerHeaders}
-        </tr>
+       
       `;
 
       let lastTeamPts = null;
