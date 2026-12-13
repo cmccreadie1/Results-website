@@ -318,21 +318,21 @@
     }
 
     /* =========================================================================
-       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (3-TIER FRONT SPLASH HUB)
+       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (3-TIER COMPLEMENTARY SHADING)
        ========================================================================= */
     .bento-hub-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.82rem;
+      gap: 0.88rem;
     }
 
     .bento-tier-label {
-      font-size: 0.67rem;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--text-secondary);
-      margin: 0 0 0.36rem 0.16rem;
+      margin: 0 0 0.38rem 0.18rem;
     }
 
     .bento-grid-2 {
@@ -347,13 +347,13 @@
       gap: 0.66rem;
     }
 
-    /* Circular Teal Action Badge inside every front-page button */
+    /* Circular Action Badge inside every front-page button */
     .hub-arrow {
       width: 28px;
       height: 28px;
       border-radius: 999px;
-      background: rgba(56, 169, 181, 0.12);
-      border: 1px solid rgba(56, 169, 181, 0.30);
+      background: rgba(56, 169, 181, 0.14);
+      border: 1px solid rgba(56, 169, 181, 0.32);
       color: var(--stat-pts);
       display: inline-flex;
       align-items: center;
@@ -372,30 +372,31 @@
       font-size: 0.94rem;
     }
 
+    /* TIER 1: Soft Sea-Teal Shaded Cards (Insights & Personal Performance) */
     .bento-insight-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.86) 100%);
+      background: linear-gradient(155deg, rgba(235, 249, 250, 0.96) 0%, rgba(220, 243, 246, 0.88) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-button);
-      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
+      border: 1px solid rgba(56, 169, 181, 0.30);
+      border-bottom: 2.5px solid rgba(20, 134, 146, 0.35);
       border-radius: 16px;
-      padding: 0.9rem 0.98rem;
+      padding: 0.92rem 1rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.72rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: 0 6px 18px rgba(20, 134, 146, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
     .bento-insight-card:hover {
       transform: translateY(-2px);
-      background: #ffffff;
-      border-color: rgba(56, 169, 181, 0.55);
-      border-bottom-color: rgba(56, 169, 181, 0.65);
+      background: linear-gradient(155deg, rgba(244, 252, 253, 0.99) 0%, rgba(229, 247, 249, 0.95) 100%);
+      border-color: rgba(56, 169, 181, 0.62);
+      border-bottom-color: #148692;
       box-shadow: var(--shadow-elevated);
     }
 
@@ -406,7 +407,7 @@
 
     .bento-insight-eyebrow {
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--stat-pts);
@@ -415,7 +416,7 @@
 
     .bento-insight-title {
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.015em;
       line-height: 1.2;
@@ -423,42 +424,49 @@
 
     .bento-insight-sub {
       font-size: 0.73rem;
-      font-weight: 400;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: #374151;
       margin-top: 0.18rem;
       line-height: 1.32;
     }
 
+    /* TIER 2: Crisp Coastal-Sky / Slate-Blue Shaded Cards (Championship Leaderboards) */
     .bento-spotlight-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.85) 100%);
+      background: linear-gradient(155deg, rgba(238, 245, 253, 0.96) 0%, rgba(224, 236, 250, 0.88) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-button);
-      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
+      border: 1px solid rgba(3, 105, 161, 0.24);
+      border-bottom: 2.5px solid rgba(3, 105, 161, 0.32);
       border-radius: 16px;
-      padding: 0.86rem 0.96rem;
+      padding: 0.88rem 0.98rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.54rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
     .bento-spotlight-card:hover {
       transform: translateY(-2px);
-      background: #ffffff;
-      border-color: rgba(56, 169, 181, 0.55);
-      border-bottom-color: rgba(56, 169, 181, 0.65);
-      box-shadow: var(--shadow-elevated);
+      background: linear-gradient(155deg, rgba(246, 250, 255, 0.99) 0%, rgba(232, 242, 253, 0.95) 100%);
+      border-color: rgba(3, 105, 161, 0.52);
+      border-bottom-color: #0369a1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10), 0 4px 10px rgba(3, 105, 161, 0.12), inset 0 1px 0 #ffffff;
     }
 
     .bento-spotlight-card:active {
       transform: scale(0.985) translateY(0);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-spotlight-card .hub-arrow {
+      background: rgba(3, 105, 161, 0.12);
+      border-color: rgba(3, 105, 161, 0.28);
+      color: var(--stat-len);
     }
 
     .bento-spotlight-top {
@@ -470,7 +478,7 @@
 
     .bento-spotlight-title {
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.01em;
       line-height: 1.2;
@@ -478,8 +486,8 @@
 
     .bento-spotlight-sub {
       font-size: 0.72rem;
-      font-weight: 400;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: #374151;
       margin-top: 0.16rem;
       line-height: 1.32;
     }
@@ -490,7 +498,7 @@
       justify-content: space-between;
       gap: 0.45rem;
       padding-top: 0.44rem;
-      border-top: 1px solid var(--hairline-subtle);
+      border-top: 1px solid rgba(3, 105, 161, 0.12);
     }
 
     .bento-live-pill {
@@ -500,9 +508,9 @@
       border-radius: 999px;
       font-size: 0.65rem;
       font-weight: 700;
-      background: rgba(56, 169, 181, 0.11);
-      color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.28);
+      background: rgba(3, 105, 161, 0.11);
+      color: var(--stat-len);
+      border: 1px solid rgba(3, 105, 161, 0.26);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -511,40 +519,41 @@
     }
 
     .bento-spotlight-card:hover .bento-live-pill {
-      background: rgba(56, 169, 181, 0.16);
-      border-color: rgba(56, 169, 181, 0.45);
+      background: rgba(3, 105, 161, 0.17);
+      border-color: rgba(3, 105, 161, 0.42);
     }
 
+    /* TIER 3: Warm Pearl-Stone Shaded Cards (Sessions & Special Draws) */
     .bento-compact-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.85) 100%);
+      background: linear-gradient(160deg, rgba(251, 249, 245, 0.96) 0%, rgba(243, 239, 232, 0.90) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-button);
-      border-bottom: 2px solid rgba(15, 23, 42, 0.13);
+      border: 1px solid rgba(120, 113, 108, 0.22);
+      border-bottom: 2.5px solid rgba(120, 113, 108, 0.28);
       border-radius: 15px;
-      padding: 0.78rem 0.84rem;
+      padding: 0.8rem 0.86rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.5rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
-    .bento-compact-card.accent-d1 { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(67, 56, 202, 0.45); }
-    .bento-compact-card.accent-d2 { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(180, 83, 9, 0.45); }
-    .bento-compact-card.accent-big { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(194, 65, 12, 0.45); }
-    .bento-compact-card.accent-mystery { box-shadow: var(--shadow-button), inset 0 2.5px 0 rgba(56, 169, 181, 0.60); }
+    .bento-compact-card.accent-d1 { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(67, 56, 202, 0.48); }
+    .bento-compact-card.accent-d2 { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(180, 83, 9, 0.48); }
+    .bento-compact-card.accent-big { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(194, 65, 12, 0.48); }
+    .bento-compact-card.accent-mystery { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(56, 169, 181, 0.62); }
 
     .bento-compact-card:hover {
       transform: translateY(-2px);
-      background: #ffffff;
-      border-color: rgba(56, 169, 181, 0.55);
-      border-bottom-color: rgba(56, 169, 181, 0.65);
-      box-shadow: var(--shadow-elevated);
+      background: linear-gradient(160deg, rgba(255, 253, 250, 0.99) 0%, rgba(248, 244, 237, 0.96) 100%);
+      border-color: rgba(180, 83, 9, 0.42);
+      border-bottom-color: rgba(180, 83, 9, 0.55);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09), inset 0 1px 0 #ffffff;
     }
 
     .bento-compact-card:active {
@@ -554,7 +563,7 @@
 
     .bento-compact-title {
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.01em;
       line-height: 1.22;
@@ -562,8 +571,8 @@
 
     .bento-compact-sub {
       font-size: 0.69rem;
-      font-weight: 400;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: #44403c;
       margin-top: 0.16rem;
       line-height: 1.3;
     }
@@ -575,23 +584,43 @@
       gap: 0.35rem;
       font-size: 0.67rem;
       font-weight: 700;
-      color: var(--stat-pts);
+      color: #78350f;
       padding-top: 0.38rem;
-      border-top: 1px solid var(--hairline-subtle);
+      border-top: 1px solid rgba(120, 113, 108, 0.14);
+    }
+
+    .bento-compact-card .hub-arrow {
+      background: rgba(180, 83, 9, 0.10);
+      border-color: rgba(180, 83, 9, 0.25);
+      color: #9a3412;
     }
 
     /* Interactive Chevron Pill Hover & Tap Response */
     .bento-insight-card:hover .hub-arrow,
-    .bento-spotlight-card:hover .hub-arrow,
-    .bento-compact-card:hover .hub-arrow,
-    .bento-insight-card:active .hub-arrow,
-    .bento-spotlight-card:active .hub-arrow,
-    .bento-compact-card:active .hub-arrow {
-      background: #38a9b5;
-      border-color: #38a9b5;
+    .bento-insight-card:active .hub-arrow {
+      background: #148692;
+      border-color: #148692;
       color: #ffffff;
       transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(56, 169, 181, 0.38);
+      box-shadow: 0 3px 10px rgba(20, 134, 146, 0.36);
+    }
+
+    .bento-spotlight-card:hover .hub-arrow,
+    .bento-spotlight-card:active .hub-arrow {
+      background: #0369a1;
+      border-color: #0369a1;
+      color: #ffffff;
+      transform: translateX(2px);
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.36);
+    }
+
+    .bento-compact-card:hover .hub-arrow,
+    .bento-compact-card:active .hub-arrow {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+      transform: translateX(2px);
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.34);
     }
 
     /* Frosted White Glass Cards */
@@ -954,7 +983,7 @@
     }
 
     /* =========================================================================
-       FROSTED METRIC CARDS
+       STRUCTURED SIDE-BY-SIDE METRIC CARDS (NO OVERLAPPING / COLLIDING DATA)
        ========================================================================= */
     .session-h2h-grid {
       display: grid;
@@ -970,12 +999,12 @@
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 0.9rem 0.98rem;
+      padding: 0.9rem 0.96rem;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.55rem;
+      gap: 0.58rem;
     }
 
     .sh2h-metric-card.full-span-card {
@@ -987,13 +1016,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .sh2h-title {
       font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-secondary);
     }
 
@@ -1024,31 +1054,54 @@
       border: 1px solid rgba(56, 169, 181, 0.28);
     }
 
-    .sh2h-open-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
+    /* Bounded 2-Column Side-by-Side Comparison Boxes */
+    .sh2h-compare-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      align-items: stretch;
     }
 
-    .sh2h-open-side {
+    .sh2h-side-box {
+      background: rgba(248, 250, 252, 0.90);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 0.56rem 0.66rem;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       min-width: 0;
+      box-shadow: inset 0 1px 0 #ffffff;
     }
 
-    .sh2h-open-side.right {
-      text-align: right;
-      align-items: flex-end;
+    .sh2h-side-box.d1-accent {
+      background: linear-gradient(180deg, rgba(245, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0.86) 100%);
+      border-color: rgba(67, 56, 202, 0.18);
+    }
+
+    .sh2h-side-box.d2-accent {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.92) 0%, rgba(255, 255, 255, 0.86) 100%);
+      border-color: rgba(180, 83, 9, 0.18);
+    }
+
+    .sh2h-side-box.dimmed {
+      opacity: 0.82;
+    }
+
+    .sh2h-side-box.dimmed .sh2h-side-val {
+      color: var(--text-secondary);
+      font-weight: 700;
     }
 
     .sh2h-side-lbl {
-      font-size: 0.71rem;
+      font-size: 0.70rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 0.32rem;
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.22rem;
+      line-height: 1.2;
+      word-break: break-word;
     }
 
     .sh2h-dot-d1 {
@@ -1070,25 +1123,22 @@
     }
 
     .sh2h-side-val {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-primary);
-      line-height: 1.18;
+      line-height: 1.22;
       letter-spacing: -0.015em;
       font-variant-numeric: tabular-nums;
-    }
-
-    .sh2h-open-side.dimmed .sh2h-side-val {
-      color: var(--text-secondary);
-      font-weight: 700;
+      word-break: break-word;
     }
 
     .sh2h-side-sub {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
-      line-height: 1.25;
-      margin-top: 0.14rem;
+      line-height: 1.28;
+      margin-top: 0.18rem;
       font-variant-numeric: tabular-nums;
+      word-break: break-word;
     }
 
     .sh2h-split-bar {
@@ -1121,65 +1171,96 @@
       line-height: 1.3;
     }
 
+    /* Structured Zone Breakdown: Night vs. Day Table-Grid */
+    .zone-nd-header-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.48rem;
+      padding: 0 0.35rem 0.25rem;
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
     .zone-nd-list {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      margin-top: 0.15rem;
+      gap: 0.48rem;
+      margin-top: 0.1rem;
     }
 
     .zone-nd-row {
       display: grid;
-      grid-template-columns: 74px 1fr 90px 1fr;
+      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 0.48rem;
+      row-gap: 0.38rem;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.48rem 0.58rem;
+      padding: 0.54rem 0.6rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-glass);
+      box-shadow: inset 0 1px 0 #ffffff;
     }
 
     .zone-nd-name {
-      font-size: 0.82rem;
-      font-weight: 700;
+      grid-row: 1 / span 2;
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 0.36rem;
+      gap: 0.38rem;
+      min-width: 0;
     }
 
     .zone-nd-swatch {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
     .zone-nd-stat {
       display: flex;
-      flex-direction: column;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.32rem 0.52rem;
+      border-radius: 8px;
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
+      min-width: 0;
     }
 
     .zone-nd-stat.d1 {
-      text-align: left;
+      background: rgba(67, 56, 202, 0.055);
+      border: 1px solid rgba(67, 56, 202, 0.14);
     }
 
     .zone-nd-stat.d2 {
-      text-align: right;
+      background: rgba(180, 83, 9, 0.055);
+      border: 1px solid rgba(180, 83, 9, 0.14);
     }
 
     .zone-nd-main {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--stat-len);
+      white-space: nowrap;
     }
 
     .zone-nd-sub {
-      font-size: 0.71rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--stat-fish);
+      white-space: nowrap;
+    }
+
+    .zone-nd-bar-span {
+      grid-column: 2 / 4;
     }
 
     /* =========================================================================
@@ -1857,13 +1938,13 @@
     }
 
     /* =========================================================================
-       FROSTED TRAJECTORY & 3-STAT SUMMARY CARD (ABOVE 5 RING DIAGRAMS)
+       FROSTED TRAJECTORY & 3-STAT SUMMARY CARD (MATCHES OVERVIEW LAYOUT)
        ========================================================================= */
     .trajectory-graphic-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.76) 100%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 0.88rem 0.98rem;
+      padding: 0.88rem 0.96rem;
       margin-bottom: 0.9rem;
       box-shadow: inset 0 1px 0 var(--glass-highlight);
       display: flex;
@@ -1876,11 +1957,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .traj-eyebrow-lbl {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--stat-pts);
@@ -1917,31 +1999,13 @@
       border: 1px solid rgba(3, 105, 161, 0.22);
     }
 
-    .traj-open-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .traj-open-side {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .traj-open-side.right {
-      text-align: right;
-      align-items: flex-end;
-    }
-
     .traj-node-tag {
       font-size: 0.71rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 0.32rem;
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.16rem;
     }
 
     .traj-node-rank {
@@ -1957,16 +2021,16 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
-      line-height: 1.2;
-      margin-top: 2px;
+      line-height: 1.24;
+      margin-top: 3px;
     }
 
     .traj-node-catch {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--stat-len);
-      line-height: 1.2;
-      margin-top: 1px;
+      line-height: 1.24;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2061,16 +2125,16 @@
 
     .gauge-ring-container {
       position: relative;
-      width: 94px;
-      height: 94px;
+      width: 98px;
+      height: 98px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .gauge-svg {
-      width: 94px;
-      height: 94px;
+      width: 98px;
+      height: 98px;
       transform: rotate(-90deg);
     }
 
@@ -2095,21 +2159,23 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      padding: 0 10px;
     }
 
     .gauge-ordinal {
-      font-size: 1.2rem;
+      font-size: 1.14rem;
       font-weight: 800;
       color: var(--text-primary);
-      line-height: 1.1;
+      line-height: 1.08;
       font-variant-numeric: tabular-nums;
     }
 
     .gauge-out-of {
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.64rem;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-top: 2px;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2192,7 +2258,7 @@
 
     .h2h-matchup-eyebrow {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--stat-pts);
@@ -2228,33 +2294,16 @@
       border: 1px solid rgba(56, 169, 181, 0.32);
     }
 
-    .h2h-players-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .h2h-player-col {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .h2h-player-col.right {
-      text-align: right;
-      align-items: flex-end;
-    }
-
     .h2h-player-name {
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       color: var(--text-primary);
       text-transform: uppercase;
-      line-height: 1.2;
+      line-height: 1.22;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      word-break: break-word;
     }
 
     .h2h-player-meta {
@@ -2263,6 +2312,7 @@
       color: var(--text-secondary);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
+      word-break: break-word;
     }
 
     .h2h-cards-grid {
@@ -2389,14 +2439,42 @@
         font-size: 0.88rem;
       }
 
-      /* 4-Zone Night vs Day Compact Row */
-      .zone-nd-row {
-        grid-template-columns: 62px 1fr 64px 1fr;
+      /* Structured Side-by-Side Boxes on Mobile */
+      .sh2h-compare-cols {
+        gap: 0.42rem;
+      }
+      .sh2h-side-box {
+        padding: 0.48rem 0.52rem;
+      }
+      .sh2h-side-val {
+        font-size: 0.96rem;
+      }
+      .sh2h-side-sub {
+        font-size: 0.68rem;
+      }
+
+      /* 4-Zone Night vs Day Compact Row on Mobile */
+      .zone-nd-header-row {
+        grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
         gap: 0.35rem;
-        padding: 0.42rem 0.42rem;
+        padding: 0 0.25rem 0.2rem;
+        font-size: 0.62rem;
+      }
+      .zone-nd-row {
+        grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 0.35rem;
+        row-gap: 0.32rem;
+        padding: 0.46rem 0.44rem;
       }
       .zone-nd-name {
         font-size: 0.78rem;
+        gap: 0.28rem;
+      }
+      .zone-nd-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.08rem;
+        padding: 0.28rem 0.42rem;
       }
       .zone-nd-main {
         font-size: 0.82rem;
@@ -2623,7 +2701,7 @@
     <header class="hero-splash-banner" id="mainSplashHeader">
       <div class="hero-compact-row">
         <h1 class="hero-title" id="matchTitle">SPRA Scottish Shore Championship 2027</h1>
-        <div class="hero-venue" id="matchVenue"> Elliot Beach, Arbroath</div>
+        <div class="hero-venue" id="matchVenue">Arbroath & Elliot Beach</div>
       </div>
     </header>
 
@@ -2921,7 +2999,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.50",
+      version: "v3.8.51",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -2944,6 +3022,19 @@
 
     function shortZone(zoneStr) {
       return (zoneStr || "").replace(" Zone", "").trim();
+    }
+
+    function formatOrdinal(n) {
+      const num = parseInt(n, 10);
+      if (Number.isNaN(num)) return String(n);
+      const mod100 = num % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+      switch (num % 10) {
+        case 1: return `${num}st`;
+        case 2: return `${num}nd`;
+        case 3: return `${num}rd`;
+        default: return `${num}th`;
+      }
     }
 
     function parseNumericCm(val) {
@@ -3534,14 +3625,14 @@
               <span class="sh2h-title">${title}</span>
               ${badgeHtml}
             </div>
-            <div class="sh2h-open-row">
-              <div class="sh2h-open-side ${d2Num > d1Num ? "dimmed" : ""}">
+            <div class="sh2h-compare-cols">
+              <div class="sh2h-side-box d1-accent ${d2Num > d1Num ? "dimmed" : ""}">
                 <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</div>
                 <div class="sh2h-side-val">${d1Main}</div>
                 <div class="sh2h-side-sub">${d1Sub}</div>
               </div>
-              <div class="sh2h-open-side right ${d1Num > d2Num ? "dimmed" : ""}">
-                <div class="sh2h-side-lbl zt-lbl-d2">Day 2 (Day)<span class="sh2h-dot-d2"></span></div>
+              <div class="sh2h-side-box d2-accent ${d1Num > d2Num ? "dimmed" : ""}">
+                <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</div>
                 <div class="sh2h-side-val">${d2Main}</div>
                 <div class="sh2h-side-sub">${d2Sub}</div>
               </div>
@@ -3571,13 +3662,13 @@
               <span class="zone-nd-main">${(z.d1Len / 100).toFixed(2)}m</span>
               <span class="zone-nd-sub">${z.d1Fish} fish</span>
             </div>
-            <div class="sh2h-split-bar" aria-hidden="true">
-              <div class="sh2h-bar-d1" style="width:${d1ZPct}%;"></div>
-              <div class="sh2h-bar-d2" style="width:${d2ZPct}%;"></div>
-            </div>
             <div class="zone-nd-stat d2">
               <span class="zone-nd-main">${(z.d2Len / 100).toFixed(2)}m</span>
               <span class="zone-nd-sub">${z.d2Fish} fish</span>
+            </div>
+            <div class="sh2h-split-bar zone-nd-bar-span" aria-hidden="true">
+              <div class="sh2h-bar-d1" style="width:${d1ZPct}%;"></div>
+              <div class="sh2h-bar-d2" style="width:${d2ZPct}%;"></div>
             </div>
           </div>
         `;
@@ -3590,6 +3681,11 @@
             <div class="sh2h-top-row">
               <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
               <span class="sh2h-edge-badge even">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
+            </div>
+            <div class="zone-nd-header-row" aria-hidden="true">
+              <span>Zone</span>
+              <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</span>
+              <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</span>
             </div>
             <div class="zone-nd-list">
               ${zoneRowsHtml}
@@ -3654,14 +3750,14 @@
             <span class="sh2h-title">Top Individual Catch & Specimen</span>
             ${buildEdgeBadge(d1BestBag.fish, d2BestBag.fish, `Night Top (${d1BestBag.fish})`, `Day Top (${d2BestBag.fish})`)}
           </div>
-          <div class="sh2h-open-row">
-            <div class="sh2h-open-side ${d2BestBag.fish > d1BestBag.fish ? "dimmed" : ""}">
+          <div class="sh2h-compare-cols">
+            <div class="sh2h-side-box d1-accent ${d2BestBag.fish > d1BestBag.fish ? "dimmed" : ""}">
               <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</div>
               <div class="sh2h-side-val"><span class="stat-fish-txt">${d1BestBag.fish} fish</span> — ${d1BestBag.angler}</div>
               <div class="sh2h-side-sub">Longest: <span class="stat-big-txt">${d1SpecText}</span></div>
             </div>
-            <div class="sh2h-open-side right ${d1BestBag.fish > d2BestBag.fish ? "dimmed" : ""}">
-              <div class="sh2h-side-lbl zt-lbl-d2">Day 2 (Day)<span class="sh2h-dot-d2"></span></div>
+            <div class="sh2h-side-box d2-accent ${d1BestBag.fish > d2BestBag.fish ? "dimmed" : ""}">
+              <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</div>
               <div class="sh2h-side-val"><span class="stat-fish-txt">${d2BestBag.fish} fish</span> — ${d2BestBag.angler}</div>
               <div class="sh2h-side-sub">Longest: <span class="stat-big-txt">${d2SpecText}</span></div>
             </div>
@@ -4145,7 +4241,7 @@
           ? Math.round((me.totals.cumulativeLengthCm / myTeamObj.totalLengthCm) * 100)
           : 0;
         teamShareVal = `${lenSharePct}% Team cm`;
-        teamShareSub = `#${myTeamPos} of ${myTeamObj.members.length} in Team`;
+        teamShareSub = `${formatOrdinal(myTeamPos)} of ${myTeamObj.members.length} in Team`;
       }
 
       const anglersBeaten = Math.max(0, fieldSize - me.rank);
@@ -4167,11 +4263,11 @@
             const ptsLead = runnerUp.totals.cumulativePoints - me.totals.cumulativePoints;
             if (ptsLead > 0) {
               marginVal = `+${ptsLead} ${ptsLead === 1 ? "pt" : "pts"} clear`;
-              marginSub = `Ahead of #${runnerUp.rank}`;
+              marginSub = `Ahead of ${formatOrdinal(runnerUp.rank)}`;
             } else {
               const cmLead = Math.max(1, me.totals.cumulativeLengthCm - runnerUp.totals.cumulativeLengthCm);
               marginVal = `+${cmLead}cm clear`;
-              marginSub = `Tiebreak over #${runnerUp.rank}`;
+              marginSub = `Tiebreak over ${formatOrdinal(runnerUp.rank)}`;
             }
           }
         } else {
@@ -4181,16 +4277,16 @@
       } else {
         const anglerAhead = [...anglers].reverse().find(a => a.rank < me.rank);
         const targetPos = anglerAhead ? anglerAhead.rank : (me.rank - 1);
-        marginTitle = `Next Spot (#${targetPos})`;
+        marginTitle = `Next Spot (${formatOrdinal(targetPos)})`;
         if (anglerAhead) {
           const ptsGap = me.totals.cumulativePoints - anglerAhead.totals.cumulativePoints;
           if (ptsGap > 0) {
             marginVal = `${ptsGap} ${ptsGap === 1 ? "pt" : "pts"} behind`;
-            marginSub = `To reach #${targetPos}`;
+            marginSub = `To reach ${formatOrdinal(targetPos)}`;
           } else {
             const cmGap = Math.max(1, anglerAhead.totals.cumulativeLengthCm - me.totals.cumulativeLengthCm);
             marginVal = `${cmGap}cm behind`;
-            marginSub = `Tied pts w/ #${targetPos}`;
+            marginSub = `Tied pts w/ ${formatOrdinal(targetPos)}`;
           }
         }
       }
@@ -4208,18 +4304,18 @@
             <span class="traj-delta-badge ${moveBadgeClass}">${moveBadgeText}</span>
           </div>
 
-          <div class="traj-open-row">
-            <div class="traj-open-side">
+          <div class="sh2h-compare-cols">
+            <div class="sh2h-side-box d1-accent">
               <div class="traj-node-tag zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</div>
-              <div class="traj-node-rank">#${me.d1OverallRank}</div>
-              <div class="traj-node-zone">${shortZone(me.d1.zone)} #${me.d1ZoneStanding.pos} • <span class="stat-pts-txt">${me.d1.zonePoints} pts</span></div>
+              <div class="traj-node-rank">${formatOrdinal(me.d1OverallRank)}</div>
+              <div class="traj-node-zone">${shortZone(me.d1.zone)} ${formatOrdinal(me.d1ZoneStanding.pos)} • <span class="stat-pts-txt">${me.d1.zonePoints} pts</span></div>
               <div class="traj-node-catch">${d1CatchLine}</div>
             </div>
 
-            <div class="traj-open-side right">
-              <div class="traj-node-tag zt-lbl-d2">Final (After Day 2)<span class="sh2h-dot-d2"></span></div>
-              <div class="traj-node-rank">#${me.rank}</div>
-              <div class="traj-node-zone">${shortZone(me.d2.zone)} #${me.d2ZoneStanding.pos} • <span class="stat-pts-txt">${me.d2.zonePoints} pts</span></div>
+            <div class="sh2h-side-box d2-accent">
+              <div class="traj-node-tag zt-lbl-d2"><span class="sh2h-dot-d2"></span>Final (After Day 2)</div>
+              <div class="traj-node-rank">${formatOrdinal(me.rank)}</div>
+              <div class="traj-node-zone">${shortZone(me.d2.zone)} ${formatOrdinal(me.d2ZoneStanding.pos)} • <span class="stat-pts-txt">${me.d2.zonePoints} pts</span></div>
               <div class="traj-node-catch">D2: ${d2CatchLine}</div>
             </div>
           </div>
@@ -4261,7 +4357,7 @@
         ? Math.max(6, Math.round(((fieldSize - me.biggestRank + 1) / fieldSize) * 100))
         : 4;
 
-      const r = 36;
+      const r = 38;
       const c = 2 * Math.PI * r;
 
       function buildMotifCard(topHeading, insideRank, insideSub, actualLabel, bestLabel, pct, color) {
@@ -4270,9 +4366,9 @@
           <div class="gauge-card">
             <div class="gauge-top-heading">${topHeading}</div>
             <div class="gauge-ring-container">
-              <svg class="gauge-svg" viewBox="0 0 94 94">
-                <circle class="gauge-track" cx="47" cy="47" r="${r}"></circle>
-                <circle class="gauge-progress" cx="47" cy="47" r="${r}"
+              <svg class="gauge-svg" viewBox="0 0 98 98">
+                <circle class="gauge-track" cx="49" cy="49" r="${r}"></circle>
+                <circle class="gauge-progress" cx="49" cy="49" r="${r}"
                   stroke="${color}"
                   stroke-dasharray="${c.toFixed(1)}"
                   stroke-dashoffset="${offset.toFixed(1)}"></circle>
@@ -4293,8 +4389,8 @@
       gaugesEl.innerHTML = `
         ${buildMotifCard(
           "Overall Standing",
-          `${me.rank}`,
-          `of ${fieldSize}`,
+          `${formatOrdinal(me.rank)}`,
+          `out of ${fieldSize}`,
           `<span class="stat-pts-txt">${me.totals.cumulativePoints} zone pts</span>`,
           `${fieldBestPts} pts`,
           overallPct,
@@ -4302,8 +4398,8 @@
         )}
         ${buildMotifCard(
           "Total Fish",
-          `${me.fishRank}`,
-          `of ${fieldSize}`,
+          `${formatOrdinal(me.fishRank)}`,
+          `out of ${fieldSize}`,
           `<span class="stat-fish-txt">${me.totals.cumulativeFish} fish</span>`,
           `${fieldBestFish} fish`,
           fishRankPct,
@@ -4311,8 +4407,8 @@
         )}
         ${buildMotifCard(
           "Total Length",
-          `${me.lengthRank}`,
-          `of ${fieldSize}`,
+          `${formatOrdinal(me.lengthRank)}`,
+          `out of ${fieldSize}`,
           `<span class="stat-len-txt">${me.totals.cumulativeLengthCm} cm</span>`,
           `${fieldBestLength} cm`,
           lengthRankPct,
@@ -4320,8 +4416,8 @@
         )}
         ${buildMotifCard(
           "Average Fish Size",
-          me.totals.cumulativeFish > 0 ? `${me.avgSizeRank}` : "—",
-          me.totals.cumulativeFish > 0 ? `of ${fieldSize}` : "No fish",
+          me.totals.cumulativeFish > 0 ? `${formatOrdinal(me.avgSizeRank)}` : "—",
+          me.totals.cumulativeFish > 0 ? `out of ${fieldSize}` : "No fish",
           me.totals.cumulativeFish > 0 ? `<span class="stat-len-txt">${me.avgFishSize.toFixed(1)} cm</span>` : "0.0 cm",
           `${fieldBestAvgSize.toFixed(1)} cm`,
           avgSizeRankPct,
@@ -4329,8 +4425,8 @@
         )}
         ${buildMotifCard(
           "Biggest Fish",
-          me.overallBiggestCm > 0 ? `${me.biggestRank}` : "—",
-          me.overallBiggestCm > 0 ? `of ${fieldSize}` : "No fish",
+          me.overallBiggestCm > 0 ? `${formatOrdinal(me.biggestRank)}` : "—",
+          me.overallBiggestCm > 0 ? `out of ${fieldSize}` : "No fish",
           me.overallBiggestCm > 0 ? `<span class="stat-big-txt">${me.overallBiggestCm} cm</span>` : "0 cm",
           `${fieldBestBiggest} cm`,
           biggestRankPct,
@@ -4364,8 +4460,8 @@
           metricLabel: "Overall Standing",
           meVal: `<span class="stat-pts-txt">${me.totals.cumulativePoints} pts</span>`,
           rivalVal: `<span class="stat-pts-txt">${rival.totals.cumulativePoints} pts</span>`,
-          meSub: `Field Rank #${me.rank}`,
-          rivalSub: `Field Rank #${rival.rank}`,
+          meSub: `Field Rank ${formatOrdinal(me.rank)}`,
+          rivalSub: `Field Rank ${formatOrdinal(rival.rank)}`,
           meNum: me.totals.cumulativePoints,
           rivalNum: rival.totals.cumulativePoints,
           lowerIsBetter: true,
@@ -4375,8 +4471,8 @@
           metricLabel: "Total Fish",
           meVal: `<span class="stat-fish-txt">${me.totals.cumulativeFish} fish</span>`,
           rivalVal: `<span class="stat-fish-txt">${rival.totals.cumulativeFish} fish</span>`,
-          meSub: `Field Rank #${me.fishRank}`,
-          rivalSub: `Field Rank #${rival.fishRank}`,
+          meSub: `Field Rank ${formatOrdinal(me.fishRank)}`,
+          rivalSub: `Field Rank ${formatOrdinal(rival.fishRank)}`,
           meNum: me.totals.cumulativeFish,
           rivalNum: rival.totals.cumulativeFish,
           lowerIsBetter: false,
@@ -4386,8 +4482,8 @@
           metricLabel: "Total Length",
           meVal: `<span class="stat-len-txt">${me.totals.cumulativeLengthCm} cm</span>`,
           rivalVal: `<span class="stat-len-txt">${rival.totals.cumulativeLengthCm} cm</span>`,
-          meSub: `${(me.totals.cumulativeLengthCm / 100).toFixed(2)}m • Rank #${me.lengthRank}`,
-          rivalSub: `${(rival.totals.cumulativeLengthCm / 100).toFixed(2)}m • Rank #${rival.lengthRank}`,
+          meSub: `${(me.totals.cumulativeLengthCm / 100).toFixed(2)}m • Rank ${formatOrdinal(me.lengthRank)}`,
+          rivalSub: `${(rival.totals.cumulativeLengthCm / 100).toFixed(2)}m • Rank ${formatOrdinal(rival.lengthRank)}`,
           meNum: me.totals.cumulativeLengthCm,
           rivalNum: rival.totals.cumulativeLengthCm,
           lowerIsBetter: false,
@@ -4397,8 +4493,8 @@
           metricLabel: "Average Fish Size",
           meVal: me.totals.cumulativeFish > 0 ? `<span class="stat-len-txt">${meAvgRounded.toFixed(1)} cm</span>` : "0.0 cm",
           rivalVal: rival.totals.cumulativeFish > 0 ? `<span class="stat-len-txt">${rivalAvgRounded.toFixed(1)} cm</span>` : "0.0 cm",
-          meSub: me.totals.cumulativeFish > 0 ? `Field Rank #${me.avgSizeRank}` : "No fish",
-          rivalSub: rival.totals.cumulativeFish > 0 ? `Field Rank #${rival.avgSizeRank}` : "No fish",
+          meSub: me.totals.cumulativeFish > 0 ? `Field Rank ${formatOrdinal(me.avgSizeRank)}` : "No fish",
+          rivalSub: rival.totals.cumulativeFish > 0 ? `Field Rank ${formatOrdinal(rival.avgSizeRank)}` : "No fish",
           meNum: meAvgRounded,
           rivalNum: rivalAvgRounded,
           lowerIsBetter: false,
@@ -4408,8 +4504,8 @@
           metricLabel: "Biggest Fish",
           meVal: me.overallBiggestCm > 0 ? `<span class="stat-big-txt">${me.overallBiggestCm} cm</span>` : "—",
           rivalVal: rival.overallBiggestCm > 0 ? `<span class="stat-big-txt">${rival.overallBiggestCm} cm</span>` : "—",
-          meSub: me.overallBiggestCm > 0 ? `Field Rank #${me.biggestRank}` : "No fish",
-          rivalSub: rival.overallBiggestCm > 0 ? `Field Rank #${rival.biggestRank}` : "No fish",
+          meSub: me.overallBiggestCm > 0 ? `Field Rank ${formatOrdinal(me.biggestRank)}` : "No fish",
+          rivalSub: rival.overallBiggestCm > 0 ? `Field Rank ${formatOrdinal(rival.biggestRank)}` : "No fish",
           meNum: me.overallBiggestCm,
           rivalNum: rival.overallBiggestCm,
           lowerIsBetter: false,
@@ -4465,14 +4561,14 @@
               <span class="sh2h-title">${item.metricLabel}</span>
               ${badgeHtml}
             </div>
-            <div class="sh2h-open-row">
-              <div class="sh2h-open-side ${outcome === "lost" ? "dimmed" : ""}">
+            <div class="sh2h-compare-cols">
+              <div class="sh2h-side-box d1-accent ${outcome === "lost" ? "dimmed" : ""}">
                 <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>${me.anglerName}</div>
                 <div class="sh2h-side-val">${item.meVal}</div>
                 <div class="sh2h-side-sub">${item.meSub}</div>
               </div>
-              <div class="sh2h-open-side right ${outcome === "won" ? "dimmed" : ""}">
-                <div class="sh2h-side-lbl zt-lbl-d2">${rival.anglerName}<span class="sh2h-dot-d2"></span></div>
+              <div class="sh2h-side-box d2-accent ${outcome === "won" ? "dimmed" : ""}">
+                <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>${rival.anglerName}</div>
                 <div class="sh2h-side-val">${item.rivalVal}</div>
                 <div class="sh2h-side-sub">${item.rivalSub}</div>
               </div>
@@ -4500,14 +4596,14 @@
               <span class="h2h-matchup-eyebrow">Head-to-Head Series</span>
               <span class="h2h-overall-record-badge ${recordBadgeClass}">${recordSummaryText}</span>
             </div>
-            <div class="h2h-players-row">
-              <div class="h2h-player-col">
+            <div class="sh2h-compare-cols">
+              <div class="sh2h-side-box d1-accent">
                 <div class="h2h-player-name"><span class="sh2h-dot-d1"></span>${me.anglerName}</div>
-                <div class="h2h-player-meta">Pos #${me.rank} • ${me.teamName}</div>
+                <div class="h2h-player-meta">Pos ${formatOrdinal(me.rank)} • ${me.teamName}</div>
               </div>
-              <div class="h2h-player-col right">
-                <div class="h2h-player-name">${rival.anglerName}<span class="sh2h-dot-d2"></span></div>
-                <div class="h2h-player-meta">Pos #${rival.rank} • ${rival.teamName}</div>
+              <div class="sh2h-side-box d2-accent">
+                <div class="h2h-player-name"><span class="sh2h-dot-d2"></span>${rival.anglerName}</div>
+                <div class="h2h-player-meta">Pos ${formatOrdinal(rival.rank)} • ${rival.teamName}</div>
               </div>
             </div>
           </div>
