@@ -318,7 +318,7 @@
     }
 
     /* =========================================================================
-       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (3-TIER COMPLEMENTARY SHADING)
+       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (COOL MARINE SPECTRUM)
        ========================================================================= */
     .bento-hub-stack {
       display: flex;
@@ -523,13 +523,13 @@
       border-color: rgba(3, 105, 161, 0.42);
     }
 
-    /* TIER 3: Warm Pearl-Stone Shaded Cards (Sessions & Special Draws) */
+    /* TIER 3: Cool Frosted Slate-Periwinkle Shaded Cards (Sessions & Special Draws) */
     .bento-compact-card {
-      background: linear-gradient(160deg, rgba(251, 249, 245, 0.96) 0%, rgba(243, 239, 232, 0.90) 100%);
+      background: linear-gradient(160deg, rgba(242, 244, 252, 0.96) 0%, rgba(231, 235, 250, 0.90) 100%);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(120, 113, 108, 0.22);
-      border-bottom: 2.5px solid rgba(120, 113, 108, 0.28);
+      border: 1px solid rgba(67, 56, 202, 0.20);
+      border-bottom: 2.5px solid rgba(67, 56, 202, 0.28);
       border-radius: 15px;
       padding: 0.8rem 0.86rem;
       text-align: left;
@@ -538,22 +538,22 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.5rem;
-      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
     }
 
-    .bento-compact-card.accent-d1 { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(67, 56, 202, 0.48); }
-    .bento-compact-card.accent-d2 { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(180, 83, 9, 0.48); }
-    .bento-compact-card.accent-big { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(194, 65, 12, 0.48); }
-    .bento-compact-card.accent-mystery { box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 2.5px 0 rgba(56, 169, 181, 0.62); }
+    .bento-compact-card.accent-d1 { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(67, 56, 202, 0.45); }
+    .bento-compact-card.accent-d2 { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(2, 132, 199, 0.45); }
+    .bento-compact-card.accent-big { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(79, 70, 229, 0.45); }
+    .bento-compact-card.accent-mystery { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(56, 169, 181, 0.55); }
 
     .bento-compact-card:hover {
       transform: translateY(-2px);
-      background: linear-gradient(160deg, rgba(255, 253, 250, 0.99) 0%, rgba(248, 244, 237, 0.96) 100%);
-      border-color: rgba(180, 83, 9, 0.42);
-      border-bottom-color: rgba(180, 83, 9, 0.55);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09), inset 0 1px 0 #ffffff;
+      background: linear-gradient(160deg, rgba(248, 249, 255, 0.99) 0%, rgba(238, 241, 253, 0.96) 100%);
+      border-color: rgba(67, 56, 202, 0.45);
+      border-bottom-color: #4338ca;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09), 0 4px 10px rgba(67, 56, 202, 0.10), inset 0 1px 0 #ffffff;
     }
 
     .bento-compact-card:active {
@@ -572,7 +572,7 @@
     .bento-compact-sub {
       font-size: 0.69rem;
       font-weight: 500;
-      color: #44403c;
+      color: #374151;
       margin-top: 0.16rem;
       line-height: 1.3;
     }
@@ -584,15 +584,15 @@
       gap: 0.35rem;
       font-size: 0.67rem;
       font-weight: 700;
-      color: #78350f;
+      color: var(--accent-indigo);
       padding-top: 0.38rem;
-      border-top: 1px solid rgba(120, 113, 108, 0.14);
+      border-top: 1px solid rgba(67, 56, 202, 0.12);
     }
 
     .bento-compact-card .hub-arrow {
-      background: rgba(180, 83, 9, 0.10);
-      border-color: rgba(180, 83, 9, 0.25);
-      color: #9a3412;
+      background: rgba(67, 56, 202, 0.10);
+      border-color: rgba(67, 56, 202, 0.24);
+      color: var(--accent-indigo);
     }
 
     /* Interactive Chevron Pill Hover & Tap Response */
@@ -616,11 +616,11 @@
 
     .bento-compact-card:hover .hub-arrow,
     .bento-compact-card:active .hub-arrow {
-      background: #b45309;
-      border-color: #b45309;
+      background: #4338ca;
+      border-color: #4338ca;
       color: #ffffff;
       transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.34);
+      box-shadow: 0 3px 10px rgba(67, 56, 202, 0.34);
     }
 
     /* Frosted White Glass Cards */
@@ -1171,13 +1171,15 @@
       line-height: 1.3;
     }
 
-    /* Structured Zone Breakdown: Night vs. Day Table-Grid */
+    /* =========================================================================
+       FULL-WIDTH SHADED ZONE BREAKDOWN: NIGHT VS. DAY (RECLAIMED WIDTH + EXTRA STATS)
+       ========================================================================= */
     .zone-nd-header-row {
       display: grid;
-      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0.48rem;
-      padding: 0 0.35rem 0.25rem;
-      font-size: 0.67rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      padding: 0 0.25rem 0.2rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -1187,80 +1189,127 @@
     .zone-nd-list {
       display: flex;
       flex-direction: column;
-      gap: 0.48rem;
+      gap: 0.58rem;
       margin-top: 0.1rem;
     }
 
     .zone-nd-row {
-      display: grid;
-      grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      column-gap: 0.48rem;
-      row-gap: 0.38rem;
-      align-items: center;
-      padding: 0.54rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.44rem;
+      padding: 0.62rem 0.68rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-glass);
-      box-shadow: inset 0 1px 0 #ffffff;
+      border-left-width: 4.5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    .zone-nd-name {
-      grid-row: 1 / span 2;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-primary);
+    .zone-nd-row[data-zone="Red Zone"] {
+      background: linear-gradient(135deg, rgba(254, 226, 226, 0.76) 0%, rgba(255, 245, 245, 0.90) 100%);
+      border-color: rgba(220, 38, 38, 0.22);
+      border-left-color: #dc2626;
+    }
+
+    .zone-nd-row[data-zone="Yellow Zone"] {
+      background: linear-gradient(135deg, rgba(254, 249, 195, 0.82) 0%, rgba(255, 253, 235, 0.92) 100%);
+      border-color: rgba(202, 138, 4, 0.24);
+      border-left-color: #ca8a04;
+    }
+
+    .zone-nd-row[data-zone="Green Zone"] {
+      background: linear-gradient(135deg, rgba(220, 252, 231, 0.76) 0%, rgba(244, 253, 247, 0.90) 100%);
+      border-color: rgba(22, 163, 74, 0.22);
+      border-left-color: #16a34a;
+    }
+
+    .zone-nd-row[data-zone="Blue Zone"] {
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.78) 0%, rgba(244, 248, 255, 0.90) 100%);
+      border-color: rgba(37, 99, 235, 0.22);
+      border-left-color: #2563eb;
+    }
+
+    .zone-nd-summary-strip {
       display: flex;
       align-items: center;
-      gap: 0.38rem;
-      min-width: 0;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 0.34rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      font-variant-numeric: tabular-nums;
     }
 
-    .zone-nd-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .zone-nd-combined-totals {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .zone-nd-split-pcts {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+    }
+
+    .zone-nd-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.52rem;
     }
 
     .zone-nd-stat {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.35rem;
-      padding: 0.32rem 0.52rem;
-      border-radius: 8px;
-      line-height: 1.2;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding: 0.44rem 0.56rem;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: inset 0 1px 0 #ffffff;
       font-variant-numeric: tabular-nums;
       min-width: 0;
     }
 
-    .zone-nd-stat.d1 {
-      background: rgba(67, 56, 202, 0.055);
-      border: 1px solid rgba(67, 56, 202, 0.14);
-    }
-
-    .zone-nd-stat.d2 {
-      background: rgba(180, 83, 9, 0.055);
-      border: 1px solid rgba(180, 83, 9, 0.14);
+    .zone-nd-stat-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
 
     .zone-nd-main {
-      font-size: 0.86rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--stat-len);
       white-space: nowrap;
     }
 
     .zone-nd-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       color: var(--stat-fish);
       white-space: nowrap;
     }
 
-    .zone-nd-bar-span {
-      grid-column: 2 / 4;
+    .zone-nd-extra-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-top: 0.2rem;
+      border-top: 1px dashed rgba(15, 23, 42, 0.09);
     }
 
     /* =========================================================================
@@ -2453,34 +2502,37 @@
         font-size: 0.68rem;
       }
 
-      /* 4-Zone Night vs Day Compact Row on Mobile */
+      /* Full-Width Shaded Zone Breakdown on Mobile */
       .zone-nd-header-row {
-        grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
-        gap: 0.35rem;
-        padding: 0 0.25rem 0.2rem;
-        font-size: 0.62rem;
+        gap: 0.42rem;
+        padding: 0 0.18rem 0.18rem;
+        font-size: 0.64rem;
       }
       .zone-nd-row {
-        grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: 0.35rem;
-        row-gap: 0.32rem;
-        padding: 0.46rem 0.44rem;
+        padding: 0.52rem 0.5rem;
+        gap: 0.36rem;
       }
-      .zone-nd-name {
-        font-size: 0.78rem;
-        gap: 0.28rem;
+      .zone-nd-summary-strip {
+        font-size: 0.71rem;
+      }
+      .zone-nd-split-pcts {
+        font-size: 0.65rem;
+        padding: 0.08rem 0.42rem;
+      }
+      .zone-nd-cols {
+        gap: 0.42rem;
       }
       .zone-nd-stat {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.08rem;
-        padding: 0.28rem 0.42rem;
+        padding: 0.38rem 0.44rem;
       }
       .zone-nd-main {
-        font-size: 0.82rem;
+        font-size: 0.88rem;
       }
       .zone-nd-sub {
-        font-size: 0.67rem;
+        font-size: 0.74rem;
+      }
+      .zone-nd-extra-row {
+        font-size: 0.65rem;
       }
 
       /* My Match Report 3-Column Summary Tiles on Mobile */
@@ -2999,7 +3051,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.51",
+      version: "v3.8.52",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3550,6 +3602,18 @@
         const d2Len = d2Rows.reduce((s, a) => s + (a.d2.totalLengthCm || 0), 0);
         const zoneLen = d1Len + d2Len;
 
+        const d1AvgSize = d1Fish > 0 ? (d1Len / d1Fish).toFixed(1) : "0.0";
+        const d2AvgSize = d2Fish > 0 ? (d2Len / d2Fish).toFixed(1) : "0.0";
+
+        const d1Catchers = d1Rows.filter(a => (a.d1.fishCount || 0) > 0).length;
+        const d2Catchers = d2Rows.filter(a => (a.d2.fishCount || 0) > 0).length;
+
+        const d1CatchPct = d1Rows.length > 0 ? Math.round((d1Catchers / d1Rows.length) * 100) : 0;
+        const d2CatchPct = d2Rows.length > 0 ? Math.round((d2Catchers / d2Rows.length) * 100) : 0;
+
+        const d1PerRod = d1Rows.length > 0 ? (d1Fish / d1Rows.length).toFixed(1) : "0.0";
+        const d2PerRod = d2Rows.length > 0 ? (d2Fish / d2Rows.length).toFixed(1) : "0.0";
+
         return {
           zoneName,
           d1Fish,
@@ -3557,7 +3621,13 @@
           zoneFish,
           d1Len,
           d2Len,
-          zoneLen
+          zoneLen,
+          d1AvgSize,
+          d2AvgSize,
+          d1CatchPct,
+          d2CatchPct,
+          d1PerRod,
+          d2PerRod
         };
       });
 
@@ -3648,27 +3718,50 @@
 
       const zoneRowsHtml = zoneStats.map(z => {
         const zTotal = z.d1Len + z.d2Len;
-        const d1ZPct = zTotal > 0 ? Math.max(8, Math.min(92, Math.round((z.d1Len / zTotal) * 100))) : 50;
-        const d2ZPct = 100 - d1ZPct;
-        const swatchColor = MATCH_CONFIG.zoneColors[z.zoneName] || "#38a9b5";
+        const d1RawPct = zTotal > 0 ? Math.round((z.d1Len / zTotal) * 100) : 50;
+        const d2RawPct = 100 - d1RawPct;
+        const d1BarPct = zTotal > 0 ? Math.max(8, Math.min(92, d1RawPct)) : 50;
+        const d2BarPct = 100 - d1BarPct;
 
         return `
-          <div class="zone-nd-row">
-            <div class="zone-nd-name">
-              <span class="zone-nd-swatch" style="background:${swatchColor};"></span>
-              <span>${shortZone(z.zoneName)}</span>
+          <div class="zone-nd-row" data-zone="${z.zoneName}">
+            <div class="zone-nd-summary-strip">
+              <div class="zone-nd-combined-totals">
+                <span>Combined:</span>
+                <span class="stat-len-txt">${(z.zoneLen / 100).toFixed(2)}m</span>
+                <span>•</span>
+                <span class="stat-fish-txt">${z.zoneFish} fish</span>
+              </div>
+              <span class="zone-nd-split-pcts">Night ${d1RawPct}% / Day ${d2RawPct}%</span>
             </div>
-            <div class="zone-nd-stat d1">
-              <span class="zone-nd-main">${(z.d1Len / 100).toFixed(2)}m</span>
-              <span class="zone-nd-sub">${z.d1Fish} fish</span>
+
+            <div class="zone-nd-cols">
+              <div class="zone-nd-stat">
+                <div class="zone-nd-stat-top">
+                  <span class="zone-nd-main">${(z.d1Len / 100).toFixed(2)}m</span>
+                  <span class="zone-nd-sub">${z.d1Fish} fish</span>
+                </div>
+                <div class="zone-nd-extra-row">
+                  <span>Avg ${z.d1AvgSize}cm</span>
+                  <span>${z.d1CatchPct}% (${z.d1PerRod}/rod)</span>
+                </div>
+              </div>
+
+              <div class="zone-nd-stat">
+                <div class="zone-nd-stat-top">
+                  <span class="zone-nd-main">${(z.d2Len / 100).toFixed(2)}m</span>
+                  <span class="zone-nd-sub">${z.d2Fish} fish</span>
+                </div>
+                <div class="zone-nd-extra-row">
+                  <span>Avg ${z.d2AvgSize}cm</span>
+                  <span>${z.d2CatchPct}% (${z.d2PerRod}/rod)</span>
+                </div>
+              </div>
             </div>
-            <div class="zone-nd-stat d2">
-              <span class="zone-nd-main">${(z.d2Len / 100).toFixed(2)}m</span>
-              <span class="zone-nd-sub">${z.d2Fish} fish</span>
-            </div>
-            <div class="sh2h-split-bar zone-nd-bar-span" aria-hidden="true">
-              <div class="sh2h-bar-d1" style="width:${d1ZPct}%;"></div>
-              <div class="sh2h-bar-d2" style="width:${d2ZPct}%;"></div>
+
+            <div class="sh2h-split-bar" aria-hidden="true">
+              <div class="sh2h-bar-d1" style="width:${d1BarPct}%;"></div>
+              <div class="sh2h-bar-d2" style="width:${d2BarPct}%;"></div>
             </div>
           </div>
         `;
@@ -3683,7 +3776,6 @@
               <span class="sh2h-edge-badge even">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
             </div>
             <div class="zone-nd-header-row" aria-hidden="true">
-              <span>Zone</span>
               <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</span>
               <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</span>
             </div>
