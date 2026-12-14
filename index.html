@@ -11,33 +11,44 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      /* Mushroom / Material You Soft Alabaster & Pure-White Card System */
+      /* Home Assistant / Mushroom Minimalist Palette: Charcoal, White, Neutral Grey & Burnt Orange */
       --bg-base: #f4f6f8;
       --bg-surface: #ffffff;
       --bg-card: #ffffff;
-      --bg-card-subtle: #f8fafc;
+      --bg-card-subtle: #f3f4f6;
       --bg-card-hover: #ffffff;
       --glass-highlight: rgba(255, 255, 255, 1);
-      --border-glass: rgba(15, 23, 42, 0.055);
-      --border-button: rgba(15, 23, 42, 0.06);
-      --border-strong: rgba(20, 134, 146, 0.35);
-      --hairline-subtle: rgba(15, 23, 42, 0.06);
+      --border-glass: rgba(15, 23, 42, 0.06);
+      --border-button: rgba(15, 23, 42, 0.05);
+      --border-strong: rgba(200, 109, 31, 0.42);
+      --hairline-subtle: rgba(15, 23, 42, 0.07);
 
       --text-primary: #111827;
       --text-secondary: #4b5563;
-      --text-muted: #64748b;
+      --text-muted: #6b7280;
 
-      /* Colored Stat Typography Palette */
-      --stat-pts: #148692;
-      --stat-len: #0369a1;
-      --stat-fish: #c2590c;
-      --stat-big: #c2410c;
+      /* Burnt Orange & Charcoal Accent System */
+      --accent-orange: #c86d1f;
+      --accent-orange-dark: #a85513;
+      --accent-orange-bg: #faece0;
+      --accent-orange-tint: rgba(200, 109, 31, 0.10);
+      --accent-orange-border: rgba(200, 109, 31, 0.28);
 
-      --brand-navy: #0369a1;
+      --accent-charcoal: #334155;
+      --accent-charcoal-bg: rgba(51, 65, 85, 0.09);
+      --accent-charcoal-border: rgba(51, 65, 85, 0.22);
+
+      /* Colored Stat Typography Palette (Restrained Charcoal + Burnt Orange) */
+      --stat-pts: #c86d1f;
+      --stat-len: #1f2937;
+      --stat-fish: #c86d1f;
+      --stat-big: #b45309;
+
+      --brand-navy: #1f2937;
       --brand-navy-dark: #111827;
-      --brand-cobalt: #0284c7;
-      --brand-tint: rgba(20, 134, 146, 0.10);
-      --brand-tint-border: rgba(20, 134, 146, 0.25);
+      --brand-cobalt: #c86d1f;
+      --brand-tint: rgba(200, 109, 31, 0.10);
+      --brand-tint-border: rgba(200, 109, 31, 0.26);
 
       /* Distinct Identity Anchor Column Tint */
       --sticky-bg: #f8fafc;
@@ -48,13 +59,13 @@
       --group-tint-alt: #f8fafc;
       --group-tint-alt-border: rgba(15, 23, 42, 0.075);
 
-      --accent-emerald: #137d88;
-      --accent-emerald-bg: rgba(20, 134, 146, 0.11);
-      --accent-emerald-border: rgba(20, 134, 146, 0.26);
-      --accent-amber: #d97706;
-      --accent-indigo: #4338ca;
+      --accent-emerald: #c86d1f;
+      --accent-emerald-bg: rgba(200, 109, 31, 0.10);
+      --accent-emerald-border: rgba(200, 109, 31, 0.28);
+      --accent-amber: #c86d1f;
+      --accent-indigo: #334155;
 
-      /* Frosted Zone Accents */
+      /* Functional Zone Accents (Red, Yellow, Green, Blue Zones) */
       --zone-red: #b91c1c;
       --zone-red-bg: rgba(239, 68, 68, 0.10);
       --zone-red-border: rgba(220, 38, 38, 0.22);
@@ -72,12 +83,12 @@
       --zone-blue-border: rgba(37, 99, 235, 0.22);
 
       --radius-xl: 26px;
-      --radius-lg: 22px;
+      --radius-lg: 20px;
       --radius-md: 16px;
       --radius-sm: 12px;
       --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.038), 0 1px 3px rgba(15, 23, 42, 0.025);
-      --shadow-button: 0 4px 16px rgba(15, 23, 42, 0.042), 0 1px 2px rgba(15, 23, 42, 0.025);
-      --shadow-elevated: 0 10px 26px rgba(15, 23, 42, 0.075), 0 2px 6px rgba(15, 23, 42, 0.035);
+      --shadow-button: 0 2px 8px rgba(15, 23, 42, 0.03);
+      --shadow-elevated: 0 8px 22px rgba(15, 23, 42, 0.075), 0 2px 6px rgba(15, 23, 42, 0.035);
       --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -111,16 +122,18 @@
     }
 
     /* =========================================================================
-       TOP CENTERED PILL HEADER (MATCHING HA "CURRENT WEATHER" PILL)
+       DARK SLATE-CHARCOAL HEADER BANNER (CLEARLY NON-INTERACTIVE)
        ========================================================================= */
     .hero-splash-banner {
-      background: #ffffff;
-      border: 1px solid var(--border-glass);
-      box-shadow: var(--shadow-card);
-      border-radius: 999px;
-      padding: 0.88rem 1.6rem;
+      background: linear-gradient(180deg, #263140 0%, #1f2937 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      border-radius: 26px;
+      padding: 1.05rem 1.6rem;
       margin-bottom: 1.05rem;
       text-align: center;
+      cursor: default;
+      user-select: none;
     }
 
     .hero-splash-banner.hidden {
@@ -132,23 +145,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.16rem;
+      gap: 0.2rem;
     }
 
     .hero-venue {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
-      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      color: #f3b074;
     }
 
     .hero-title {
-      font-size: 1.18rem;
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.2;
+      color: #ffffff;
+      line-height: 1.22;
     }
 
     .badge-pill {
@@ -159,9 +172,9 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(20, 134, 146, 0.10);
-      color: var(--stat-pts);
-      border: 1px solid rgba(20, 134, 146, 0.22);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
       font-variant-numeric: tabular-nums;
     }
 
@@ -173,9 +186,9 @@
       min-width: 32px;
       padding: 0.18rem 0.54rem;
       border-radius: 999px;
-      background: rgba(20, 134, 146, 0.10);
-      border: 1px solid rgba(20, 134, 146, 0.26);
-      color: var(--stat-pts);
+      background: var(--accent-orange-tint);
+      border: 1px solid var(--accent-orange-border);
+      color: var(--accent-orange);
       font-weight: 800;
       font-size: 0.92rem;
       line-height: 1.15;
@@ -185,16 +198,16 @@
     .pts-pill-badge.team-total-pts {
       padding: 0.14rem 0.48rem;
       font-size: 0.82rem;
-      background: rgba(20, 134, 146, 0.12);
-      color: #116f79;
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange-dark);
     }
 
     .pts-pill-badge.member-pts {
       padding: 0.12rem 0.44rem;
       font-size: 0.78rem;
-      background: rgba(20, 134, 146, 0.09);
-      border-color: rgba(20, 134, 146, 0.24);
-      color: var(--stat-pts);
+      background: var(--accent-orange-tint);
+      border-color: var(--accent-orange-border);
+      color: var(--accent-orange);
       margin-right: 0.24rem;
     }
 
@@ -206,9 +219,9 @@
       min-width: 28px;
       padding: 0.12rem 0.44rem;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid rgba(20, 134, 146, 0.34);
-      color: var(--stat-pts);
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: var(--text-primary);
       font-weight: 800;
       font-size: 0.86rem;
       line-height: 1.15;
@@ -266,16 +279,16 @@
       display: none;
       align-items: center;
       gap: 0.45rem;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      color: var(--text-primary);
+      background: #1f2937;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
       padding: 0.66rem 1.28rem;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.20), 0 2px 6px rgba(15, 23, 42, 0.08);
       transition: all var(--transition-fast);
     }
 
@@ -284,10 +297,10 @@
     }
 
     .floating-back-btn:hover {
-      background: #ffffff;
-      border-color: rgba(20, 134, 146, 0.45);
+      background: #111827;
+      border-color: var(--accent-orange);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
     }
 
     .floating-back-btn:active {
@@ -295,12 +308,21 @@
     }
 
     /* =========================================================================
-       MUSHROOM / MATERIAL YOU SECTION HEADERS & BENTO HUB NAVIGATION
+       FULL-WIDTH WHITE SECTION CARDS + UNIFORM NEUTRAL GREY TILES
        ========================================================================= */
     .bento-hub-stack {
       display: flex;
       flex-direction: column;
-      gap: 1.05rem;
+      gap: 0.95rem;
+    }
+
+    .hub-section-card {
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 1.05rem 1.05rem 1.1rem;
+      box-shadow: var(--shadow-card);
+      width: 100%;
     }
 
     .mushroom-section-hdr {
@@ -311,13 +333,13 @@
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.01em;
-      margin: 0 0 0.52rem 0.25rem;
+      margin: 0 0 0.75rem 0.15rem;
     }
 
     .mushroom-section-hdr svg {
       width: 19px;
       height: 19px;
-      color: var(--text-secondary);
+      color: var(--accent-orange);
       flex-shrink: 0;
     }
 
@@ -333,16 +355,18 @@
       gap: 0.7rem;
     }
 
-    /* Soft Pastel Circular Icon Badge (Inspired by Hive Thermostat Card) */
+    /* Standardized Burnt-Orange Circular Icon Badge (Matching Hive House Icon) */
     .mush-icon-circle {
       width: 44px;
       height: 44px;
       border-radius: 50%;
+      background: var(--accent-orange-bg);
+      color: var(--accent-orange);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform var(--transition-fast);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
     }
 
     .mush-icon-circle svg {
@@ -361,33 +385,14 @@
       height: 18px;
     }
 
-    .mush-icon-circle.teal {
-      background: #e1f4f6;
-      color: #148692;
-    }
-
-    .mush-icon-circle.blue {
-      background: #e2effc;
-      color: #0369a1;
-    }
-
-    .mush-icon-circle.peach {
-      background: #fdebd8;
-      color: #c2590c;
-    }
-
-    .mush-icon-circle.indigo {
-      background: #e8eafe;
-      color: #4338ca;
-    }
-
-    /* Circular Action Badge inside front-page cards */
+    /* Circular Action Badge inside front-page tiles */
     .hub-arrow {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #f1f5f9;
+      background: #ffffff;
       color: var(--text-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.06);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -395,7 +400,7 @@
       font-weight: 700;
       line-height: 1;
       flex-shrink: 0;
-      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     }
 
     .hub-arrow.compact-arrow {
@@ -404,10 +409,10 @@
       font-size: 0.92rem;
     }
 
-    /* TIER 1: Insights & Personal Performance (Soft Sea-Teal Pastel Tint) */
+    /* TIER 1: Insights & Personal Performance (Neutral Light-Grey Squircle Tile) */
     .bento-insight-card {
-      background: #f2fbfc;
-      border: 1px solid rgba(20, 134, 146, 0.14);
+      background: #f3f4f6;
+      border: 1px solid var(--border-button);
       border-radius: var(--radius-lg);
       padding: 0.95rem 1.05rem;
       text-align: left;
@@ -416,7 +421,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.78rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: none;
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
@@ -424,7 +429,7 @@
     .bento-insight-card:hover {
       transform: translateY(-2px);
       background: #ffffff;
-      border-color: rgba(20, 134, 146, 0.36);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-elevated);
     }
 
@@ -444,7 +449,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--stat-pts);
+      color: var(--accent-orange);
       margin-bottom: 0.12rem;
     }
 
@@ -464,10 +469,10 @@
       line-height: 1.32;
     }
 
-    /* TIER 2: Championship Leaderboards (Soft Coastal Sky Tint) */
+    /* TIER 2: Championship Leaderboards (Neutral Light-Grey Squircle Tile) */
     .bento-spotlight-card {
-      background: #f3f8fe;
-      border: 1px solid rgba(3, 105, 161, 0.13);
+      background: #f3f4f6;
+      border: 1px solid var(--border-button);
       border-radius: var(--radius-lg);
       padding: 0.92rem 1.02rem;
       text-align: left;
@@ -476,7 +481,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.58rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: none;
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
@@ -484,7 +489,7 @@
     .bento-spotlight-card:hover {
       transform: translateY(-2px);
       background: #ffffff;
-      border-color: rgba(3, 105, 161, 0.34);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-elevated);
     }
 
@@ -521,7 +526,7 @@
       justify-content: space-between;
       gap: 0.45rem;
       padding-top: 0.46rem;
-      border-top: 1px solid rgba(15, 23, 42, 0.055);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
     }
 
     .bento-live-pill {
@@ -532,18 +537,18 @@
       font-size: 0.65rem;
       font-weight: 700;
       background: #ffffff;
-      color: var(--stat-len);
-      border: 1px solid rgba(3, 105, 161, 0.18);
+      color: var(--text-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.07);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
 
-    /* TIER 3: Sessions & Special Draws (Mushroom Mode Squircle Tiles) */
+    /* TIER 3: Sessions & Special Draws (Neutral Light-Grey Squircle Tiles) */
     .bento-compact-card {
-      background: #ffffff;
-      border: 1px solid var(--border-glass);
+      background: #f3f4f6;
+      border: 1px solid var(--border-button);
       border-radius: var(--radius-lg);
       padding: 0.86rem 0.92rem;
       text-align: left;
@@ -552,21 +557,15 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.55rem;
-      box-shadow: var(--shadow-button);
+      box-shadow: none;
       user-select: none;
       transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
-    /* Subtle Active Mushroom Mode Tints (matching the soft coral "Heat" tile in screenshot) */
-    .bento-compact-card.accent-d1 { background: #f6f7fe; border-color: rgba(67, 56, 202, 0.13); }
-    .bento-compact-card.accent-d2 { background: #fef7f2; border-color: rgba(194, 89, 12, 0.14); }
-    .bento-compact-card.accent-big { background: #fff6f4; border-color: rgba(220, 38, 38, 0.13); }
-    .bento-compact-card.accent-mystery { background: #f3fbfc; border-color: rgba(20, 134, 146, 0.14); }
-
     .bento-compact-card:hover {
       transform: translateY(-2px);
       background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.16);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-elevated);
     }
 
@@ -607,27 +606,18 @@
       font-weight: 700;
       color: var(--text-muted);
       padding-top: 0.4rem;
-      border-top: 1px solid rgba(15, 23, 42, 0.055);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
     }
 
-    /* Interactive Chevron Pill Hover & Tap Response */
+    /* Interactive Chevron Pill Hover & Tap Response (Burnt Orange) */
     .bento-insight-card:hover .hub-arrow,
-    .bento-insight-card:active .hub-arrow {
-      background: #148692;
-      color: #ffffff;
-      transform: translateX(2px);
-    }
-
+    .bento-insight-card:active .hub-arrow,
     .bento-spotlight-card:hover .hub-arrow,
-    .bento-spotlight-card:active .hub-arrow {
-      background: #0369a1;
-      color: #ffffff;
-      transform: translateX(2px);
-    }
-
+    .bento-spotlight-card:active .hub-arrow,
     .bento-compact-card:hover .hub-arrow,
     .bento-compact-card:active .hub-arrow {
-      background: #111827;
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
       color: #ffffff;
       transform: translateX(2px);
     }
@@ -761,6 +751,10 @@
       gap: 0.48rem;
     }
 
+    .rings-strip-title svg {
+      color: var(--accent-orange);
+    }
+
     .session-donuts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -768,7 +762,7 @@
     }
 
     .session-donut-card {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 0.68rem 0.52rem 0.64rem;
@@ -779,7 +773,7 @@
 
     .session-donut-card.total-hero-card {
       grid-column: 1 / -1;
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
     }
 
@@ -836,9 +830,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      background: rgba(20, 134, 146, 0.11);
-      color: var(--stat-pts);
-      border: 1px solid rgba(20, 134, 146, 0.24);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
       padding: 0.14rem 0.54rem;
       border-radius: 999px;
     }
@@ -882,7 +876,7 @@
     .bar-chart-total-badge {
       font-size: 0.86rem;
       font-weight: 800;
-      color: var(--stat-len);
+      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
@@ -987,7 +981,7 @@
     }
 
     /* =========================================================================
-       STRUCTURED SIDE-BY-SIDE METRIC CARDS (PURE-WHITE MATERIAL YOU CARDS)
+       STRUCTURED SIDE-BY-SIDE METRIC CARDS (CHARCOAL NIGHT VS BURNT ORANGE DAY)
        ========================================================================= */
     .session-h2h-grid {
       display: grid;
@@ -1039,21 +1033,21 @@
     }
 
     .sh2h-edge-badge.d1 {
-      background: rgba(67, 56, 202, 0.09);
-      color: var(--accent-indigo);
-      border: 1px solid rgba(67, 56, 202, 0.20);
+      background: var(--accent-charcoal-bg);
+      color: var(--accent-charcoal);
+      border: 1px solid var(--accent-charcoal-border);
     }
 
     .sh2h-edge-badge.d2 {
-      background: rgba(194, 89, 12, 0.10);
-      color: var(--stat-fish);
-      border: 1px solid rgba(194, 89, 12, 0.22);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
     }
 
     .sh2h-edge-badge.even {
-      background: rgba(20, 134, 146, 0.10);
-      color: var(--stat-pts);
-      border: 1px solid rgba(20, 134, 146, 0.22);
+      background: #f3f4f6;
+      color: var(--text-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.10);
     }
 
     /* Bounded 2-Column Side-by-Side Comparison Boxes */
@@ -1065,7 +1059,7 @@
     }
 
     .sh2h-side-box {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 0.58rem 0.68rem;
@@ -1076,17 +1070,17 @@
     }
 
     .sh2h-side-box.d1-accent {
-      background: #f5f6ff;
-      border-color: rgba(67, 56, 202, 0.14);
+      background: #f3f4f6;
+      border-color: rgba(15, 23, 42, 0.06);
     }
 
     .sh2h-side-box.d2-accent {
-      background: #fef8f2;
-      border-color: rgba(194, 89, 12, 0.15);
+      background: #f3f4f6;
+      border-color: rgba(15, 23, 42, 0.06);
     }
 
     .sh2h-side-box.dimmed {
-      opacity: 0.80;
+      opacity: 0.78;
     }
 
     .sh2h-side-box.dimmed .sh2h-side-val {
@@ -1109,7 +1103,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-indigo);
+      background: var(--accent-charcoal);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -1118,7 +1112,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-amber);
+      background: var(--accent-orange);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -1146,7 +1140,7 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.07);
+      background: rgba(15, 23, 42, 0.08);
       overflow: hidden;
       display: flex;
       gap: 2px;
@@ -1154,14 +1148,14 @@
 
     .sh2h-bar-d1 {
       height: 100%;
-      background: var(--accent-indigo);
+      background: var(--accent-charcoal);
       border-radius: 999px 0 0 999px;
       transition: width 0.45s ease;
     }
 
     .sh2h-bar-d2 {
       height: 100%;
-      background: var(--accent-amber);
+      background: var(--accent-orange);
       border-radius: 0 999px 999px 0;
       transition: width 0.45s ease;
     }
@@ -1173,7 +1167,7 @@
     }
 
     /* =========================================================================
-       FULL-WIDTH SHADED ZONE BREAKDOWN: NIGHT VS. DAY
+       FULL-WIDTH ZONE BREAKDOWN: NIGHT VS. DAY (FUNCTIONAL ZONE ACCENTS ONLY)
        ========================================================================= */
     .zone-nd-header-row {
       display: grid;
@@ -1200,33 +1194,15 @@
       gap: 0.44rem;
       padding: 0.64rem 0.7rem;
       border-radius: var(--radius-md);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-left-width: 4.5px;
     }
 
-    .zone-nd-row[data-zone="Red Zone"] {
-      background: #fef2f2;
-      border-color: rgba(220, 38, 38, 0.18);
-      border-left-color: #dc2626;
-    }
-
-    .zone-nd-row[data-zone="Yellow Zone"] {
-      background: #fefce8;
-      border-color: rgba(202, 138, 4, 0.20);
-      border-left-color: #ca8a04;
-    }
-
-    .zone-nd-row[data-zone="Green Zone"] {
-      background: #f0fdf4;
-      border-color: rgba(22, 163, 74, 0.18);
-      border-left-color: #16a34a;
-    }
-
-    .zone-nd-row[data-zone="Blue Zone"] {
-      background: #eff6ff;
-      border-color: rgba(37, 99, 235, 0.18);
-      border-left-color: #2563eb;
-    }
+    .zone-nd-row[data-zone="Red Zone"] { border-left-color: #dc2626; }
+    .zone-nd-row[data-zone="Yellow Zone"] { border-left-color: #ca8a04; }
+    .zone-nd-row[data-zone="Green Zone"] { border-left-color: #16a34a; }
+    .zone-nd-row[data-zone="Blue Zone"] { border-left-color: #2563eb; }
 
     .zone-nd-summary-strip {
       display: flex;
@@ -1252,8 +1228,8 @@
       font-size: 0.69rem;
       font-weight: 700;
       color: var(--text-secondary);
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.07);
       padding: 0.1rem 0.5rem;
       border-radius: 999px;
     }
@@ -1270,8 +1246,8 @@
       gap: 0.22rem;
       padding: 0.46rem 0.58rem;
       border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.05);
       font-variant-numeric: tabular-nums;
       min-width: 0;
     }
@@ -1287,14 +1263,14 @@
     .zone-nd-main {
       font-size: 0.94rem;
       font-weight: 800;
-      color: var(--stat-len);
+      color: var(--text-primary);
       white-space: nowrap;
     }
 
     .zone-nd-sub {
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--stat-fish);
+      color: var(--accent-orange);
       white-space: nowrap;
     }
 
@@ -1312,78 +1288,41 @@
     }
 
     /* =========================================================================
-       ZONE WINNERS PANELS — CLEAN MATERIAL YOU ZONE TINTS
+       ZONE WINNERS PANELS — CLEAN WHITE CARDS WITH ZONE TOP STRIPE
        ========================================================================= */
     .zone-winner-panel {
       background: #ffffff;
       border: 1px solid var(--border-glass);
+      border-top-width: 4px;
       border-radius: var(--radius-xl);
       padding: 0.92rem 0.88rem;
       box-shadow: var(--shadow-card);
     }
 
-    .zone-winner-panel[data-zone="Red Zone"] {
-      background: #fef5f5;
-      border-color: rgba(220, 38, 38, 0.18);
-    }
-    .zone-winner-panel[data-zone="Yellow Zone"] {
-      background: #fefce8;
-      border-color: rgba(202, 138, 4, 0.20);
-    }
-    .zone-winner-panel[data-zone="Green Zone"] {
-      background: #f2fdf5;
-      border-color: rgba(22, 163, 74, 0.18);
-    }
-    .zone-winner-panel[data-zone="Blue Zone"] {
-      background: #f2f7ff;
-      border-color: rgba(37, 99, 235, 0.18);
+    .zone-winner-panel[data-zone="Red Zone"] { border-top-color: #dc2626; }
+    .zone-winner-panel[data-zone="Yellow Zone"] { border-top-color: #ca8a04; }
+    .zone-winner-panel[data-zone="Green Zone"] { border-top-color: #16a34a; }
+    .zone-winner-panel[data-zone="Blue Zone"] { border-top-color: #2563eb; }
+
+    .zone-winner-panel thead th {
+      background: #f3f4f6;
+      border-color: var(--border-glass);
     }
 
-    .zone-winner-panel[data-zone="Red Zone"] thead th {
-      background: #fee2e2;
-      border-color: rgba(220, 38, 38, 0.18);
-    }
-    .zone-winner-panel[data-zone="Red Zone"] tbody tr td {
+    .zone-winner-panel tbody tr td {
       background: #ffffff;
-      border-color: rgba(220, 38, 38, 0.12);
-    }
-
-    .zone-winner-panel[data-zone="Yellow Zone"] thead th {
-      background: #fef9c3;
-      border-color: rgba(202, 138, 4, 0.20);
-    }
-    .zone-winner-panel[data-zone="Yellow Zone"] tbody tr td {
-      background: #ffffff;
-      border-color: rgba(202, 138, 4, 0.13);
-    }
-
-    .zone-winner-panel[data-zone="Green Zone"] thead th {
-      background: #dcfce7;
-      border-color: rgba(22, 163, 74, 0.18);
-    }
-    .zone-winner-panel[data-zone="Green Zone"] tbody tr td {
-      background: #ffffff;
-      border-color: rgba(22, 163, 74, 0.12);
-    }
-
-    .zone-winner-panel[data-zone="Blue Zone"] thead th {
-      background: #dbeafe;
-      border-color: rgba(37, 99, 235, 0.18);
-    }
-    .zone-winner-panel[data-zone="Blue Zone"] tbody tr td {
-      background: #ffffff;
-      border-color: rgba(37, 99, 235, 0.12);
+      border-color: var(--border-glass);
     }
 
     .zt-lbl-d1 {
-      color: var(--accent-indigo);
+      color: var(--accent-charcoal);
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
     }
 
     .zt-lbl-d2 {
-      color: var(--stat-fish);
+      color: var(--accent-orange);
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
@@ -1484,7 +1423,7 @@
     }
 
     table.card-row-table thead th {
-      background: #f8fafc;
+      background: #f3f4f6;
       color: var(--text-muted);
       font-weight: 700;
       font-size: 0.72rem;
@@ -1536,7 +1475,7 @@
     }
 
     table.card-row-table tbody tr:hover td {
-      background: #f1f5f9 !important;
+      background: #f3f4f6 !important;
     }
 
     table.card-row-table tbody tr td:first-child {
@@ -1560,13 +1499,13 @@
     }
 
     table.card-row-table tbody tr.podium-1 td:first-child {
-      border-left: 3.5px solid #eab308;
+      border-left: 3.5px solid #c86d1f;
     }
     table.card-row-table tbody tr.podium-2 td:first-child {
       border-left: 3.5px solid #64748b;
     }
     table.card-row-table tbody tr.podium-3 td:first-child {
-      border-left: 3.5px solid #ea580c;
+      border-left: 3.5px solid #9a3412;
     }
 
     /* Clean Points-Bracket Divider Row Between Tied Points Groups */
@@ -1599,20 +1538,20 @@
     }
 
     table.two-tier-sticky-table th.group-th.overall-grp {
-      color: var(--stat-pts);
-      background: #f1f5f9;
+      color: var(--accent-orange);
+      background: #f3f4f6;
       border-left: 1px solid var(--border-glass);
     }
 
     table.two-tier-sticky-table th.group-th.d1-grp {
-      color: var(--accent-indigo);
-      background: #f1f5f9;
+      color: var(--accent-charcoal);
+      background: #f3f4f6;
       border-left: 1px solid var(--border-glass);
     }
 
     table.two-tier-sticky-table th.group-th.d2-grp {
-      color: var(--stat-fish);
-      background: #f1f5f9;
+      color: var(--accent-orange);
+      background: #f3f4f6;
       border-left: 1px solid var(--border-glass);
     }
 
@@ -1663,7 +1602,7 @@
 
     /* Subtle Identity Anchor Accent */
     table.two-tier-sticky-table thead tr:nth-child(1) th.identity-anchor-hdr {
-      background: #f1f5f9 !important;
+      background: #f3f4f6 !important;
     }
 
     table.two-tier-sticky-table thead tr:nth-child(2) th.identity-anchor-hdr {
@@ -1707,9 +1646,9 @@
       gap: 0.25rem;
       padding: 0.14rem 0.58rem;
       border-radius: 999px;
-      background: rgba(67, 56, 202, 0.08);
-      border: 1px solid rgba(67, 56, 202, 0.18);
-      color: var(--accent-indigo);
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: var(--text-secondary);
       font-size: 0.82rem;
       font-weight: 700;
       font-style: italic;
@@ -1733,15 +1672,15 @@
     }
 
     .mp-status-badge.eligible {
-      background: var(--accent-emerald-bg);
-      color: var(--accent-emerald);
-      border: 1px solid var(--accent-emerald-border);
+      background: #f3f4f6;
+      color: var(--text-primary);
+      border: 1px solid rgba(15, 23, 42, 0.12);
     }
 
     .mp-status-badge.guard {
-      background: rgba(194, 89, 12, 0.10);
-      color: var(--stat-fish);
-      border: 1px solid rgba(194, 89, 12, 0.22);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
     }
 
     /* Team Leaderboard Row Cells */
@@ -1800,7 +1739,7 @@
     .team-totals-line {
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--stat-len);
+      color: var(--text-secondary);
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
@@ -1829,7 +1768,7 @@
     .contrib-stats-line {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--stat-len);
+      color: var(--text-secondary);
       line-height: 1.25;
       margin-top: 3px;
       font-variant-numeric: tabular-nums;
@@ -1893,7 +1832,7 @@
     .bf-len-val {
       font-weight: 800;
       font-size: 1.1rem;
-      color: var(--stat-big);
+      color: var(--accent-orange);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -1922,12 +1861,12 @@
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
-      background-color: #f8fafc;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23148692' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-color: #f3f4f6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c86d1f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.9rem center;
       background-size: 14px 14px;
-      border: 1px solid rgba(15, 23, 42, 0.10);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       color: var(--text-primary);
       padding: 0.64rem 2.4rem 0.64rem 0.96rem;
       border-radius: 999px;
@@ -1946,18 +1885,18 @@
     }
 
     .glass-select:hover {
-      border-color: rgba(20, 134, 146, 0.45);
+      border-color: var(--border-strong);
       background-color: #ffffff;
     }
 
     .glass-select:focus {
-      border-color: var(--stat-pts);
+      border-color: var(--accent-orange);
       background-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(20, 134, 146, 0.14);
+      box-shadow: 0 0 0 3px rgba(200, 109, 31, 0.14);
     }
 
     .report-empty-prompt {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px dashed rgba(15, 23, 42, 0.14);
       border-radius: var(--radius-md);
       padding: 1.65rem 1.2rem;
@@ -1982,7 +1921,7 @@
        TRAJECTORY & 3-STAT SUMMARY CARD
        ========================================================================= */
     .trajectory-graphic-card {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
       padding: 0.92rem 1rem;
@@ -2022,9 +1961,9 @@
     }
 
     .traj-delta-badge.up {
-      background: var(--accent-emerald-bg);
-      color: var(--accent-emerald);
-      border: 1px solid var(--accent-emerald-border);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
     }
 
     .traj-delta-badge.down {
@@ -2034,9 +1973,9 @@
     }
 
     .traj-delta-badge.steady {
-      background: rgba(3, 105, 161, 0.08);
-      color: var(--stat-len);
-      border: 1px solid rgba(3, 105, 161, 0.20);
+      background: #ffffff;
+      color: var(--text-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.10);
     }
 
     .traj-node-tag {
@@ -2068,7 +2007,7 @@
     .traj-node-catch {
       font-size: 0.73rem;
       font-weight: 700;
-      color: var(--stat-len);
+      color: var(--text-primary);
       line-height: 1.24;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
@@ -2109,7 +2048,7 @@
     .p-extra-val {
       font-size: 0.88rem;
       font-weight: 800;
-      color: var(--stat-pts);
+      color: var(--accent-orange);
       line-height: 1.22;
       margin-top: 2px;
       white-space: nowrap;
@@ -2143,7 +2082,7 @@
     }
 
     .gauge-card {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
       padding: 0.95rem 0.65rem;
@@ -2271,7 +2210,7 @@
     }
 
     .h2h-matchup-banner {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
       padding: 0.82rem 0.92rem;
@@ -2309,9 +2248,9 @@
     }
 
     .h2h-overall-record-badge.series-won {
-      background: var(--accent-emerald-bg);
-      color: var(--accent-emerald);
-      border: 1px solid var(--accent-emerald-border);
+      background: var(--accent-orange-tint);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange-border);
     }
 
     .h2h-overall-record-badge.series-lost {
@@ -2322,8 +2261,8 @@
 
     .h2h-overall-record-badge.series-drawn {
       background: #ffffff;
-      color: var(--stat-pts);
-      border: 1px solid rgba(20, 134, 146, 0.28);
+      color: var(--text-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.12);
     }
 
     .h2h-player-name {
@@ -2354,9 +2293,13 @@
     }
 
     .h2h-cards-grid .sh2h-metric-card {
-      background: #f8fafc;
+      background: #f3f4f6;
       border: 1px solid var(--border-glass);
       box-shadow: none;
+    }
+
+    .h2h-cards-grid .sh2h-metric-card .sh2h-side-box {
+      background: #ffffff;
     }
 
     .h2h-cards-grid .sh2h-metric-card:first-child {
@@ -2379,6 +2322,11 @@
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Trajectory side-boxes inside white glass-card should be white for contrast against #f3f4f6 banner */
+    .trajectory-graphic-card .sh2h-side-box {
+      background: #ffffff;
     }
 
     @media (max-width: 1120px) {
@@ -2411,8 +2359,8 @@
       }
 
       .hero-splash-banner {
-        border-radius: 26px;
-        padding: 0.82rem 1rem;
+        border-radius: 22px;
+        padding: 0.88rem 1rem;
         margin-bottom: 0.82rem;
       }
       .hero-title {
@@ -2423,6 +2371,10 @@
       }
       .bento-hub-stack {
         gap: 0.78rem;
+      }
+      .hub-section-card {
+        padding: 0.85rem 0.78rem 0.9rem;
+        border-radius: 22px;
       }
       .bento-grid-2 {
         grid-template-columns: 1fr;
@@ -2483,7 +2435,7 @@
         font-size: 0.68rem;
       }
 
-      /* Full-Width Shaded Zone Breakdown on Mobile */
+      /* Full-Width Zone Breakdown on Mobile */
       .zone-nd-header-row {
         gap: 0.42rem;
         padding: 0 0.18rem 0.18rem;
@@ -2721,7 +2673,7 @@
 <body>
   <div class="container">
     <!-- =========================================================
-         TOP CENTERED PILL HEADER (FRONT PAGE ONLY)
+         DARK SLATE-CHARCOAL HEADER BANNER (FRONT PAGE ONLY)
          ========================================================= -->
     <header class="hero-splash-banner" id="mainSplashHeader">
       <div class="hero-compact-row">
@@ -2731,12 +2683,12 @@
     </header>
 
     <!-- =========================================================
-         VIEW 0: FRONT SPLASH SCREEN (MUSHROOM / MATERIAL YOU HUB)
+         VIEW 0: FRONT SPLASH SCREEN (FULL-WIDTH WHITE SECTION CARDS)
          ========================================================= -->
     <main id="view-home" class="view-section active">
       <div class="bento-hub-stack">
         <!-- TIER 1 (TOPMOST): MATCH OVERVIEW & MY MATCH REPORT -->
-        <div>
+        <section class="hub-section-card">
           <div class="mushroom-section-hdr">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
@@ -2746,7 +2698,7 @@
           <div class="bento-grid-2">
             <button class="bento-insight-card" data-nav="overview">
               <div class="bento-insight-left">
-                <span class="mush-icon-circle teal" aria-hidden="true">
+                <span class="mush-icon-circle" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/>
                   </svg>
@@ -2762,7 +2714,7 @@
 
             <button class="bento-insight-card" data-nav="myreport">
               <div class="bento-insight-left">
-                <span class="mush-icon-circle teal" aria-hidden="true">
+                <span class="mush-icon-circle" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
                   </svg>
@@ -2776,10 +2728,10 @@
               <span class="hub-arrow" aria-hidden="true">›</span>
             </button>
           </div>
-        </div>
+        </section>
 
         <!-- TIER 2: CHAMPIONSHIP STANDINGS SPOTLIGHT -->
-        <div>
+        <section class="hub-section-card">
           <div class="mushroom-section-hdr">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
@@ -2790,7 +2742,7 @@
             <button class="bento-spotlight-card" data-nav="individual">
               <div class="bento-spotlight-top">
                 <div class="bento-insight-left">
-                  <span class="mush-icon-circle blue" aria-hidden="true">
+                  <span class="mush-icon-circle" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
                     </svg>
@@ -2810,7 +2762,7 @@
             <button class="bento-spotlight-card" data-nav="teams">
               <div class="bento-spotlight-top">
                 <div class="bento-insight-left">
-                  <span class="mush-icon-circle blue" aria-hidden="true">
+                  <span class="mush-icon-circle" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                     </svg>
@@ -2827,10 +2779,10 @@
               </div>
             </button>
           </div>
-        </div>
+        </section>
 
-        <!-- TIER 3: SESSION & SPECIAL DRAWS (MUSHROOM MODE TILES) -->
-        <div>
+        <!-- TIER 3: SESSION & SPECIAL DRAWS -->
+        <section class="hub-section-card">
           <div class="mushroom-section-hdr">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
@@ -2838,10 +2790,10 @@
             <span>Sessions & Special Draws</span>
           </div>
           <div class="bento-grid-4">
-            <button class="bento-compact-card accent-d1" data-nav="day1zones">
+            <button class="bento-compact-card" data-nav="day1zones">
               <div>
                 <div class="bento-compact-head">
-                  <span class="mush-icon-circle compact indigo" aria-hidden="true">
+                  <span class="mush-icon-circle compact" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                     </svg>
@@ -2856,10 +2808,10 @@
               </div>
             </button>
 
-            <button class="bento-compact-card accent-d2" data-nav="day2zones">
+            <button class="bento-compact-card" data-nav="day2zones">
               <div>
                 <div class="bento-compact-head">
-                  <span class="mush-icon-circle compact peach" aria-hidden="true">
+                  <span class="mush-icon-circle compact" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
                     </svg>
@@ -2874,10 +2826,10 @@
               </div>
             </button>
 
-            <button class="bento-compact-card accent-big" data-nav="biggest">
+            <button class="bento-compact-card" data-nav="biggest">
               <div>
                 <div class="bento-compact-head">
-                  <span class="mush-icon-circle compact peach" aria-hidden="true">
+                  <span class="mush-icon-circle compact" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>
                     </svg>
@@ -2892,10 +2844,10 @@
               </div>
             </button>
 
-            <button class="bento-compact-card accent-mystery" data-nav="secret">
+            <button class="bento-compact-card" data-nav="secret">
               <div>
                 <div class="bento-compact-head">
-                  <span class="mush-icon-circle compact teal" aria-hidden="true">
+                  <span class="mush-icon-circle compact" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>
                     </svg>
@@ -2910,7 +2862,7 @@
               </div>
             </button>
           </div>
-        </div>
+        </section>
       </div>
     </main>
 
@@ -3093,14 +3045,14 @@
     </section>
   </div>
 
-  <!-- Floating Pure-White Back Pill -->
+  <!-- Floating Dark Charcoal Back Pill -->
   <button class="floating-back-btn" id="floatingBackBtn" data-nav="home" aria-label="Back to Home">
     ← Back
   </button>
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.53",
+      version: "v3.8.54",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3776,7 +3728,7 @@
           <div class="zone-nd-row" data-zone="${z.zoneName}">
             <div class="zone-nd-summary-strip">
               <div class="zone-nd-combined-totals">
-                <span>Combined:</span>
+                <span>${z.zoneName}:</span>
                 <span class="stat-len-txt">${(z.zoneLen / 100).toFixed(2)}m</span>
                 <span>•</span>
                 <span class="stat-fish-txt">${z.zoneFish} fish</span>
@@ -3819,10 +3771,10 @@
       const zoneSlotEl = document.getElementById("zoneNightDaySlot");
       if (zoneSlotEl) {
         zoneSlotEl.innerHTML = `
-          <div class="sh2h-metric-card" style="background: #f8fafc; box-shadow: none; border: 1px solid var(--border-glass);">
+          <div class="sh2h-metric-card" style="background: #f3f4f6; box-shadow: none; border: 1px solid var(--border-glass);">
             <div class="sh2h-top-row">
               <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
-              <span class="sh2h-edge-badge even">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
+              <span class="sh2h-edge-badge d2">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
             </div>
             <div class="zone-nd-header-row" aria-hidden="true">
               <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</span>
@@ -4162,7 +4114,7 @@
 
       if (!rawList.length) {
         bodyEl.innerHTML = `
-          <div style="padding:1.5rem; text-align:center; background:#f8fafc; border-radius:var(--radius-md); border:1px dashed rgba(15, 23, 42, 0.14); color:var(--text-secondary);">
+          <div style="padding:1.5rem; text-align:center; background:#f3f4f6; border-radius:var(--radius-md); border:1px dashed rgba(15, 23, 42, 0.14); color:var(--text-secondary);">
             <div style="font-weight:700; color:var(--text-primary);">Mystery Pairs Draw Pending</div>
             <div style="font-size:0.86rem; margin-top:0.2rem;">Once Mystery Pairs are populated in <code>scores.json</code>, pairs ranked by combined length will appear here automatically.</div>
           </div>
@@ -4265,7 +4217,7 @@
                     <td style="white-space:normal;">${a2Html}</td>
                     <td class="stat-len-txt" style="text-align:center;">${pair.d1Total} cm</td>
                     <td class="stat-len-txt" style="text-align:center;">${pair.d2Total} cm</td>
-                    <td style="text-align:right;"><span class="pts-pill-badge stat-len-txt">${pair.combinedCm} cm</span></td>
+                    <td style="text-align:right;"><span class="pts-pill-badge">${pair.combinedCm} cm</span></td>
                     <td style="text-align:center;">${statusBadgeHtml}</td>
                   </tr>
                 `;
@@ -4498,7 +4450,7 @@
         ? Math.max(6, Math.round(((fieldSize - me.biggestRank + 1) / fieldSize) * 100))
         : 4;
 
-      /* Segmented Radial Tick-Mark Dial Builder (Inspired by Hive Thermostat Card) */
+      /* Segmented Radial Tick-Mark Dial Builder (Matching Hive Thermostat Dial) */
       function buildMotifCard(topHeading, insideRank, insideSub, actualLabel, bestLabel, pct, color) {
         const totalTicks = 44;
         const activeTicks = Math.max(1, Math.round((pct / 100) * totalTicks));
@@ -4553,7 +4505,7 @@
           `<span class="stat-pts-txt">${me.totals.cumulativePoints} zone pts</span>`,
           `${fieldBestPts} pts`,
           overallPct,
-          "#148692"
+          "#c86d1f"
         )}
         ${buildMotifCard(
           "Total Fish",
@@ -4562,7 +4514,7 @@
           `<span class="stat-fish-txt">${me.totals.cumulativeFish} fish</span>`,
           `${fieldBestFish} fish`,
           fishRankPct,
-          "#d97706"
+          "#c86d1f"
         )}
         ${buildMotifCard(
           "Total Length",
@@ -4571,7 +4523,7 @@
           `<span class="stat-len-txt">${me.totals.cumulativeLengthCm} cm</span>`,
           `${fieldBestLength} cm`,
           lengthRankPct,
-          "#0369a1"
+          "#334155"
         )}
         ${buildMotifCard(
           "Average Fish Size",
@@ -4580,7 +4532,7 @@
           me.totals.cumulativeFish > 0 ? `<span class="stat-len-txt">${me.avgFishSize.toFixed(1)} cm</span>` : "0.0 cm",
           `${fieldBestAvgSize.toFixed(1)} cm`,
           avgSizeRankPct,
-          "#148692"
+          "#334155"
         )}
         ${buildMotifCard(
           "Biggest Fish",
@@ -4589,7 +4541,7 @@
           me.overallBiggestCm > 0 ? `<span class="stat-big-txt">${me.overallBiggestCm} cm</span>` : "0 cm",
           `${fieldBestBiggest} cm`,
           biggestRankPct,
-          "#c2410c"
+          "#c86d1f"
         )}
       `;
 
