@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#eff2f5" />
+  <meta name="theme-color" content="#f4f6f8" />
   <meta name="description" content="Click the link to see the competition results" />
   <meta property="og:description" content="Click the link to see the competition results" />
   <meta property="og:type" content="website" />
@@ -11,73 +11,74 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      /* Clean Light-Grey & White iPhone Glass Canvas with #38a9b5 Teal Accents */
-      --bg-base: #eff2f5;
-      --bg-surface: rgba(255, 255, 255, 0.80);
-      --bg-card: rgba(255, 255, 255, 0.74);
-      --bg-card-hover: rgba(255, 255, 255, 0.96);
-      --glass-highlight: rgba(255, 255, 255, 0.94);
-      --border-glass: rgba(15, 23, 42, 0.08);
-      --border-button: rgba(15, 23, 42, 0.11);
-      --border-strong: rgba(56, 169, 181, 0.45);
-      --hairline-subtle: rgba(15, 23, 42, 0.07);
+      /* Mushroom / Material You Soft Alabaster & Pure-White Card System */
+      --bg-base: #f4f6f8;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f8fafc;
+      --bg-card-hover: #ffffff;
+      --glass-highlight: rgba(255, 255, 255, 1);
+      --border-glass: rgba(15, 23, 42, 0.055);
+      --border-button: rgba(15, 23, 42, 0.06);
+      --border-strong: rgba(20, 134, 146, 0.35);
+      --hairline-subtle: rgba(15, 23, 42, 0.06);
 
       --text-primary: #111827;
       --text-secondary: #4b5563;
-      --text-muted: #6b7280;
+      --text-muted: #64748b;
 
       /* Colored Stat Typography Palette */
       --stat-pts: #148692;
       --stat-len: #0369a1;
-      --stat-fish: #b45309;
+      --stat-fish: #c2590c;
       --stat-big: #c2410c;
 
       --brand-navy: #0369a1;
       --brand-navy-dark: #111827;
       --brand-cobalt: #0284c7;
-      --brand-tint: rgba(56, 169, 181, 0.12);
-      --brand-tint-border: rgba(56, 169, 181, 0.32);
+      --brand-tint: rgba(20, 134, 146, 0.10);
+      --brand-tint-border: rgba(20, 134, 146, 0.25);
 
       /* Distinct Identity Anchor Column Tint */
-      --sticky-bg: rgba(248, 250, 252, 0.90);
-      --sticky-bg-hover: rgba(255, 255, 255, 0.98);
-      --sticky-border: rgba(15, 23, 42, 0.10);
+      --sticky-bg: #f8fafc;
+      --sticky-bg-hover: #ffffff;
+      --sticky-border: rgba(15, 23, 42, 0.08);
 
       /* Subtle Alternating Points-Bracket Shading */
-      --group-tint-alt: rgba(244, 246, 249, 0.84);
-      --group-tint-alt-border: rgba(15, 23, 42, 0.09);
+      --group-tint-alt: #f8fafc;
+      --group-tint-alt-border: rgba(15, 23, 42, 0.075);
 
       --accent-emerald: #137d88;
-      --accent-emerald-bg: rgba(56, 169, 181, 0.13);
-      --accent-emerald-border: rgba(56, 169, 181, 0.34);
-      --accent-amber: #b45309;
+      --accent-emerald-bg: rgba(20, 134, 146, 0.11);
+      --accent-emerald-border: rgba(20, 134, 146, 0.26);
+      --accent-amber: #d97706;
       --accent-indigo: #4338ca;
 
       /* Frosted Zone Accents */
       --zone-red: #b91c1c;
       --zone-red-bg: rgba(239, 68, 68, 0.10);
-      --zone-red-border: rgba(220, 38, 38, 0.24);
+      --zone-red-border: rgba(220, 38, 38, 0.22);
 
       --zone-yellow: #a16207;
       --zone-yellow-bg: rgba(234, 179, 8, 0.13);
-      --zone-yellow-border: rgba(202, 138, 4, 0.28);
+      --zone-yellow-border: rgba(202, 138, 4, 0.26);
 
       --zone-green: #15803d;
       --zone-green-bg: rgba(34, 197, 94, 0.10);
-      --zone-green-border: rgba(22, 163, 74, 0.24);
+      --zone-green-border: rgba(22, 163, 74, 0.22);
 
       --zone-blue: #1d4ed8;
       --zone-blue-bg: rgba(59, 130, 246, 0.10);
-      --zone-blue-border: rgba(37, 99, 235, 0.24);
+      --zone-blue-border: rgba(37, 99, 235, 0.22);
 
-      --radius-xl: 22px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 var(--glass-highlight);
-      --shadow-button: 0 6px 18px rgba(15, 23, 42, 0.065), 0 2px 4px rgba(15, 23, 42, 0.055), inset 0 1px 0 #ffffff;
-      --shadow-elevated: 0 14px 32px rgba(15, 23, 42, 0.10), 0 4px 10px rgba(56, 169, 181, 0.10), inset 0 1px 0 #ffffff;
-      --transition-fast: 190ms cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-xl: 26px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.038), 0 1px 3px rgba(15, 23, 42, 0.025);
+      --shadow-button: 0 4px 16px rgba(15, 23, 42, 0.042), 0 1px 2px rgba(15, 23, 42, 0.025);
+      --shadow-elevated: 0 10px 26px rgba(15, 23, 42, 0.075), 0 2px 6px rgba(15, 23, 42, 0.035);
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html {
@@ -96,11 +97,6 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 15% 6%, rgba(255, 255, 255, 0.92) 0%, transparent 48%),
-        radial-gradient(circle at 88% 12%, rgba(226, 232, 240, 0.72) 0%, transparent 50%),
-        radial-gradient(circle at 50% 96%, rgba(255, 255, 255, 0.75) 0%, transparent 55%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
@@ -111,31 +107,20 @@
       max-width: 1460px;
       width: 100%;
       margin: 0 auto;
-      padding: 0.75rem 0.78rem;
+      padding: 0.85rem 0.82rem;
     }
 
     /* =========================================================================
-       DISTINCT DEEP SLATE-TEAL HEADER BANNER (FRONT PAGE ONLY)
+       TOP CENTERED PILL HEADER (MATCHING HA "CURRENT WEATHER" PILL)
        ========================================================================= */
     .hero-splash-banner {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #16222c 0%, #173a45 55%, #154c58 100%);
-      border: 1px solid rgba(56, 169, 181, 0.35);
-      border-bottom: 2.5px solid #38a9b5;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-      border-radius: var(--radius-lg);
-      padding: 0.92rem 1.15rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-splash-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 92% 18%, rgba(56, 169, 181, 0.24) 0%, transparent 55%);
-      pointer-events: none;
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
+      border-radius: 999px;
+      padding: 0.88rem 1.6rem;
+      margin-bottom: 1.05rem;
+      text-align: center;
     }
 
     .hero-splash-banner.hidden {
@@ -143,30 +128,27 @@
     }
 
     .hero-compact-row {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      gap: 0.22rem;
-    }
-
-    .hero-title {
-      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 1.24rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      line-height: 1.18;
+      gap: 0.16rem;
     }
 
     .hero-venue {
-      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      color: rgba(226, 232, 240, 0.88);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
     }
 
     .badge-pill {
@@ -177,9 +159,9 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(56, 169, 181, 0.12);
+      background: rgba(20, 134, 146, 0.10);
       color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.28);
+      border: 1px solid rgba(20, 134, 146, 0.22);
       font-variant-numeric: tabular-nums;
     }
 
@@ -189,49 +171,46 @@
       align-items: center;
       justify-content: center;
       min-width: 32px;
-      padding: 0.18rem 0.52rem;
-      border-radius: 8px;
-      background: rgba(56, 169, 181, 0.12);
-      border: 1px solid rgba(56, 169, 181, 0.38);
+      padding: 0.18rem 0.54rem;
+      border-radius: 999px;
+      background: rgba(20, 134, 146, 0.10);
+      border: 1px solid rgba(20, 134, 146, 0.26);
       color: var(--stat-pts);
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
     .pts-pill-badge.team-total-pts {
-      padding: 0.14rem 0.46rem;
-      font-size: 0.84rem;
-      border-radius: 7px;
-      background: rgba(56, 169, 181, 0.14);
+      padding: 0.14rem 0.48rem;
+      font-size: 0.82rem;
+      background: rgba(20, 134, 146, 0.12);
       color: #116f79;
     }
 
     .pts-pill-badge.member-pts {
-      padding: 0.12rem 0.42rem;
-      font-size: 0.8rem;
-      border-radius: 6px;
-      background: rgba(56, 169, 181, 0.11);
-      border-color: rgba(56, 169, 181, 0.34);
+      padding: 0.12rem 0.44rem;
+      font-size: 0.78rem;
+      background: rgba(20, 134, 146, 0.09);
+      border-color: rgba(20, 134, 146, 0.24);
       color: var(--stat-pts);
       margin-right: 0.24rem;
     }
 
-    /* Squared-off glass border with no background for Day 1 & Day 2 points */
+    /* Rounded Pill for Day 1 & Day 2 points */
     .day-pts-square {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-width: 28px;
-      padding: 0.12rem 0.42rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(56, 169, 181, 0.48);
+      padding: 0.12rem 0.44rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid rgba(20, 134, 146, 0.34);
       color: var(--stat-pts);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
@@ -239,7 +218,7 @@
     /* Visual separation gap between Overall (Combined) and Day 1 columns */
     table.tight-ind-table th.d1-split-gap,
     table.tight-ind-table tbody tr.ind-data-row td.d1-split-gap {
-      border-left: 1.5px solid rgba(15, 23, 42, 0.14);
+      border-left: 1.5px solid rgba(15, 23, 42, 0.11);
       padding-left: 0.72rem;
     }
 
@@ -264,7 +243,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Views & Floating Glass Back Pill */
+    /* Views & Floating Pure-White Back Pill */
     .view-section {
       display: none;
       animation: fadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -287,18 +266,16 @@
       display: none;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
       color: var(--text-primary);
-      padding: 0.64rem 1.24rem;
+      padding: 0.66rem 1.28rem;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
       transition: all var(--transition-fast);
     }
 
@@ -308,9 +285,9 @@
 
     .floating-back-btn:hover {
       background: #ffffff;
-      border-color: rgba(56, 169, 181, 0.55);
+      border-color: rgba(20, 134, 146, 0.45);
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
     .floating-back-btn:active {
@@ -318,105 +295,162 @@
     }
 
     /* =========================================================================
-       TACTILE CLICKABLE BENTO HUB NAVIGATION SYSTEM (COOL MARINE SPECTRUM)
+       MUSHROOM / MATERIAL YOU SECTION HEADERS & BENTO HUB NAVIGATION
        ========================================================================= */
     .bento-hub-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.88rem;
+      gap: 1.05rem;
     }
 
-    .bento-tier-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
+    .mushroom-section-hdr {
+      display: flex;
+      align-items: center;
+      gap: 0.52rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin: 0 0 0.52rem 0.25rem;
+    }
+
+    .mushroom-section-hdr svg {
+      width: 19px;
+      height: 19px;
       color: var(--text-secondary);
-      margin: 0 0 0.38rem 0.18rem;
+      flex-shrink: 0;
     }
 
     .bento-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.68rem;
+      gap: 0.72rem;
     }
 
     .bento-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.66rem;
+      gap: 0.7rem;
     }
 
-    /* Circular Action Badge inside every front-page button */
+    /* Soft Pastel Circular Icon Badge (Inspired by Hive Thermostat Card) */
+    .mush-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+
+    .mush-icon-circle svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2.1;
+    }
+
+    .mush-icon-circle.compact {
+      width: 38px;
+      height: 38px;
+    }
+
+    .mush-icon-circle.compact svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mush-icon-circle.teal {
+      background: #e1f4f6;
+      color: #148692;
+    }
+
+    .mush-icon-circle.blue {
+      background: #e2effc;
+      color: #0369a1;
+    }
+
+    .mush-icon-circle.peach {
+      background: #fdebd8;
+      color: #c2590c;
+    }
+
+    .mush-icon-circle.indigo {
+      background: #e8eafe;
+      color: #4338ca;
+    }
+
+    /* Circular Action Badge inside front-page cards */
     .hub-arrow {
       width: 28px;
       height: 28px;
-      border-radius: 999px;
-      background: rgba(56, 169, 181, 0.14);
-      border: 1px solid rgba(56, 169, 181, 0.32);
-      color: var(--stat-pts);
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.02rem;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
     }
 
     .hub-arrow.compact-arrow {
       width: 24px;
       height: 24px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
-    /* TIER 1: Soft Sea-Teal Shaded Cards (Insights & Personal Performance) */
+    /* TIER 1: Insights & Personal Performance (Soft Sea-Teal Pastel Tint) */
     .bento-insight-card {
-      background: linear-gradient(155deg, rgba(235, 249, 250, 0.96) 0%, rgba(220, 243, 246, 0.88) 100%);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(56, 169, 181, 0.30);
-      border-bottom: 2.5px solid rgba(20, 134, 146, 0.35);
-      border-radius: 16px;
-      padding: 0.92rem 1rem;
+      background: #f2fbfc;
+      border: 1px solid rgba(20, 134, 146, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1.05rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.72rem;
-      box-shadow: 0 6px 18px rgba(20, 134, 146, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      gap: 0.78rem;
+      box-shadow: var(--shadow-button);
       user-select: none;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
     .bento-insight-card:hover {
       transform: translateY(-2px);
-      background: linear-gradient(155deg, rgba(244, 252, 253, 0.99) 0%, rgba(229, 247, 249, 0.95) 100%);
-      border-color: rgba(56, 169, 181, 0.62);
-      border-bottom-color: #148692;
+      background: #ffffff;
+      border-color: rgba(20, 134, 146, 0.36);
       box-shadow: var(--shadow-elevated);
     }
 
     .bento-insight-card:active {
       transform: scale(0.985) translateY(0);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-insight-left {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+      min-width: 0;
     }
 
     .bento-insight-eyebrow {
       font-size: 0.62rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--stat-pts);
-      margin-bottom: 0.16rem;
+      margin-bottom: 0.12rem;
     }
 
     .bento-insight-title {
       font-size: 0.98rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.015em;
       line-height: 1.2;
@@ -424,61 +458,50 @@
 
     .bento-insight-sub {
       font-size: 0.73rem;
-      font-weight: 500;
-      color: #374151;
-      margin-top: 0.18rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 0.16rem;
       line-height: 1.32;
     }
 
-    /* TIER 2: Crisp Coastal-Sky / Slate-Blue Shaded Cards (Championship Leaderboards) */
+    /* TIER 2: Championship Leaderboards (Soft Coastal Sky Tint) */
     .bento-spotlight-card {
-      background: linear-gradient(155deg, rgba(238, 245, 253, 0.96) 0%, rgba(224, 236, 250, 0.88) 100%);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(3, 105, 161, 0.24);
-      border-bottom: 2.5px solid rgba(3, 105, 161, 0.32);
-      border-radius: 16px;
-      padding: 0.88rem 0.98rem;
+      background: #f3f8fe;
+      border: 1px solid rgba(3, 105, 161, 0.13);
+      border-radius: var(--radius-lg);
+      padding: 0.92rem 1.02rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.54rem;
-      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      gap: 0.58rem;
+      box-shadow: var(--shadow-button);
       user-select: none;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
     .bento-spotlight-card:hover {
       transform: translateY(-2px);
-      background: linear-gradient(155deg, rgba(246, 250, 255, 0.99) 0%, rgba(232, 242, 253, 0.95) 100%);
-      border-color: rgba(3, 105, 161, 0.52);
-      border-bottom-color: #0369a1;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10), 0 4px 10px rgba(3, 105, 161, 0.12), inset 0 1px 0 #ffffff;
+      background: #ffffff;
+      border-color: rgba(3, 105, 161, 0.34);
+      box-shadow: var(--shadow-elevated);
     }
 
     .bento-spotlight-card:active {
       transform: scale(0.985) translateY(0);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
-    .bento-spotlight-card .hub-arrow {
-      background: rgba(3, 105, 161, 0.12);
-      border-color: rgba(3, 105, 161, 0.28);
-      color: var(--stat-len);
     }
 
     .bento-spotlight-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .bento-spotlight-title {
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.01em;
       line-height: 1.2;
@@ -486,9 +509,9 @@
 
     .bento-spotlight-sub {
       font-size: 0.72rem;
-      font-weight: 500;
-      color: #374151;
-      margin-top: 0.16rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
       line-height: 1.32;
     }
 
@@ -497,82 +520,80 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.45rem;
-      padding-top: 0.44rem;
-      border-top: 1px solid rgba(3, 105, 161, 0.12);
+      padding-top: 0.46rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.055);
     }
 
     .bento-live-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.18rem 0.58rem;
+      padding: 0.18rem 0.62rem;
       border-radius: 999px;
       font-size: 0.65rem;
       font-weight: 700;
-      background: rgba(3, 105, 161, 0.11);
+      background: #ffffff;
       color: var(--stat-len);
-      border: 1px solid rgba(3, 105, 161, 0.26);
+      border: 1px solid rgba(3, 105, 161, 0.18);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast);
     }
 
-    .bento-spotlight-card:hover .bento-live-pill {
-      background: rgba(3, 105, 161, 0.17);
-      border-color: rgba(3, 105, 161, 0.42);
-    }
-
-    /* TIER 3: Cool Frosted Slate-Periwinkle Shaded Cards (Sessions & Special Draws) */
+    /* TIER 3: Sessions & Special Draws (Mushroom Mode Squircle Tiles) */
     .bento-compact-card {
-      background: linear-gradient(160deg, rgba(242, 244, 252, 0.96) 0%, rgba(231, 235, 250, 0.90) 100%);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(67, 56, 202, 0.20);
-      border-bottom: 2.5px solid rgba(67, 56, 202, 0.28);
-      border-radius: 15px;
-      padding: 0.8rem 0.86rem;
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 0.86rem 0.92rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.5rem;
-      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      gap: 0.55rem;
+      box-shadow: var(--shadow-button);
       user-select: none;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
-    .bento-compact-card.accent-d1 { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(67, 56, 202, 0.45); }
-    .bento-compact-card.accent-d2 { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(2, 132, 199, 0.45); }
-    .bento-compact-card.accent-big { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(79, 70, 229, 0.45); }
-    .bento-compact-card.accent-mystery { box-shadow: 0 6px 16px rgba(67, 56, 202, 0.06), inset 0 2.5px 0 rgba(56, 169, 181, 0.55); }
+    /* Subtle Active Mushroom Mode Tints (matching the soft coral "Heat" tile in screenshot) */
+    .bento-compact-card.accent-d1 { background: #f6f7fe; border-color: rgba(67, 56, 202, 0.13); }
+    .bento-compact-card.accent-d2 { background: #fef7f2; border-color: rgba(194, 89, 12, 0.14); }
+    .bento-compact-card.accent-big { background: #fff6f4; border-color: rgba(220, 38, 38, 0.13); }
+    .bento-compact-card.accent-mystery { background: #f3fbfc; border-color: rgba(20, 134, 146, 0.14); }
 
     .bento-compact-card:hover {
       transform: translateY(-2px);
-      background: linear-gradient(160deg, rgba(248, 249, 255, 0.99) 0%, rgba(238, 241, 253, 0.96) 100%);
-      border-color: rgba(67, 56, 202, 0.45);
-      border-bottom-color: #4338ca;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09), 0 4px 10px rgba(67, 56, 202, 0.10), inset 0 1px 0 #ffffff;
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.16);
+      box-shadow: var(--shadow-elevated);
     }
 
     .bento-compact-card:active {
       transform: scale(0.982) translateY(0);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-compact-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
     }
 
     .bento-compact-title {
-      font-size: 0.86rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.01em;
       line-height: 1.22;
+      margin-top: 0.42rem;
     }
 
     .bento-compact-sub {
-      font-size: 0.69rem;
-      font-weight: 500;
-      color: #374151;
+      font-size: 0.70rem;
+      font-weight: 400;
+      color: var(--text-secondary);
       margin-top: 0.16rem;
       line-height: 1.3;
     }
@@ -584,55 +605,41 @@
       gap: 0.35rem;
       font-size: 0.67rem;
       font-weight: 700;
-      color: var(--accent-indigo);
-      padding-top: 0.38rem;
-      border-top: 1px solid rgba(67, 56, 202, 0.12);
-    }
-
-    .bento-compact-card .hub-arrow {
-      background: rgba(67, 56, 202, 0.10);
-      border-color: rgba(67, 56, 202, 0.24);
-      color: var(--accent-indigo);
+      color: var(--text-muted);
+      padding-top: 0.4rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.055);
     }
 
     /* Interactive Chevron Pill Hover & Tap Response */
     .bento-insight-card:hover .hub-arrow,
     .bento-insight-card:active .hub-arrow {
       background: #148692;
-      border-color: #148692;
       color: #ffffff;
       transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(20, 134, 146, 0.36);
     }
 
     .bento-spotlight-card:hover .hub-arrow,
     .bento-spotlight-card:active .hub-arrow {
       background: #0369a1;
-      border-color: #0369a1;
       color: #ffffff;
       transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.36);
     }
 
     .bento-compact-card:hover .hub-arrow,
     .bento-compact-card:active .hub-arrow {
-      background: #4338ca;
-      border-color: #4338ca;
+      background: #111827;
       color: #ffffff;
       transform: translateX(2px);
-      box-shadow: 0 3px 10px rgba(67, 56, 202, 0.34);
     }
 
-    /* Frosted White Glass Cards */
+    /* Pure-White Rounded Cards */
     .glass-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-xl);
-      padding: 0.88rem 0.92rem;
+      padding: 0.96rem 1rem;
       box-shadow: var(--shadow-card);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.92rem;
       width: 100%;
     }
 
@@ -641,12 +648,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
-      margin-bottom: 0.62rem;
+      margin-bottom: 0.68rem;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-primary);
       display: flex;
@@ -656,79 +663,79 @@
     }
 
     .card-subtitle {
-      font-size: 0.81rem;
+      font-size: 0.80rem;
       color: var(--text-secondary);
     }
 
-    /* Anchor Band: Top 6-Column Frosted White KPI Card */
+    /* =========================================================================
+       INDIVIDUAL SQUIRCLE KPI TILES (MATCHING HA 20.1°C / 11.3°C / 80.0% TILES)
+       ========================================================================= */
     .kpi-unified-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.78) 100%);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-lg);
-      padding: 0.72rem 0.45rem;
-      margin-bottom: 0.95rem;
-      box-shadow: var(--shadow-card);
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-bottom: 1.05rem;
+      box-shadow: none;
       width: 100%;
     }
 
     .kpi-unified-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.62rem;
       align-items: stretch;
     }
 
     .kpi-cell {
-      padding: 0.35rem 0.75rem;
-      border-right: 1px solid var(--hairline-subtle);
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 0.82rem 0.65rem;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       justify-content: center;
       min-width: 0;
     }
 
-    .kpi-cell:last-child {
-      border-right: none;
-    }
-
     .kpi-label {
-      font-size: 0.67rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
       font-weight: 700;
       line-height: 1.2;
     }
 
     .kpi-value {
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       font-weight: 800;
       color: var(--text-primary);
-      margin: 0.12rem 0;
+      margin: 0.16rem 0;
       letter-spacing: -0.02em;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       color: var(--text-secondary);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
       font-variant-numeric: tabular-nums;
     }
 
     /* Clean Solid-Bar Vertical Chart Strip */
     .rings-strip-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-xl);
-      padding: 0.92rem 0.72rem;
+      padding: 0.98rem 0.85rem;
       box-shadow: var(--shadow-card);
       margin-bottom: 0;
       width: 100%;
@@ -738,8 +745,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.72rem;
-      padding: 0 0.25rem;
+      margin-bottom: 0.75rem;
+      padding: 0 0.2rem;
       flex-wrap: wrap;
       gap: 0.4rem;
     }
@@ -749,6 +756,9 @@
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
     }
 
     .session-donuts-grid {
@@ -758,20 +768,19 @@
     }
 
     .session-donut-card {
-      background: var(--bg-card);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 0.62rem 0.45rem 0.6rem;
+      padding: 0.68rem 0.52rem 0.64rem;
       display: flex;
       flex-direction: column;
-      gap: 0.48rem;
+      gap: 0.5rem;
     }
 
     .session-donut-card.total-hero-card {
       grid-column: 1 / -1;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.74) 100%);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .daily-breakdown-divider {
@@ -791,27 +800,25 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.16), transparent);
+      background: rgba(15, 23, 42, 0.10);
     }
 
     .daily-breakdown-divider span {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
-      padding: 0.22rem 0.85rem;
+      padding: 0.24rem 0.9rem;
       border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-button);
     }
 
     .session-donut-card-title {
-      font-size: 0.92rem;
+      font-size: 0.90rem;
       font-weight: 700;
       color: var(--text-primary);
       text-align: center;
@@ -825,29 +832,29 @@
     }
 
     .overall-hero-pill {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      background: rgba(56, 169, 181, 0.12);
+      background: rgba(20, 134, 146, 0.11);
       color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.28);
-      padding: 0.14rem 0.52rem;
+      border: 1px solid rgba(20, 134, 146, 0.24);
+      padding: 0.14rem 0.54rem;
       border-radius: 999px;
     }
 
     .donut-pair-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.48rem;
+      gap: 0.52rem;
       align-items: stretch;
     }
 
     .bar-chart-slot {
-      background: rgba(255, 255, 255, 0.84);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-sm);
-      padding: 0.48rem 0.28rem 0.42rem;
+      padding: 0.52rem 0.32rem 0.44rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -861,19 +868,19 @@
       justify-content: space-between;
       gap: 0.2rem;
       margin-bottom: 0.32rem;
-      padding: 0 0.24rem;
+      padding: 0 0.28rem;
     }
 
     .bar-chart-metric-name {
-      font-size: 0.73rem;
+      font-size: 0.70rem;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
     }
 
     .bar-chart-total-badge {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--stat-len);
       font-variant-numeric: tabular-nums;
@@ -887,7 +894,7 @@
       gap: 0.15rem;
       align-items: end;
       padding-top: 1.1rem;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.14);
     }
 
     .vbar-col {
@@ -914,11 +921,10 @@
 
     .vbar-fill {
       width: 100%;
-      border-radius: 6px 6px 0 0;
+      border-radius: 7px 7px 0 0;
       transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
       min-height: 3px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .vbar-val-tag {
@@ -952,18 +958,16 @@
 
     /* Sleek Section Header for Day 1 (Night) vs. Day 2 (Day) Performance */
     .session-sleek-header {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
       flex-wrap: wrap;
-      padding: 0.58rem 0.88rem;
-      margin-bottom: 0.65rem;
+      padding: 0.68rem 0.96rem;
+      margin-bottom: 0.72rem;
       box-shadow: var(--shadow-card);
     }
 
@@ -983,7 +987,7 @@
     }
 
     /* =========================================================================
-       STRUCTURED SIDE-BY-SIDE METRIC CARDS (NO OVERLAPPING / COLLIDING DATA)
+       STRUCTURED SIDE-BY-SIDE METRIC CARDS (PURE-WHITE MATERIAL YOU CARDS)
        ========================================================================= */
     .session-h2h-grid {
       display: grid;
@@ -994,17 +998,15 @@
     }
 
     .sh2h-metric-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 0.9rem 0.96rem;
+      padding: 0.94rem 1rem;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.58rem;
+      gap: 0.6rem;
     }
 
     .sh2h-metric-card.full-span-card {
@@ -1020,17 +1022,17 @@
     }
 
     .sh2h-title {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 800;
-      color: var(--text-secondary);
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .sh2h-edge-badge {
       font-size: 0.69rem;
       font-weight: 700;
-      padding: 0.16rem 0.58rem;
+      padding: 0.16rem 0.6rem;
       border-radius: 999px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -1039,19 +1041,19 @@
     .sh2h-edge-badge.d1 {
       background: rgba(67, 56, 202, 0.09);
       color: var(--accent-indigo);
-      border: 1px solid rgba(67, 56, 202, 0.22);
+      border: 1px solid rgba(67, 56, 202, 0.20);
     }
 
     .sh2h-edge-badge.d2 {
-      background: rgba(180, 83, 9, 0.10);
+      background: rgba(194, 89, 12, 0.10);
       color: var(--stat-fish);
-      border: 1px solid rgba(180, 83, 9, 0.24);
+      border: 1px solid rgba(194, 89, 12, 0.22);
     }
 
     .sh2h-edge-badge.even {
-      background: rgba(56, 169, 181, 0.12);
+      background: rgba(20, 134, 146, 0.10);
       color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.28);
+      border: 1px solid rgba(20, 134, 146, 0.22);
     }
 
     /* Bounded 2-Column Side-by-Side Comparison Boxes */
@@ -1063,29 +1065,28 @@
     }
 
     .sh2h-side-box {
-      background: rgba(248, 250, 252, 0.90);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 0.56rem 0.66rem;
+      padding: 0.58rem 0.68rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
-      box-shadow: inset 0 1px 0 #ffffff;
     }
 
     .sh2h-side-box.d1-accent {
-      background: linear-gradient(180deg, rgba(245, 246, 255, 0.92) 0%, rgba(255, 255, 255, 0.86) 100%);
-      border-color: rgba(67, 56, 202, 0.18);
+      background: #f5f6ff;
+      border-color: rgba(67, 56, 202, 0.14);
     }
 
     .sh2h-side-box.d2-accent {
-      background: linear-gradient(180deg, rgba(255, 250, 242, 0.92) 0%, rgba(255, 255, 255, 0.86) 100%);
-      border-color: rgba(180, 83, 9, 0.18);
+      background: #fef8f2;
+      border-color: rgba(194, 89, 12, 0.15);
     }
 
     .sh2h-side-box.dimmed {
-      opacity: 0.82;
+      opacity: 0.80;
     }
 
     .sh2h-side-box.dimmed .sh2h-side-val {
@@ -1145,7 +1146,7 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(15, 23, 42, 0.07);
       overflow: hidden;
       display: flex;
       gap: 2px;
@@ -1172,7 +1173,7 @@
     }
 
     /* =========================================================================
-       FULL-WIDTH SHADED ZONE BREAKDOWN: NIGHT VS. DAY (RECLAIMED WIDTH + EXTRA STATS)
+       FULL-WIDTH SHADED ZONE BREAKDOWN: NIGHT VS. DAY
        ========================================================================= */
     .zone-nd-header-row {
       display: grid;
@@ -1180,9 +1181,9 @@
       gap: 0.55rem;
       padding: 0 0.25rem 0.2rem;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
@@ -1197,34 +1198,33 @@
       display: flex;
       flex-direction: column;
       gap: 0.44rem;
-      padding: 0.62rem 0.68rem;
+      padding: 0.64rem 0.7rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-glass);
       border-left-width: 4.5px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .zone-nd-row[data-zone="Red Zone"] {
-      background: linear-gradient(135deg, rgba(254, 226, 226, 0.76) 0%, rgba(255, 245, 245, 0.90) 100%);
-      border-color: rgba(220, 38, 38, 0.22);
+      background: #fef2f2;
+      border-color: rgba(220, 38, 38, 0.18);
       border-left-color: #dc2626;
     }
 
     .zone-nd-row[data-zone="Yellow Zone"] {
-      background: linear-gradient(135deg, rgba(254, 249, 195, 0.82) 0%, rgba(255, 253, 235, 0.92) 100%);
-      border-color: rgba(202, 138, 4, 0.24);
+      background: #fefce8;
+      border-color: rgba(202, 138, 4, 0.20);
       border-left-color: #ca8a04;
     }
 
     .zone-nd-row[data-zone="Green Zone"] {
-      background: linear-gradient(135deg, rgba(220, 252, 231, 0.76) 0%, rgba(244, 253, 247, 0.90) 100%);
-      border-color: rgba(22, 163, 74, 0.22);
+      background: #f0fdf4;
+      border-color: rgba(22, 163, 74, 0.18);
       border-left-color: #16a34a;
     }
 
     .zone-nd-row[data-zone="Blue Zone"] {
-      background: linear-gradient(135deg, rgba(219, 234, 254, 0.78) 0%, rgba(244, 248, 255, 0.90) 100%);
-      border-color: rgba(37, 99, 235, 0.22);
+      background: #eff6ff;
+      border-color: rgba(37, 99, 235, 0.18);
       border-left-color: #2563eb;
     }
 
@@ -1238,7 +1238,7 @@
       font-weight: 700;
       color: var(--text-primary);
       padding-bottom: 0.34rem;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
       font-variant-numeric: tabular-nums;
     }
 
@@ -1252,9 +1252,9 @@
       font-size: 0.69rem;
       font-weight: 700;
       color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      padding: 0.1rem 0.48rem;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0.1rem 0.5rem;
       border-radius: 999px;
     }
 
@@ -1268,11 +1268,10 @@
       display: flex;
       flex-direction: column;
       gap: 0.22rem;
-      padding: 0.44rem 0.56rem;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      box-shadow: inset 0 1px 0 #ffffff;
+      padding: 0.46rem 0.58rem;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
       font-variant-numeric: tabular-nums;
       min-width: 0;
     }
@@ -1309,73 +1308,71 @@
       font-weight: 600;
       color: var(--text-secondary);
       padding-top: 0.2rem;
-      border-top: 1px dashed rgba(15, 23, 42, 0.09);
+      border-top: 1px dashed rgba(15, 23, 42, 0.08);
     }
 
     /* =========================================================================
-       ZONE WINNERS PANELS — FROSTED WHITE WITH SUBTLE ZONE TINTS
+       ZONE WINNERS PANELS — CLEAN MATERIAL YOU ZONE TINTS
        ========================================================================= */
     .zone-winner-panel {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-xl);
-      padding: 0.88rem 0.85rem;
+      padding: 0.92rem 0.88rem;
       box-shadow: var(--shadow-card);
     }
 
     .zone-winner-panel[data-zone="Red Zone"] {
-      background: linear-gradient(180deg, rgba(254, 226, 226, 0.62) 0%, rgba(255, 255, 255, 0.84) 100%);
-      border-color: rgba(220, 38, 38, 0.22);
+      background: #fef5f5;
+      border-color: rgba(220, 38, 38, 0.18);
     }
     .zone-winner-panel[data-zone="Yellow Zone"] {
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.68) 0%, rgba(255, 255, 255, 0.84) 100%);
-      border-color: rgba(202, 138, 4, 0.24);
+      background: #fefce8;
+      border-color: rgba(202, 138, 4, 0.20);
     }
     .zone-winner-panel[data-zone="Green Zone"] {
-      background: linear-gradient(180deg, rgba(220, 252, 231, 0.62) 0%, rgba(255, 255, 255, 0.84) 100%);
-      border-color: rgba(22, 163, 74, 0.22);
+      background: #f2fdf5;
+      border-color: rgba(22, 163, 74, 0.18);
     }
     .zone-winner-panel[data-zone="Blue Zone"] {
-      background: linear-gradient(180deg, rgba(219, 234, 254, 0.62) 0%, rgba(255, 255, 255, 0.84) 100%);
-      border-color: rgba(37, 99, 235, 0.22);
+      background: #f2f7ff;
+      border-color: rgba(37, 99, 235, 0.18);
     }
 
     .zone-winner-panel[data-zone="Red Zone"] thead th {
-      background: rgba(254, 226, 226, 0.85);
-      border-color: rgba(220, 38, 38, 0.20);
+      background: #fee2e2;
+      border-color: rgba(220, 38, 38, 0.18);
     }
     .zone-winner-panel[data-zone="Red Zone"] tbody tr td {
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(220, 38, 38, 0.14);
+      background: #ffffff;
+      border-color: rgba(220, 38, 38, 0.12);
     }
 
     .zone-winner-panel[data-zone="Yellow Zone"] thead th {
-      background: rgba(254, 249, 195, 0.88);
-      border-color: rgba(202, 138, 4, 0.22);
+      background: #fef9c3;
+      border-color: rgba(202, 138, 4, 0.20);
     }
     .zone-winner-panel[data-zone="Yellow Zone"] tbody tr td {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(202, 138, 4, 0.15);
+      background: #ffffff;
+      border-color: rgba(202, 138, 4, 0.13);
     }
 
     .zone-winner-panel[data-zone="Green Zone"] thead th {
-      background: rgba(220, 252, 231, 0.85);
-      border-color: rgba(22, 163, 74, 0.20);
+      background: #dcfce7;
+      border-color: rgba(22, 163, 74, 0.18);
     }
     .zone-winner-panel[data-zone="Green Zone"] tbody tr td {
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(22, 163, 74, 0.14);
+      background: #ffffff;
+      border-color: rgba(22, 163, 74, 0.12);
     }
 
     .zone-winner-panel[data-zone="Blue Zone"] thead th {
-      background: rgba(219, 234, 254, 0.85);
-      border-color: rgba(37, 99, 235, 0.20);
+      background: #dbeafe;
+      border-color: rgba(37, 99, 235, 0.18);
     }
     .zone-winner-panel[data-zone="Blue Zone"] tbody tr td {
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(37, 99, 235, 0.14);
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.12);
     }
 
     .zt-lbl-d1 {
@@ -1393,7 +1390,7 @@
     }
 
     /* =========================================================================
-       UNIFIED HORIZONTAL GLASS TABLE SYSTEM WITH POINTS-BRACKET SHADING
+       UNIFIED HORIZONTAL CARD-ROW TABLE SYSTEM WITH POINTS-BRACKET SHADING
        ========================================================================= */
     .table-scroll-shell {
       position: relative;
@@ -1411,7 +1408,7 @@
       z-index: 32;
       border-top-right-radius: var(--radius-md);
       border-bottom-right-radius: var(--radius-md);
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.10) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(15, 23, 42, 0.08) 100%);
       transition: opacity 0.2s ease;
     }
 
@@ -1461,7 +1458,7 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     table.two-tier-sticky-table thead tr:nth-child(1) th {
@@ -1476,25 +1473,23 @@
       position: sticky;
       top: 32px;
       z-index: 29;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     table.one-line-team-table.two-tier-sticky-table thead tr:only-child th {
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     table.card-row-table thead th {
-      background: rgba(248, 250, 252, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-secondary);
+      background: #f8fafc;
+      color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       padding: 0.52rem 0.58rem;
       border-top: 1px solid var(--border-glass);
       border-bottom: 1px solid var(--border-glass);
@@ -1521,16 +1516,15 @@
       border-bottom-right-radius: var(--radius-sm);
     }
 
-    /* Unified Frosted White Row Styling */
+    /* Unified Pure-White Row Styling */
     table.card-row-table tbody tr td {
-      background: rgba(255, 255, 255, 0.84);
+      background: #ffffff;
       border-top: 1px solid var(--border-glass);
       border-bottom: 1px solid var(--border-glass);
       padding: 0.52rem 0.58rem;
       color: var(--text-primary);
       vertical-align: middle;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transition: background-color 150ms ease;
     }
 
@@ -1542,7 +1536,7 @@
     }
 
     table.card-row-table tbody tr:hover td {
-      background: #ffffff !important;
+      background: #f1f5f9 !important;
     }
 
     table.card-row-table tbody tr td:first-child {
@@ -1588,7 +1582,7 @@
     .pts-divider-line {
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.16) 14%, rgba(15, 23, 42, 0.16) 86%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.12) 14%, rgba(15, 23, 42, 0.12) 86%, transparent 100%);
     }
 
     /* Individual & Team Table Headers */
@@ -1600,34 +1594,34 @@
     table.two-tier-sticky-table th.group-th {
       text-align: center;
       padding: 0.36rem 0.42rem;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.06em;
     }
 
     table.two-tier-sticky-table th.group-th.overall-grp {
       color: var(--stat-pts);
-      background: rgba(241, 245, 249, 0.96);
+      background: #f1f5f9;
       border-left: 1px solid var(--border-glass);
     }
 
     table.two-tier-sticky-table th.group-th.d1-grp {
       color: var(--accent-indigo);
-      background: rgba(241, 245, 249, 0.96);
+      background: #f1f5f9;
       border-left: 1px solid var(--border-glass);
     }
 
     table.two-tier-sticky-table th.group-th.d2-grp {
       color: var(--stat-fish);
-      background: rgba(241, 245, 249, 0.96);
+      background: #f1f5f9;
       border-left: 1px solid var(--border-glass);
     }
 
     table.two-tier-sticky-table th.sub-th {
       padding: 0.38rem 0.38rem;
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       text-align: center;
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--text-secondary);
+      background: #ffffff;
+      color: var(--text-muted);
     }
 
     table.two-tier-sticky-table th.sub-th.left-align {
@@ -1669,11 +1663,11 @@
 
     /* Subtle Identity Anchor Accent */
     table.two-tier-sticky-table thead tr:nth-child(1) th.identity-anchor-hdr {
-      background: rgba(241, 245, 249, 0.96) !important;
+      background: #f1f5f9 !important;
     }
 
     table.two-tier-sticky-table thead tr:nth-child(2) th.identity-anchor-hdr {
-      background: rgba(255, 255, 255, 0.96) !important;
+      background: #ffffff !important;
     }
 
     /* Uppercase 2-Line Wrapped Angler & Team Names */
@@ -1711,12 +1705,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.14rem 0.56rem;
-      border-radius: 8px;
-      background: rgba(67, 56, 202, 0.09);
-      border: 1px solid rgba(67, 56, 202, 0.22);
+      padding: 0.14rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.08);
+      border: 1px solid rgba(67, 56, 202, 0.18);
       color: var(--accent-indigo);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       font-style: italic;
     }
@@ -1731,7 +1725,7 @@
     .mp-status-badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.16rem 0.54rem;
+      padding: 0.16rem 0.56rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -1745,9 +1739,9 @@
     }
 
     .mp-status-badge.guard {
-      background: rgba(180, 83, 9, 0.10);
+      background: rgba(194, 89, 12, 0.10);
       color: var(--stat-fish);
-      border: 1px solid rgba(180, 83, 9, 0.24);
+      border: 1px solid rgba(194, 89, 12, 0.22);
     }
 
     /* Team Leaderboard Row Cells */
@@ -1923,29 +1917,26 @@
       color: var(--text-secondary);
     }
 
-    /* Glass Select Dropdowns */
+    /* Clean Rounded Select Dropdowns */
     .glass-select {
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
-      background-color: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background-color: #f8fafc;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23148692' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.85rem center;
+      background-position: right 0.9rem center;
       background-size: 14px 14px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(15, 23, 42, 0.10);
       color: var(--text-primary);
-      padding: 0.62rem 2.35rem 0.62rem 0.92rem;
-      border-radius: var(--radius-md);
+      padding: 0.64rem 2.4rem 0.64rem 0.96rem;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.90rem;
       font-weight: 700;
       outline: none;
       min-width: 245px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
       transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
@@ -1955,18 +1946,19 @@
     }
 
     .glass-select:hover {
-      border-color: rgba(56, 169, 181, 0.55);
+      border-color: rgba(20, 134, 146, 0.45);
       background-color: #ffffff;
     }
 
     .glass-select:focus {
       border-color: var(--stat-pts);
-      box-shadow: 0 0 0 3px rgba(56, 169, 181, 0.18);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(20, 134, 146, 0.14);
     }
 
     .report-empty-prompt {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px dashed rgba(15, 23, 42, 0.18);
+      background: #f8fafc;
+      border: 1px dashed rgba(15, 23, 42, 0.14);
       border-radius: var(--radius-md);
       padding: 1.65rem 1.2rem;
       text-align: center;
@@ -1987,18 +1979,17 @@
     }
 
     /* =========================================================================
-       FROSTED TRAJECTORY & 3-STAT SUMMARY CARD (MATCHES OVERVIEW LAYOUT)
+       TRAJECTORY & 3-STAT SUMMARY CARD
        ========================================================================= */
     .trajectory-graphic-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.76) 100%);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 0.88rem 0.96rem;
-      margin-bottom: 0.9rem;
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      padding: 0.92rem 1rem;
+      margin-bottom: 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.62rem;
+      gap: 0.64rem;
     }
 
     .traj-top-header {
@@ -2010,11 +2001,11 @@
     }
 
     .traj-eyebrow-lbl {
-      font-size: 0.74rem;
-      font-weight: 800;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--stat-pts);
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
     }
 
     .traj-delta-badge {
@@ -2022,7 +2013,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.24rem;
-      padding: 0.18rem 0.62rem;
+      padding: 0.18rem 0.64rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -2037,15 +2028,15 @@
     }
 
     .traj-delta-badge.down {
-      background: rgba(185, 28, 28, 0.09);
+      background: rgba(185, 28, 28, 0.08);
       color: #b91c1c;
-      border: 1px solid rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(185, 28, 28, 0.20);
     }
 
     .traj-delta-badge.steady {
-      background: rgba(3, 105, 161, 0.09);
+      background: rgba(3, 105, 161, 0.08);
       color: var(--stat-len);
-      border: 1px solid rgba(3, 105, 161, 0.22);
+      border: 1px solid rgba(3, 105, 161, 0.20);
     }
 
     .traj-node-tag {
@@ -2058,7 +2049,7 @@
     }
 
     .traj-node-rank {
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.15;
@@ -2087,7 +2078,7 @@
     .personal-extras-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-top: 0.58rem;
+      padding-top: 0.62rem;
       border-top: 1px solid var(--hairline-subtle);
     }
 
@@ -2107,10 +2098,10 @@
     }
 
     .p-extra-lbl {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       line-height: 1.15;
     }
@@ -2141,63 +2132,58 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 5 Motif Cards: 5-Column Balanced Grid on Desktop, 2-Column on Mobile */
+    /* =========================================================================
+       5 RADIAL TICK-MARK DIAL CARDS (MATCHING HIVE THERMOSTAT DIAL)
+       ========================================================================= */
     .gauges-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.78rem;
       margin-bottom: 0.25rem;
     }
 
     .gauge-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      padding: 0.9rem 0.65rem;
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 0.65rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: inset 0 1px 0 #ffffff;
       min-width: 0;
     }
 
     .gauge-top-heading {
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
       margin-bottom: 0.55rem;
       line-height: 1.2;
     }
 
     .gauge-ring-container {
       position: relative;
-      width: 98px;
-      height: 98px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .gauge-svg {
-      width: 98px;
-      height: 98px;
-      transform: rotate(-90deg);
+      width: 112px;
+      height: 112px;
+      overflow: visible;
     }
 
-    .gauge-track {
-      fill: none;
-      stroke: rgba(15, 23, 42, 0.08);
-      stroke-width: 7.5;
-    }
-
-    .gauge-progress {
-      fill: none;
-      stroke-width: 7.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    .gauge-center-disc {
+      fill: #ffffff;
+      stroke: rgba(15, 23, 42, 0.06);
+      stroke-width: 1;
+      filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.06));
     }
 
     .gauge-inside-text {
@@ -2208,11 +2194,11 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      padding: 0 10px;
+      padding: 0 14px;
     }
 
     .gauge-ordinal {
-      font-size: 1.14rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.08;
@@ -2221,19 +2207,19 @@
 
     .gauge-out-of {
       font-size: 0.64rem;
-      font-weight: 700;
-      color: var(--text-secondary);
+      font-weight: 600;
+      color: var(--text-muted);
       margin-top: 2px;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
 
     .gauge-bottom-compare {
-      margin-top: 0.6rem;
+      margin-top: 0.62rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.16rem;
+      gap: 0.22rem;
       width: 100%;
     }
 
@@ -2245,12 +2231,12 @@
     }
 
     .gauge-best-benchmark {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 600;
       color: var(--text-secondary);
-      background: rgba(248, 250, 252, 0.95);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
-      padding: 0.15rem 0.56rem;
+      padding: 0.16rem 0.58rem;
       border-radius: 999px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -2258,12 +2244,10 @@
 
     /* Opt-In Head-to-Head Comparison */
     .h2h-selector-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-xl);
-      padding: 0.95rem 1rem;
+      padding: 0.98rem 1.02rem;
       box-shadow: var(--shadow-card);
     }
 
@@ -2287,11 +2271,10 @@
     }
 
     .h2h-matchup-banner {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.76) 100%);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-md);
-      padding: 0.78rem 0.9rem;
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      padding: 0.82rem 0.92rem;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
@@ -2306,11 +2289,11 @@
     }
 
     .h2h-matchup-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 800;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--stat-pts);
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
     }
 
     .h2h-overall-record-badge {
@@ -2332,15 +2315,15 @@
     }
 
     .h2h-overall-record-badge.series-lost {
-      background: rgba(185, 28, 28, 0.09);
+      background: rgba(185, 28, 28, 0.08);
       color: #b91c1c;
-      border: 1px solid rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(185, 28, 28, 0.20);
     }
 
     .h2h-overall-record-badge.series-drawn {
-      background: rgba(255, 255, 255, 0.85);
+      background: #ffffff;
       color: var(--stat-pts);
-      border: 1px solid rgba(56, 169, 181, 0.32);
+      border: 1px solid rgba(20, 134, 146, 0.28);
     }
 
     .h2h-player-name {
@@ -2371,9 +2354,9 @@
     }
 
     .h2h-cards-grid .sh2h-metric-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: #f8fafc;
       border: 1px solid var(--border-glass);
-      box-shadow: inset 0 1px 0 #ffffff;
+      box-shadow: none;
     }
 
     .h2h-cards-grid .sh2h-metric-card:first-child {
@@ -2382,9 +2365,9 @@
 
     .zone-chip {
       display: inline-block;
-      padding: 0.12rem 0.48rem;
+      padding: 0.14rem 0.54rem;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .zone-chip.Red { background: var(--zone-red-bg); color: var(--zone-red); border: 1px solid var(--zone-red-border); }
@@ -2408,17 +2391,6 @@
       .kpi-unified-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .kpi-cell {
-        border-right: 1px solid var(--hairline-subtle);
-        border-bottom: 1px solid var(--hairline-subtle);
-        padding: 0.42rem 0.65rem;
-      }
-      .kpi-cell:nth-child(3n) {
-        border-right: none;
-      }
-      .kpi-cell:nth-child(n+4) {
-        border-bottom: none;
-      }
       .bento-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -2435,47 +2407,56 @@
         font-size: 17.5px;
       }
       .container {
-        padding: 0.52rem 0.42rem;
+        padding: 0.58rem 0.48rem;
       }
 
       .hero-splash-banner {
-        padding: 0.78rem 0.94rem;
-        margin-bottom: 0.68rem;
+        border-radius: 26px;
+        padding: 0.82rem 1rem;
+        margin-bottom: 0.82rem;
       }
       .hero-title {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
       }
       .hero-venue {
-        font-size: 0.76rem;
+        font-size: 0.64rem;
       }
       .bento-hub-stack {
-        gap: 0.66rem;
+        gap: 0.78rem;
       }
       .bento-grid-2 {
         grid-template-columns: 1fr;
-        gap: 0.54rem;
+        gap: 0.56rem;
       }
       .bento-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.54rem;
+        gap: 0.56rem;
       }
       .bento-insight-card {
-        padding: 0.76rem 0.86rem;
+        padding: 0.8rem 0.88rem;
       }
       .bento-insight-title {
         font-size: 0.92rem;
       }
       .bento-spotlight-card {
-        padding: 0.76rem 0.86rem;
+        padding: 0.8rem 0.88rem;
       }
       .bento-spotlight-title {
         font-size: 0.9rem;
       }
       .bento-compact-card {
-        padding: 0.68rem 0.72rem;
+        padding: 0.74rem 0.78rem;
       }
       .bento-compact-title {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
+      }
+      .mush-icon-circle {
+        width: 40px;
+        height: 40px;
+      }
+      .mush-icon-circle.compact {
+        width: 34px;
+        height: 34px;
       }
       .hub-arrow {
         width: 26px;
@@ -2509,7 +2490,7 @@
         font-size: 0.64rem;
       }
       .zone-nd-row {
-        padding: 0.52rem 0.5rem;
+        padding: 0.54rem 0.52rem;
         gap: 0.36rem;
       }
       .zone-nd-summary-strip {
@@ -2575,12 +2556,12 @@
       #view-day2zones .glass-card,
       #view-biggest .glass-card,
       #view-secret .glass-card {
-        padding: 0.54rem 0.4rem;
+        padding: 0.56rem 0.44rem;
         border-radius: var(--radius-lg);
       }
 
       .zone-winner-panel {
-        padding: 0.68rem 0.42rem;
+        padding: 0.68rem 0.44rem;
         border-radius: var(--radius-lg);
       }
 
@@ -2595,7 +2576,7 @@
 
       table.card-row-table thead th {
         padding: 0.46rem 0.32rem;
-        font-size: 0.72rem;
+        font-size: 0.70rem;
       }
 
       table.card-row-table tbody tr td {
@@ -2701,7 +2682,7 @@
 
       table.zone-compact-table thead th {
         padding: 0.44rem 0.24rem;
-        font-size: 0.72rem;
+        font-size: 0.70rem;
       }
 
       table.zone-compact-table tbody tr td {
@@ -2718,18 +2699,10 @@
       }
       .kpi-unified-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
       }
-      .kpi-cell:nth-child(3n) {
-        border-right: 1px solid var(--hairline-subtle);
-      }
-      .kpi-cell:nth-child(2n) {
-        border-right: none;
-      }
-      .kpi-cell:nth-child(n+3) {
-        border-bottom: 1px solid var(--hairline-subtle);
-      }
-      .kpi-cell:nth-child(n+5) {
-        border-bottom: none;
+      .kpi-cell {
+        padding: 0.68rem 0.48rem;
       }
       .session-h2h-grid,
       .h2h-cards-grid {
@@ -2748,38 +2721,57 @@
 <body>
   <div class="container">
     <!-- =========================================================
-         DISTINCT DEEP SLATE-TEAL HEADER BANNER (FRONT PAGE ONLY)
+         TOP CENTERED PILL HEADER (FRONT PAGE ONLY)
          ========================================================= -->
     <header class="hero-splash-banner" id="mainSplashHeader">
       <div class="hero-compact-row">
+        <div class="hero-venue" id="matchVenue">ARBROATH & ELLIOT BEACH • OFFICIAL RESULTS</div>
         <h1 class="hero-title" id="matchTitle">SPRA Scottish Shore Championship 2027</h1>
-        <div class="hero-venue" id="matchVenue">Arbroath & Elliot Beach</div>
       </div>
     </header>
 
     <!-- =========================================================
-         VIEW 0: FRONT SPLASH SCREEN (CLICKABLE 3-TIER BENTO HUB)
+         VIEW 0: FRONT SPLASH SCREEN (MUSHROOM / MATERIAL YOU HUB)
          ========================================================= -->
     <main id="view-home" class="view-section active">
       <div class="bento-hub-stack">
         <!-- TIER 1 (TOPMOST): MATCH OVERVIEW & MY MATCH REPORT -->
         <div>
-          <div class="bento-tier-label">Insights & Personal Performance</div>
+          <div class="mushroom-section-hdr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+            <span>Insights & Personal Performance</span>
+          </div>
           <div class="bento-grid-2">
             <button class="bento-insight-card" data-nav="overview">
-              <div>
-                <div class="bento-insight-eyebrow">Championship Analytics</div>
-                <div class="bento-insight-title">Match Overview</div>
-                <div class="bento-insight-sub">Totals, zone charts & Night vs Day breakdown</div>
+              <div class="bento-insight-left">
+                <span class="mush-icon-circle teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="bento-insight-eyebrow">Championship Analytics</div>
+                  <div class="bento-insight-title">Match Overview</div>
+                  <div class="bento-insight-sub">Totals, zone charts & Night vs Day breakdown</div>
+                </div>
               </div>
               <span class="hub-arrow" aria-hidden="true">›</span>
             </button>
 
             <button class="bento-insight-card" data-nav="myreport">
-              <div>
-                <div class="bento-insight-eyebrow">Angler Scorecard</div>
-                <div class="bento-insight-title">My Match Report</div>
-                <div class="bento-insight-sub">Personal trajectory, field rank rings & head-to-head</div>
+              <div class="bento-insight-left">
+                <span class="mush-icon-circle teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="bento-insight-eyebrow">Angler Scorecard</div>
+                  <div class="bento-insight-title">My Match Report</div>
+                  <div class="bento-insight-sub">Personal trajectory, rank dials & head-to-head</div>
+                </div>
               </div>
               <span class="hub-arrow" aria-hidden="true">›</span>
             </button>
@@ -2788,13 +2780,25 @@
 
         <!-- TIER 2: CHAMPIONSHIP STANDINGS SPOTLIGHT -->
         <div>
-          <div class="bento-tier-label">Championship Leaderboards</div>
+          <div class="mushroom-section-hdr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            <span>Championship Leaderboards</span>
+          </div>
           <div class="bento-grid-2">
             <button class="bento-spotlight-card" data-nav="individual">
               <div class="bento-spotlight-top">
-                <div>
-                  <div class="bento-spotlight-title">Individual Leaderboard</div>
-                  <div class="bento-spotlight-sub">Full field standings grouped by points, with Day 1 & Day 2 splits</div>
+                <div class="bento-insight-left">
+                  <span class="mush-icon-circle blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="bento-spotlight-title">Individual Leaderboard</div>
+                    <div class="bento-spotlight-sub">Full field standings grouped by points, with Day 1 & Day 2 splits</div>
+                  </div>
                 </div>
                 <span class="hub-arrow" aria-hidden="true">›</span>
               </div>
@@ -2805,9 +2809,16 @@
 
             <button class="bento-spotlight-card" data-nav="teams">
               <div class="bento-spotlight-top">
-                <div>
-                  <div class="bento-spotlight-title">Team Leaderboard</div>
-                  <div class="bento-spotlight-sub">Full 4-angler team standings & individual contributions</div>
+                <div class="bento-insight-left">
+                  <span class="mush-icon-circle blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="bento-spotlight-title">Team Leaderboard</div>
+                    <div class="bento-spotlight-sub">Full 4-angler team standings & individual contributions</div>
+                  </div>
                 </div>
                 <span class="hub-arrow" aria-hidden="true">›</span>
               </div>
@@ -2818,51 +2829,84 @@
           </div>
         </div>
 
-        <!-- TIER 3: SESSION & SPECIAL DRAWS (2x2 GRID) -->
+        <!-- TIER 3: SESSION & SPECIAL DRAWS (MUSHROOM MODE TILES) -->
         <div>
-          <div class="bento-tier-label">Sessions & Special Draws</div>
+          <div class="mushroom-section-hdr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <span>Sessions & Special Draws</span>
+          </div>
           <div class="bento-grid-4">
             <button class="bento-compact-card accent-d1" data-nav="day1zones">
               <div>
+                <div class="bento-compact-head">
+                  <span class="mush-icon-circle compact indigo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                  </span>
+                  <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
+                </div>
                 <div class="bento-compact-title">Day 1 Zone Winners</div>
                 <div class="bento-compact-sub">Night session across Red, Yellow, Green & Blue</div>
               </div>
               <div class="bento-compact-meta">
                 <span>Night Session</span>
-                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
             <button class="bento-compact-card accent-d2" data-nav="day2zones">
               <div>
+                <div class="bento-compact-head">
+                  <span class="mush-icon-circle compact peach" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+                    </svg>
+                  </span>
+                  <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
+                </div>
                 <div class="bento-compact-title">Day 2 Zone Winners</div>
                 <div class="bento-compact-sub">Day session across Red, Yellow, Green & Blue</div>
               </div>
               <div class="bento-compact-meta">
                 <span>Day Session</span>
-                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
             <button class="bento-compact-card accent-big" data-nav="biggest">
               <div>
+                <div class="bento-compact-head">
+                  <span class="mush-icon-circle compact peach" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>
+                    </svg>
+                  </span>
+                  <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
+                </div>
                 <div class="bento-compact-title">Biggest Fish</div>
                 <div class="bento-compact-sub">Top 5 longest individual specimens recorded</div>
               </div>
               <div class="bento-compact-meta">
                 <span>Top 5 Specimens</span>
-                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
 
             <button class="bento-compact-card accent-mystery" data-nav="secret">
               <div>
+                <div class="bento-compact-head">
+                  <span class="mush-icon-circle compact teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>
+                    </svg>
+                  </span>
+                  <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
+                </div>
                 <div class="bento-compact-title">Mystery Pairs</div>
                 <div class="bento-compact-sub">Wildcard mystery pairing ranked by combined length</div>
               </div>
               <div class="bento-compact-meta">
                 <span>Wildcard Draw</span>
-                <span class="hub-arrow compact-arrow" aria-hidden="true">›</span>
               </div>
             </button>
           </div>
@@ -2878,10 +2922,15 @@
 
       <div class="rings-strip-card">
         <div class="rings-strip-header">
-          <div class="rings-strip-title">Fish Length & Fish Count Breakdown</div>
+          <div class="rings-strip-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/>
+            </svg>
+            <span>Fish Length & Fish Count Breakdown</span>
+          </div>
         </div>
         <div class="session-donuts-grid" id="sessionDonutsGrid"></div>
-        <div id="zoneNightDaySlot" style="margin-top: 0.75rem;"></div>
+        <div id="zoneNightDaySlot" style="margin-top: 0.78rem;"></div>
       </div>
 
       <div class="daily-breakdown-divider section-gap-divider" role="separator" aria-label="Daily Comparison">
@@ -3010,14 +3059,14 @@
     </section>
 
     <!-- =========================================================
-         VIEW 6: MY MATCH REPORT (TRAJECTORY + 5 RINGS + H2H)
+         VIEW 6: MY MATCH REPORT (TRAJECTORY + 5 RADIAL DIALS + H2H)
          ========================================================= -->
     <section id="view-myreport" class="view-section">
       <div class="glass-card" style="max-width: 1120px; margin-left: auto; margin-right: auto;">
         <div class="card-header">
           <div>
             <div class="card-title">My Match Report</div>
-            <div class="card-subtitle">Two-day trajectory, field ranking motifs & benchmark comparison</div>
+            <div class="card-subtitle">Two-day trajectory, field ranking dials & benchmark comparison</div>
           </div>
           <div>
             <label class="kpi-label" for="myAnglerSelect" style="display:block; margin-bottom:0.25rem;">Viewing Angler (A–Z)</label>
@@ -3044,14 +3093,14 @@
     </section>
   </div>
 
-  <!-- Floating Glass Back Pill -->
+  <!-- Floating Pure-White Back Pill -->
   <button class="floating-back-btn" id="floatingBackBtn" data-nav="home" aria-label="Back to Home">
     ← Back
   </button>
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.52",
+      version: "v3.8.53",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3560,7 +3609,7 @@
           <div class="kpi-cell">
             <div class="kpi-label">Field Entered</div>
             <div class="kpi-value">${totalAnglers}</div>
-            <div class="kpi-sub">${totalTeams} Full Teams • 4 Zones / Day</div>
+            <div class="kpi-sub">${totalTeams} Full Teams • 4 Zones</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-label">Total Fish Landed</div>
@@ -3770,7 +3819,7 @@
       const zoneSlotEl = document.getElementById("zoneNightDaySlot");
       if (zoneSlotEl) {
         zoneSlotEl.innerHTML = `
-          <div class="sh2h-metric-card" style="background: rgba(255, 255, 255, 0.78); box-shadow: inset 0 1px 0 #ffffff; border: 1px solid var(--border-glass);">
+          <div class="sh2h-metric-card" style="background: #f8fafc; box-shadow: none; border: 1px solid var(--border-glass);">
             <div class="sh2h-top-row">
               <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
               <span class="sh2h-edge-badge even">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
@@ -4113,7 +4162,7 @@
 
       if (!rawList.length) {
         bodyEl.innerHTML = `
-          <div style="padding:1.5rem; text-align:center; background:rgba(255,255,255,0.75); border-radius:var(--radius-md); border:1px dashed rgba(15, 23, 42, 0.18); color:var(--text-secondary);">
+          <div style="padding:1.5rem; text-align:center; background:#f8fafc; border-radius:var(--radius-md); border:1px dashed rgba(15, 23, 42, 0.14); color:var(--text-secondary);">
             <div style="font-weight:700; color:var(--text-primary);">Mystery Pairs Draw Pending</div>
             <div style="font-size:0.86rem; margin-top:0.2rem;">Once Mystery Pairs are populated in <code>scores.json</code>, pairs ranked by combined length will appear here automatically.</div>
           </div>
@@ -4228,7 +4277,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 6: MY MATCH REPORT
+       RENDER VIEW 6: MY MATCH REPORT (HIVE RADIAL TICK-MARK DIALS)
        --------------------------------------------------------- */
     function renderMyReport() {
       const anglers = STATE.anglers;
@@ -4266,7 +4315,7 @@
         bannerEl.innerHTML = `
           <div class="report-empty-prompt">
             <div class="report-empty-title">Choose an angler from the selector above</div>
-            <div class="report-empty-sub">View two-day championship trajectory, field ranking motifs, and head-to-head comparisons.</div>
+            <div class="report-empty-sub">View two-day championship trajectory, field ranking dials, and head-to-head comparisons.</div>
           </div>
         `;
         gaugesEl.innerHTML = "";
@@ -4449,21 +4498,39 @@
         ? Math.max(6, Math.round(((fieldSize - me.biggestRank + 1) / fieldSize) * 100))
         : 4;
 
-      const r = 38;
-      const c = 2 * Math.PI * r;
-
+      /* Segmented Radial Tick-Mark Dial Builder (Inspired by Hive Thermostat Card) */
       function buildMotifCard(topHeading, insideRank, insideSub, actualLabel, bestLabel, pct, color) {
-        const offset = c - (pct / 100) * c;
+        const totalTicks = 44;
+        const activeTicks = Math.max(1, Math.round((pct / 100) * totalTicks));
+        const cx = 56;
+        const cy = 56;
+        const rInner = 45;
+        const rOuter = 52;
+        const startAngleDeg = -225;
+        const sweepDeg = 270;
+
+        let ticksSvg = "";
+        for (let i = 0; i < totalTicks; i++) {
+          const frac = i / (totalTicks - 1);
+          const deg = startAngleDeg + frac * sweepDeg;
+          const rad = (deg * Math.PI) / 180;
+          const x1 = (cx + rInner * Math.cos(rad)).toFixed(2);
+          const y1 = (cy + rInner * Math.sin(rad)).toFixed(2);
+          const x2 = (cx + rOuter * Math.cos(rad)).toFixed(2);
+          const y2 = (cy + rOuter * Math.sin(rad)).toFixed(2);
+          const isActive = i < activeTicks;
+          const strokeColor = isActive ? color : "#cbd5e1";
+          const strokeW = isActive ? "2.2" : "1.6";
+          ticksSvg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" />`;
+        }
+
         return `
           <div class="gauge-card">
             <div class="gauge-top-heading">${topHeading}</div>
             <div class="gauge-ring-container">
-              <svg class="gauge-svg" viewBox="0 0 98 98">
-                <circle class="gauge-track" cx="49" cy="49" r="${r}"></circle>
-                <circle class="gauge-progress" cx="49" cy="49" r="${r}"
-                  stroke="${color}"
-                  stroke-dasharray="${c.toFixed(1)}"
-                  stroke-dashoffset="${offset.toFixed(1)}"></circle>
+              <svg class="gauge-svg" viewBox="0 0 112 112" aria-hidden="true">
+                ${ticksSvg}
+                <circle class="gauge-center-disc" cx="${cx}" cy="${cy}" r="37"></circle>
               </svg>
               <div class="gauge-inside-text">
                 <span class="gauge-ordinal">${insideRank}</span>
@@ -4486,7 +4553,7 @@
           `<span class="stat-pts-txt">${me.totals.cumulativePoints} zone pts</span>`,
           `${fieldBestPts} pts`,
           overallPct,
-          "#38a9b5"
+          "#148692"
         )}
         ${buildMotifCard(
           "Total Fish",
