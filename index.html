@@ -1378,10 +1378,11 @@
     }
 
     .sticky-scroll-wrap {
-      overflow: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
       max-height: calc(100vh - 82px);
       border-radius: var(--radius-md);
-      padding-right: 2px;
+      padding-right: 0;
       padding-bottom: 4px;
       -webkit-overflow-scrolling: touch;
     }
@@ -3189,7 +3190,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.61",
+      version: "v3.8.62",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3333,7 +3334,7 @@
         );
 
         setTimeout(() => {
-          root.querySelectorAll(".table-wrap").forEach(wrap => {
+          root.querySelectorAll(".table-wrap:not(.sticky-scroll-wrap)").forEach(wrap => {
             if (wrap.scrollWidth > wrap.clientWidth + 6 && wrap.scrollLeft === 0) {
               const tbl = wrap.querySelector("table");
               if (!tbl) return;
