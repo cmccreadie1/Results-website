@@ -1577,7 +1577,7 @@
       text-align: center;
     }
 
-    /* Pos & Angler Identity Columns */
+    /* Pos & Angler Sticky Identity Columns */
     table.tight-ind-table th.pos-th,
     table.tight-ind-table td.pos-cell {
       width: 38px;
@@ -1589,6 +1589,16 @@
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      position: sticky;
+      left: 0;
+    }
+
+    table.tight-ind-table td.pos-cell {
+      z-index: 15;
+    }
+
+    table.tight-ind-table th.pos-th {
+      z-index: 34 !important;
     }
 
     table.tight-ind-table th.angler-th,
@@ -1598,11 +1608,29 @@
       padding-right: 0.56rem;
       min-width: 158px;
       max-width: 215px;
+      position: sticky;
+      left: 38px;
+      border-right: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 4px 0 8px -3px rgba(15, 23, 42, 0.08);
     }
 
-    /* Subtle Identity Anchor Accent */
+    table.tight-ind-table td.angler-cell {
+      z-index: 15;
+    }
+
+    table.tight-ind-table th.angler-th {
+      z-index: 34 !important;
+      box-shadow: 4px 4px 10px -3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Sticky Top-Left Anchor Header Cells */
     table.two-tier-sticky-table thead tr:nth-child(1) th.identity-anchor-hdr {
       background: #f3f4f6 !important;
+      position: sticky;
+      left: 0;
+      z-index: 35 !important;
+      border-right: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 4px 0 8px -3px rgba(15, 23, 42, 0.08);
     }
 
     table.two-tier-sticky-table thead tr:nth-child(2) th.identity-anchor-hdr {
@@ -1683,7 +1711,7 @@
       border: 1px solid var(--accent-orange-border);
     }
 
-    /* Team Leaderboard Row Cells */
+    /* Team Leaderboard Sticky Identity Row Cells */
     table.one-line-team-table {
       border-spacing: 0 5px;
     }
@@ -1699,6 +1727,9 @@
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      position: sticky;
+      left: 0;
+      z-index: 15;
     }
 
     table.one-line-team-table th.team-name-th,
@@ -1708,6 +1739,11 @@
       text-align: left;
       padding-left: 0.28rem !important;
       padding-right: 0.55rem !important;
+      position: sticky;
+      left: 40px;
+      z-index: 15;
+      border-right: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 4px 0 8px -3px rgba(15, 23, 42, 0.08);
     }
 
     .team-stack-wrap {
@@ -2567,6 +2603,7 @@
         padding-left: 0.22rem;
         padding-right: 0.1rem;
         font-size: 0.88rem;
+        left: 0;
       }
 
       table.tight-ind-table th.angler-th,
@@ -2575,6 +2612,7 @@
         max-width: 158px;
         padding-left: 0.22rem;
         padding-right: 0.34rem;
+        left: 30px;
       }
 
       .ind-angler-name {
@@ -2595,6 +2633,7 @@
         padding-left: 0.2rem;
         padding-right: 0.08rem;
         font-size: 0.9rem;
+        left: 0;
       }
 
       table.one-line-team-table th.team-name-th,
@@ -2603,6 +2642,7 @@
         max-width: 162px;
         padding-left: 0.24rem !important;
         padding-right: 0.34rem !important;
+        left: 32px;
       }
 
       .team-name-line {
@@ -3052,7 +3092,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.55",
+      version: "v3.8.56",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3190,7 +3230,7 @@
           root.querySelectorAll(".table-wrap").forEach(wrap => {
             if (wrap.scrollWidth > wrap.clientWidth + 6 && wrap.scrollLeft === 0) {
               const tbl = wrap.querySelector("table");
-              if (!tbl) return;
+              if (!tbl || tbl.classList.contains("two-tier-sticky-table")) return;
               tbl.classList.remove("table-peek-bounce");
               void tbl.offsetWidth;
               tbl.classList.add("table-peek-bounce");
