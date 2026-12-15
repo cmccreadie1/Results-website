@@ -188,7 +188,7 @@
       align-items: center;
       justify-content: center;
       min-width: 28px;
-      padding: 0.13rem 0.42rem;
+      padding: 0.13rem 0.44rem;
       border-radius: 999px;
       background: var(--accent-orange-tint);
       border: 1px solid var(--accent-orange-border);
@@ -200,16 +200,28 @@
       flex-shrink: 0;
     }
 
+    /* Hero Prominent Points Pill on Individual Left 50% Panel */
+    .pts-pill-badge.ind-hero-pts {
+      padding: 0.24rem 0.64rem;
+      font-size: 0.96rem;
+      font-weight: 900;
+      background: var(--accent-orange-bg);
+      border: 1.5px solid var(--accent-orange);
+      color: var(--accent-orange-dark);
+      letter-spacing: -0.01em;
+    }
+
     .pts-pill-badge.team-total-pts {
-      padding: 0.16rem 0.56rem;
-      font-size: 0.84rem;
-      background: var(--accent-orange-tint);
+      padding: 0.18rem 0.58rem;
+      font-size: 0.86rem;
+      background: var(--accent-orange-bg);
+      border: 1.5px solid var(--accent-orange-border);
       color: var(--accent-orange-dark);
     }
 
     .pts-pill-badge.member-pts {
       min-width: 26px;
-      padding: 0.10rem 0.36rem;
+      padding: 0.10rem 0.38rem;
       font-size: 0.76rem;
       background: var(--accent-orange-tint);
       border-color: var(--accent-orange-border);
@@ -1512,32 +1524,23 @@
     }
 
     /* =========================================================================
-       SINGLE-COLUMN FULL-WIDTH INDIVIDUAL LEADERBOARD (ULTRA-SLIM 2-LINE CARD)
+       SINGLE-COLUMN INDIVIDUAL SCORECARD:
+       LINE 1: CENTERED IDENTITY PILL (POS • ANGLER • TEAM)
+       LINES 2 & 3: 50/50 SPLIT (LEFT = COMBINED HERO TOTALS | RIGHT = D1 & D2)
        ========================================================================= */
     table.single-col-ind-table {
       table-layout: fixed;
       width: 100%;
-      border-spacing: 0 5px;
+      border-spacing: 0 11px;
     }
 
     table.single-col-ind-table thead th {
       position: sticky;
       top: 0;
       z-index: 25;
-      padding: 0.44rem 0.56rem;
+      padding: 0.44rem 0.62rem;
       background: #f3f4f6;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .ind-key-grid {
-      display: grid;
-      grid-template-columns: 1fr 44px 48px 38px 38px;
-      align-items: center;
-      gap: 0.25rem;
-      width: 100%;
-    }
-
-    .ind-key-grid span:not(:first-child) {
       text-align: center;
     }
 
@@ -1546,107 +1549,140 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt td.ind-single-cell {
       background: var(--group-tint-alt);
     }
 
-    /* Line 1 (White Primary Row): Pos + Full Name | Pts, cm, Fish, Big */
-    .ind-card-line1 {
-      display: grid;
-      grid-template-columns: 1fr 44px 48px 38px 38px;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.40rem 0.56rem 0.34rem;
-    }
-
-    .ind-l1-identity {
+    /* Line 1: Centered Pill Container (Position • Angler Name • Team Name) */
+    .ind-pill-header-wrap {
       display: flex;
       align-items: center;
-      gap: 0.44rem;
-      min-width: 0;
+      justify-content: center;
+      padding: 0.48rem 0.56rem 0.44rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
     }
 
-    .compact-pos-badge {
-      width: 24px;
-      min-width: 24px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text-primary);
+    .ind-identity-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.34rem;
+      padding: 0.22rem 0.78rem;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      max-width: 100%;
       text-align: center;
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
+      line-height: 1.22;
     }
 
-    .ind-angler-name {
+    table.single-col-ind-table tbody tr.pts-group-alt .ind-identity-pill {
+      background: #ffffff;
+    }
+
+    .ind-pill-pos {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ind-pill-dot {
+      color: rgba(15, 23, 42, 0.25);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .ind-pill-name {
+      font-size: 0.86rem;
       font-weight: 800;
-      font-size: 0.88rem;
       color: var(--text-primary);
       text-transform: uppercase;
-      line-height: 1.18;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
+      letter-spacing: -0.01em;
     }
 
-    .ind-l1-stat {
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Line 2 (Cool Slate-Grey Sub-Bar): Team Name + D1 & D2 Splits on 1 Line */
-    .ind-card-line2 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.48rem;
-      padding: 0.25rem 0.56rem 0.27rem 2.15rem;
-      background: var(--col2-panel-bg);
-      border-top: 1px solid rgba(15, 23, 42, 0.06);
-      font-size: 0.72rem;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-    }
-
-    table.single-col-ind-table tbody tr.pts-group-alt .ind-card-line2 {
-      background: var(--col2-panel-alt);
-    }
-
-    .ind-l2-team {
+    .ind-pill-team {
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
       text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    /* Lines 2 & 3 Combined: 50% / 50% Horizontal Split */
+    .ind-split-50-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Totals */
+    .ind-left-combined {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28rem;
+      padding: 0.50rem 0.48rem;
+      background: #ffffff;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.single-col-ind-table tbody tr.pts-group-alt .ind-left-combined {
+      background: var(--group-tint-alt);
+    }
+
+    .ind-combined-substats {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    /* Right 50%: 2 Stacked Mini-Lines (D1 on Top, D2 on Bottom) */
+    .ind-right-sessions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--col2-panel-bg);
+      font-variant-numeric: tabular-nums;
       min-width: 0;
-      flex: 1;
     }
 
-    .ind-l2-sessions {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.52rem;
-      flex-shrink: 0;
-      white-space: nowrap;
+    table.single-col-ind-table tbody tr.pts-group-alt .ind-right-sessions {
+      background: var(--col2-panel-alt);
     }
 
-    .ind-sess-inline {
-      display: inline-flex;
+    .ind-session-mini-row {
+      display: flex;
       align-items: center;
-      gap: 0.26rem;
+      justify-content: center;
+      gap: 0.34rem;
+      padding: 0.34rem 0.42rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .ind-session-mini-row:first-child {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
     }
 
     /* =========================================================================
-       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (GENEROUS GAP & ZERO TRUNCATION)
+       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (3-STAT GRID & ZERO TRUNCATION)
        ========================================================================= */
     table.single-col-team-table {
       table-layout: fixed;
@@ -1661,6 +1697,7 @@
       padding: 0.44rem 0.62rem;
       background: #f3f4f6;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      text-align: center;
     }
 
     table.single-col-team-table tbody tr td.team-single-cell {
@@ -1668,19 +1705,20 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
     }
 
     table.single-col-team-table tbody tr.pts-group-alt td.team-single-cell {
       background: var(--group-tint-alt);
     }
 
-    /* Team Card Header (White Zone): Pos + Full Team Name + Totals */
+    /* Team Card Header (White Zone): Ordinal Pos + Full Team Name + Total Pts & cm */
     .team-card-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.62rem 0.68rem;
+      gap: 0.55rem;
+      padding: 0.58rem 0.65rem;
       background: #ffffff;
     }
 
@@ -1691,9 +1729,18 @@
     .team-hdr-left {
       display: flex;
       align-items: center;
-      gap: 0.46rem;
+      gap: 0.44rem;
       min-width: 0;
       flex: 1;
+    }
+
+    .team-ordinal-badge {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .team-name-line {
@@ -1707,28 +1754,14 @@
     }
 
     .team-hdr-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.18rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.44rem;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
 
-    .team-hdr-top-metrics {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-    }
-
-    .team-hdr-sub-metrics {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    /* Team Card Member Zone (Soft Cool-Grey Panel with Aligned Column Key) */
+    /* Team Card Member Zone (Soft Cool-Grey Panel with 3 Stat Columns: Pts | cm | Fish) */
     .team-members-panel {
       background: var(--col2-panel-bg);
       border-top: 1px solid rgba(15, 23, 42, 0.08);
@@ -1740,10 +1773,10 @@
 
     .team-member-key-row {
       display: grid;
-      grid-template-columns: 1fr 44px 50px 40px 40px;
+      grid-template-columns: 1fr 48px 54px 44px;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.28rem 0.68rem 0.26rem 2.15rem;
+      padding: 0.28rem 0.65rem 0.26rem 0.72rem;
       background: rgba(15, 23, 42, 0.035);
       border-bottom: 1px solid rgba(15, 23, 42, 0.07);
       font-size: 0.64rem;
@@ -1759,12 +1792,12 @@
 
     .team-member-data-row {
       display: grid;
-      grid-template-columns: 1fr 44px 50px 40px 40px;
+      grid-template-columns: 1fr 48px 54px 44px;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.36rem 0.68rem 0.36rem 2.15rem;
+      padding: 0.36rem 0.65rem 0.36rem 0.72rem;
       border-bottom: 1px solid rgba(15, 23, 42, 0.055);
-      font-size: 0.80rem;
+      font-size: 0.82rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1787,6 +1820,14 @@
       text-align: center;
       font-weight: 800;
       line-height: 1.15;
+    }
+
+    .ind-angler-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      line-height: 1.18;
     }
 
     .ind-team-sub {
@@ -2604,81 +2645,81 @@
         padding: 0.44rem 0.34rem;
       }
 
-      /* Single-Column Individual Mobile Proportions */
-      table.single-col-ind-table thead th {
-        padding: 0.38rem 0.38rem;
+      /* Single-Column Individual Scorecard Mobile Proportions */
+      table.single-col-ind-table {
+        border-spacing: 0 10px;
       }
 
-      .ind-key-grid,
-      .ind-card-line1 {
-        grid-template-columns: 1fr 34px 38px 30px 30px;
-        gap: 0.16rem;
+      .ind-pill-header-wrap {
+        padding: 0.40rem 0.36rem 0.36rem;
       }
 
-      .ind-card-line1 {
-        padding: 0.34rem 0.38rem 0.28rem;
+      .ind-identity-pill {
+        padding: 0.18rem 0.56rem;
+        gap: 0.24rem;
       }
 
-      .ind-l1-identity {
-        gap: 0.28rem;
+      .ind-pill-pos {
+        font-size: 0.70rem;
       }
 
-      .compact-pos-badge {
-        width: 20px;
-        min-width: 20px;
-        font-size: 0.80rem;
+      .ind-pill-name {
+        font-size: 0.78rem;
       }
 
-      .ind-angler-name {
-        font-size: 0.80rem;
+      .ind-pill-team {
+        font-size: 0.68rem;
       }
 
-      .ind-l1-stat {
-        font-size: 0.76rem;
+      .ind-left-combined {
+        padding: 0.40rem 0.32rem;
+        gap: 0.22rem;
       }
 
-      .ind-card-line2 {
-        padding: 0.22rem 0.38rem 0.24rem 1.72rem;
-        gap: 0.32rem;
-        font-size: 0.65rem;
+      .pts-pill-badge.ind-hero-pts {
+        padding: 0.18rem 0.50rem;
+        font-size: 0.86rem;
       }
 
-      .ind-l2-sessions {
-        gap: 0.36rem;
+      .ind-combined-substats {
+        font-size: 0.74rem;
+        gap: 0.22rem;
       }
 
-      .ind-sess-inline {
-        gap: 0.18rem;
+      .ind-session-mini-row {
+        padding: 0.28rem 0.28rem;
+        gap: 0.22rem;
+        font-size: 0.66rem;
       }
 
       /* Single-Column Team Scorecards Mobile Proportions */
       table.single-col-team-table {
-        border-spacing: 0 12px;
+        border-spacing: 0 13px;
       }
 
       .team-card-header-bar {
-        padding: 0.50rem 0.44rem;
-        gap: 0.4rem;
+        padding: 0.48rem 0.46rem;
+        gap: 0.38rem;
       }
 
       .team-hdr-left {
-        gap: 0.28rem;
+        gap: 0.32rem;
+      }
+
+      .team-ordinal-badge {
+        font-size: 0.78rem;
       }
 
       .team-name-line {
         font-size: 0.84rem;
       }
 
-      .team-hdr-sub-metrics {
-        font-size: 0.65rem;
-      }
-
       .team-member-key-row,
       .team-member-data-row {
-        grid-template-columns: 1fr 34px 40px 32px 32px;
-        gap: 0.16rem;
-        padding-left: 1.72rem;
-        padding-right: 0.44rem;
+        grid-template-columns: 1fr 40px 46px 36px;
+        gap: 0.18rem;
+        padding-left: 0.50rem;
+        padding-right: 0.46rem;
       }
 
       .team-member-key-row {
@@ -2688,7 +2729,7 @@
       }
 
       .team-member-data-row {
-        font-size: 0.74rem;
+        font-size: 0.76rem;
         padding-top: 0.30rem;
         padding-bottom: 0.30rem;
       }
@@ -2705,14 +2746,14 @@
       }
 
       .pts-pill-badge.team-total-pts {
-        font-size: 0.74rem;
-        padding: 0.11rem 0.40rem;
+        font-size: 0.76rem;
+        padding: 0.12rem 0.44rem;
       }
 
       .pts-pill-badge.member-pts {
-        min-width: 22px;
-        font-size: 0.68rem;
-        padding: 0.07rem 0.26rem;
+        min-width: 24px;
+        font-size: 0.70rem;
+        padding: 0.08rem 0.28rem;
       }
 
       table.zone-compact-table {
@@ -2988,7 +3029,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: INDIVIDUAL LEADERBOARD (SINGLE-COLUMN COMPACT 2-LINE CARDS)
+         VIEW 2: INDIVIDUAL LEADERBOARD (CENTERED PILL + 50/50 SPLIT)
          ========================================================= -->
     <section id="view-individual" class="view-section">
       <div class="glass-card" style="max-width: 960px; margin-left: auto; margin-right: auto;">
@@ -2997,15 +3038,7 @@
             <table class="card-row-table single-col-ind-table">
               <thead>
                 <tr>
-                  <th>
-                    <div class="ind-key-grid">
-                      <span>Angler • Overall & Session Splits</span>
-                      <span>Pts</span>
-                      <span>cm</span>
-                      <span>Fish</span>
-                      <span>Big</span>
-                    </div>
-                  </th>
+                  <th>Individual Standings • Combined Totals & Session Splits</th>
                 </tr>
               </thead>
               <tbody id="individualTableBody"></tbody>
@@ -3128,7 +3161,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.59",
+      version: "v3.8.60",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3919,7 +3952,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (SINGLE-COLUMN COMPACT 2-LINE CARDS)
+       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (CENTERED PILL + 50/50 SPLIT)
        --------------------------------------------------------- */
     function renderIndividualTable() {
       let lastPts = null;
@@ -3940,36 +3973,44 @@
 
         const groupAltClass = ptsGroupIndex % 2 === 1 ? "pts-group-alt" : "";
         const podiumClass = a.rank <= 3 ? `podium-${a.rank}` : "";
+        const ordinalRank = formatOrdinal(a.rank);
 
-        const ovBigText = a.overallBiggestCm > 0 ? `<span class="stat-big-txt">${a.overallBiggestCm}</span>` : `<span style="color:var(--text-muted); font-weight:600;">—</span>`;
-        const d1BigInline = (a.d1.biggestFishCm || 0) > 0 ? ` · <span class="stat-big-txt">B${a.d1.biggestFishCm}</span>` : "";
-        const d2BigInline = (a.d2.biggestFishCm || 0) > 0 ? ` · <span class="stat-big-txt">B${a.d2.biggestFishCm}</span>` : "";
+        const ovBigInline = a.overallBiggestCm > 0 ? ` • <span class="stat-big-txt">B${a.overallBiggestCm}</span>` : "";
+        const d1BigInline = (a.d1.biggestFishCm || 0) > 0 ? ` • <span class="stat-big-txt">B${a.d1.biggestFishCm}</span>` : "";
+        const d2BigInline = (a.d2.biggestFishCm || 0) > 0 ? ` • <span class="stat-big-txt">B${a.d2.biggestFishCm}</span>` : "";
 
         rowsHtml.push(`
           <tr class="ind-data-row ${groupAltClass} ${podiumClass}">
             <td class="ind-single-cell">
-              <div class="ind-card-line1">
-                <div class="ind-l1-identity">
-                  <span class="compact-pos-badge">${a.rank}</span>
-                  <span class="ind-angler-name">${a.anglerName}</span>
+              <div class="ind-pill-header-wrap">
+                <div class="ind-identity-pill">
+                  <span class="ind-pill-pos">${ordinalRank}</span>
+                  <span class="ind-pill-dot">•</span>
+                  <span class="ind-pill-name">${a.anglerName}</span>
+                  <span class="ind-pill-dot">•</span>
+                  <span class="ind-pill-team">${a.teamName}</span>
                 </div>
-                <div class="ind-l1-stat"><span class="pts-pill-badge">${pts}</span></div>
-                <div class="ind-l1-stat stat-len-txt">${a.totals.cumulativeLengthCm}</div>
-                <div class="ind-l1-stat stat-fish-txt">${a.totals.cumulativeFish}</div>
-                <div class="ind-l1-stat">${ovBigText}</div>
               </div>
 
-              <div class="ind-card-line2">
-                <span class="ind-l2-team">${a.teamName}</span>
-                <div class="ind-l2-sessions">
-                  <span class="ind-sess-inline">
+              <div class="ind-split-50-body">
+                <div class="ind-left-combined">
+                  <span class="pts-pill-badge ind-hero-pts">${pts} pts</span>
+                  <div class="ind-combined-substats">
+                    <span class="stat-len-txt">${a.totals.cumulativeLengthCm}cm</span>
+                    <span style="color:var(--text-muted);">•</span>
+                    <span class="stat-fish-txt">${a.totals.cumulativeFish}f</span>${ovBigInline}
+                  </div>
+                </div>
+
+                <div class="ind-right-sessions">
+                  <div class="ind-session-mini-row">
                     <span class="sess-tag-pill d1">D1</span>
-                    <span>${a.d1.zonePoints}p · <span class="stat-len-txt">${a.d1.totalLengthCm}</span> · <span class="stat-fish-txt">${a.d1.fishCount}f</span>${d1BigInline}</span>
-                  </span>
-                  <span class="ind-sess-inline">
+                    <span><strong>${a.d1.zonePoints}p</strong> • <span class="stat-len-txt">${a.d1.totalLengthCm}cm</span> • <span class="stat-fish-txt">${a.d1.fishCount}f</span>${d1BigInline}</span>
+                  </div>
+                  <div class="ind-session-mini-row">
                     <span class="sess-tag-pill d2">D2</span>
-                    <span>${a.d2.zonePoints}p · <span class="stat-len-txt">${a.d2.totalLengthCm}</span> · <span class="stat-fish-txt">${a.d2.fishCount}f</span>${d2BigInline}</span>
-                  </span>
+                    <span><strong>${a.d2.zonePoints}p</strong> • <span class="stat-len-txt">${a.d2.totalLengthCm}cm</span> • <span class="stat-fish-txt">${a.d2.fishCount}f</span>${d2BigInline}</span>
+                  </div>
                 </div>
               </div>
             </td>
@@ -4000,6 +4041,7 @@
 
       STATE.teams.forEach((team, idx) => {
         const displayTeamRank = team.teamRank || (idx + 1);
+        const ordinalTeamRank = formatOrdinal(displayTeamRank);
         if (idx > 0 && team.totalPts !== lastTeamPts) {
           teamPtsGroupIndex++;
           teamRowsHtml.push(`
@@ -4022,14 +4064,12 @@
         );
 
         const memberRowsHtml = sortedMembers.map(m => {
-          const mBigText = m.overallBiggestCm > 0 ? `<span class="stat-big-txt">${m.overallBiggestCm}</span>` : `<span style="color:var(--text-muted); font-weight:600;">—</span>`;
           return `
             <div class="team-member-data-row">
               <span class="team-member-fullname">${m.anglerName}</span>
               <span class="team-member-stat-cell"><span class="pts-pill-badge member-pts">${m.totals.cumulativePoints}</span></span>
               <span class="team-member-stat-cell stat-len-txt">${m.totals.cumulativeLengthCm}</span>
               <span class="team-member-stat-cell stat-fish-txt">${m.totals.cumulativeFish}</span>
-              <span class="team-member-stat-cell">${mBigText}</span>
             </div>
           `;
         }).join("");
@@ -4039,16 +4079,12 @@
             <td class="team-single-cell">
               <div class="team-card-header-bar">
                 <div class="team-hdr-left">
-                  <span class="compact-pos-badge">${displayTeamRank}</span>
+                  <span class="team-ordinal-badge">${ordinalTeamRank}</span>
                   <div class="team-name-line">${team.teamName}</div>
                 </div>
                 <div class="team-hdr-right">
-                  <div class="team-hdr-top-metrics">
-                    <span class="pts-pill-badge team-total-pts">${team.totalPts} pts</span>
-                    <span class="stat-len-txt" style="font-size:0.84rem; font-weight:800;">${team.totalLengthCm}cm</span>
-                    <span class="stat-fish-txt" style="font-size:0.84rem; font-weight:800;">${team.totalFish}f</span>
-                  </div>
-                  <div class="team-hdr-sub-metrics">D1: ${team.d1Pts} pts • D2: ${team.d2Pts} pts</div>
+                  <span class="pts-pill-badge team-total-pts">${team.totalPts} pts</span>
+                  <span class="stat-len-txt" style="font-size:0.86rem; font-weight:800;">${team.totalLengthCm}cm</span>
                 </div>
               </div>
 
@@ -4058,7 +4094,6 @@
                   <span>Pts</span>
                   <span>cm</span>
                   <span>Fish</span>
-                  <span>Big</span>
                 </div>
                 ${memberRowsHtml}
               </div>
