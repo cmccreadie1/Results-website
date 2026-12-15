@@ -202,8 +202,8 @@
 
     /* Hero Prominent Points Pill on Individual Left 50% Panel */
     .pts-pill-badge.ind-hero-pts {
-      padding: 0.24rem 0.64rem;
-      font-size: 0.96rem;
+      padding: 0.22rem 0.60rem;
+      font-size: 0.92rem;
       font-weight: 900;
       background: var(--accent-orange-bg);
       border: 1.5px solid var(--accent-orange);
@@ -212,8 +212,8 @@
     }
 
     .pts-pill-badge.team-total-pts {
-      padding: 0.18rem 0.58rem;
-      font-size: 0.86rem;
+      padding: 0.18rem 0.54rem;
+      font-size: 0.84rem;
       background: var(--accent-orange-bg);
       border: 1.5px solid var(--accent-orange-border);
       color: var(--accent-orange-dark);
@@ -221,8 +221,8 @@
 
     .pts-pill-badge.member-pts {
       min-width: 26px;
-      padding: 0.10rem 0.38rem;
-      font-size: 0.76rem;
+      padding: 0.08rem 0.36rem;
+      font-size: 0.75rem;
       background: var(--accent-orange-tint);
       border-color: var(--accent-orange-border);
       color: var(--accent-orange);
@@ -1524,8 +1524,40 @@
     }
 
     /* =========================================================================
+       STACKED STAT MICRO-CELLS (NUMERAL ON TOP, UNIT LABEL DIRECTLY UNDERNEATH)
+       ========================================================================= */
+    .stat-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      min-width: 24px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-stack-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-stack-val.hero-size {
+      font-size: 0.92rem;
+    }
+
+    .stat-stack-lbl {
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
        SINGLE-COLUMN INDIVIDUAL SCORECARD:
-       LINE 1: CENTERED IDENTITY PILL (POS • ANGLER • TEAM)
+       LINE 1: SLIGHTLY DARKER HEADER STRIP + CENTERED WHITE IDENTITY PILL
        LINES 2 & 3: 50/50 SPLIT (LEFT = COMBINED HERO TOTALS | RIGHT = D1 & D2)
        ========================================================================= */
     table.single-col-ind-table {
@@ -1549,20 +1581,25 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt td.ind-single-cell {
       background: var(--group-tint-alt);
     }
 
-    /* Line 1: Centered Pill Container (Position • Angler Name • Team Name) */
+    /* Line 1: Slightly Darker Cool-Slate Strip with Crisp White Centered Pill */
     .ind-pill-header-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.48rem 0.56rem 0.44rem;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      padding: 0.42rem 0.56rem 0.40rem;
+      background: #e2e8f0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    }
+
+    table.single-col-ind-table tbody tr.pts-group-alt .ind-pill-header-wrap {
+      background: #dbe3ed;
     }
 
     .ind-identity-pill {
@@ -1571,17 +1608,14 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 0.34rem;
-      padding: 0.22rem 0.78rem;
+      padding: 0.20rem 0.78rem;
       border-radius: 999px;
-      background: #f3f4f6;
+      background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       max-width: 100%;
       text-align: center;
       line-height: 1.22;
-    }
-
-    table.single-col-ind-table tbody tr.pts-group-alt .ind-identity-pill {
-      background: #ffffff;
     }
 
     .ind-pill-pos {
@@ -1620,14 +1654,14 @@
       width: 100%;
     }
 
-    /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Totals */
+    /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Stacked Totals */
     .ind-left-combined {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.28rem;
-      padding: 0.50rem 0.48rem;
+      gap: 0.32rem;
+      padding: 0.46rem 0.42rem;
       background: #ffffff;
       border-right: 1px solid rgba(15, 23, 42, 0.08);
       text-align: center;
@@ -1638,19 +1672,14 @@
       background: var(--group-tint-alt);
     }
 
-    .ind-combined-substats {
+    .ind-combined-stacks-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.32rem;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.2;
+      gap: 0.56rem;
     }
 
-    /* Right 50%: 2 Stacked Mini-Lines (D1 on Top, D2 on Bottom) */
+    /* Right 50%: 2 Stacked Mini-Lines (D1 on Top, D2 on Bottom) with Stacked Stat Units */
     .ind-right-sessions {
       display: flex;
       flex-direction: column;
@@ -1668,12 +1697,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.34rem;
-      padding: 0.34rem 0.42rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      line-height: 1.2;
+      gap: 0.38rem;
+      padding: 0.32rem 0.36rem;
+      line-height: 1.1;
       white-space: nowrap;
     }
 
@@ -1681,8 +1707,15 @@
       border-bottom: 1px solid rgba(15, 23, 42, 0.07);
     }
 
+    .ind-session-stacks-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+    }
+
     /* =========================================================================
-       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (3-STAT GRID & ZERO TRUNCATION)
+       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (STACKED UNITS & COMBINED FISH)
        ========================================================================= */
     table.single-col-team-table {
       table-layout: fixed;
@@ -1712,13 +1745,13 @@
       background: var(--group-tint-alt);
     }
 
-    /* Team Card Header (White Zone): Ordinal Pos + Full Team Name + Total Pts & cm */
+    /* Team Card Header (White Zone): Ordinal Pos + Full Team Name + Total Pts, cm & Fish */
     .team-card-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
-      padding: 0.58rem 0.65rem;
+      padding: 0.54rem 0.65rem;
       background: #ffffff;
     }
 
@@ -1756,12 +1789,12 @@
     .team-hdr-right {
       display: inline-flex;
       align-items: center;
-      gap: 0.44rem;
+      gap: 0.52rem;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Team Card Member Zone (Soft Cool-Grey Panel with 3 Stat Columns: Pts | cm | Fish) */
+    /* Team Card Member Zone (Soft Cool-Grey Panel with Stacked Numeral-Over-Label Cells) */
     .team-members-panel {
       background: var(--col2-panel-bg);
       border-top: 1px solid rgba(15, 23, 42, 0.08);
@@ -1771,33 +1804,13 @@
       background: var(--col2-panel-alt);
     }
 
-    .team-member-key-row {
-      display: grid;
-      grid-template-columns: 1fr 48px 54px 44px;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.28rem 0.65rem 0.26rem 0.72rem;
-      background: rgba(15, 23, 42, 0.035);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
-      font-size: 0.64rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .team-member-key-row span:not(:first-child) {
-      text-align: center;
-    }
-
     .team-member-data-row {
       display: grid;
-      grid-template-columns: 1fr 48px 54px 44px;
+      grid-template-columns: 1fr 48px 52px 42px;
       align-items: center;
       gap: 0.25rem;
       padding: 0.36rem 0.65rem 0.36rem 0.72rem;
       border-bottom: 1px solid rgba(15, 23, 42, 0.055);
-      font-size: 0.82rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1806,6 +1819,7 @@
     }
 
     .team-member-fullname {
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-primary);
       text-transform: uppercase;
@@ -1817,9 +1831,9 @@
     }
 
     .team-member-stat-cell {
-      text-align: center;
-      font-weight: 800;
-      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .ind-angler-name {
@@ -2645,17 +2659,35 @@
         padding: 0.44rem 0.34rem;
       }
 
+      /* Stacked Micro-Cells Mobile Proportions */
+      .stat-stack {
+        min-width: 21px;
+      }
+
+      .stat-stack-val {
+        font-size: 0.76rem;
+      }
+
+      .stat-stack-val.hero-size {
+        font-size: 0.84rem;
+      }
+
+      .stat-stack-lbl {
+        font-size: 0.52rem;
+        margin-top: 1.5px;
+      }
+
       /* Single-Column Individual Scorecard Mobile Proportions */
       table.single-col-ind-table {
         border-spacing: 0 10px;
       }
 
       .ind-pill-header-wrap {
-        padding: 0.40rem 0.36rem 0.36rem;
+        padding: 0.36rem 0.34rem 0.34rem;
       }
 
       .ind-identity-pill {
-        padding: 0.18rem 0.56rem;
+        padding: 0.16rem 0.54rem;
         gap: 0.24rem;
       }
 
@@ -2672,24 +2704,26 @@
       }
 
       .ind-left-combined {
-        padding: 0.40rem 0.32rem;
-        gap: 0.22rem;
+        padding: 0.38rem 0.28rem;
+        gap: 0.24rem;
       }
 
       .pts-pill-badge.ind-hero-pts {
-        padding: 0.18rem 0.50rem;
-        font-size: 0.86rem;
+        padding: 0.16rem 0.46rem;
+        font-size: 0.82rem;
       }
 
-      .ind-combined-substats {
-        font-size: 0.74rem;
-        gap: 0.22rem;
+      .ind-combined-stacks-row {
+        gap: 0.40rem;
       }
 
       .ind-session-mini-row {
-        padding: 0.28rem 0.28rem;
-        gap: 0.22rem;
-        font-size: 0.66rem;
+        padding: 0.28rem 0.22rem;
+        gap: 0.24rem;
+      }
+
+      .ind-session-stacks-group {
+        gap: 0.28rem;
       }
 
       /* Single-Column Team Scorecards Mobile Proportions */
@@ -2698,12 +2732,12 @@
       }
 
       .team-card-header-bar {
-        padding: 0.48rem 0.46rem;
-        gap: 0.38rem;
+        padding: 0.46rem 0.44rem;
+        gap: 0.34rem;
       }
 
       .team-hdr-left {
-        gap: 0.32rem;
+        gap: 0.30rem;
       }
 
       .team-ordinal-badge {
@@ -2711,27 +2745,21 @@
       }
 
       .team-name-line {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
       }
 
-      .team-member-key-row,
-      .team-member-data-row {
-        grid-template-columns: 1fr 40px 46px 36px;
-        gap: 0.18rem;
-        padding-left: 0.50rem;
-        padding-right: 0.46rem;
-      }
-
-      .team-member-key-row {
-        font-size: 0.60rem;
-        padding-top: 0.24rem;
-        padding-bottom: 0.22rem;
+      .team-hdr-right {
+        gap: 0.38rem;
       }
 
       .team-member-data-row {
+        grid-template-columns: 1fr 40px 44px 36px;
+        gap: 0.16rem;
+        padding: 0.30rem 0.44rem 0.30rem 0.50rem;
+      }
+
+      .team-member-fullname {
         font-size: 0.76rem;
-        padding-top: 0.30rem;
-        padding-bottom: 0.30rem;
       }
 
       .sess-tag-pill {
@@ -2746,14 +2774,14 @@
       }
 
       .pts-pill-badge.team-total-pts {
-        font-size: 0.76rem;
-        padding: 0.12rem 0.44rem;
+        font-size: 0.74rem;
+        padding: 0.12rem 0.40rem;
       }
 
       .pts-pill-badge.member-pts {
         min-width: 24px;
         font-size: 0.70rem;
-        padding: 0.08rem 0.28rem;
+        padding: 0.06rem 0.26rem;
       }
 
       table.zone-compact-table {
@@ -3029,7 +3057,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: INDIVIDUAL LEADERBOARD (CENTERED PILL + 50/50 SPLIT)
+         VIEW 2: INDIVIDUAL LEADERBOARD (DARKER TOP STRIP + STACKED UNITS)
          ========================================================= -->
     <section id="view-individual" class="view-section">
       <div class="glass-card" style="max-width: 960px; margin-left: auto; margin-right: auto;">
@@ -3049,7 +3077,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 3: TEAM LEADERBOARD (SINGLE-COLUMN FULL-WIDTH SCORECARDS)
+         VIEW 3: TEAM LEADERBOARD (STACKED UNITS & COMBINED FISH)
          ========================================================= -->
     <section id="view-teams" class="view-section">
       <div class="glass-card" style="max-width: 980px; margin-left: auto; margin-right: auto;">
@@ -3161,7 +3189,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.60",
+      version: "v3.8.61",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3197,6 +3225,15 @@
         case 3: return `${num}rd`;
         default: return `${num}th`;
       }
+    }
+
+    function buildStatStack(valHtml, unitText, isHero = false) {
+      return `
+        <span class="stat-stack">
+          <span class="stat-stack-val ${isHero ? "hero-size" : ""}">${valHtml}</span>
+          <span class="stat-stack-lbl">${unitText}</span>
+        </span>
+      `;
     }
 
     function parseNumericCm(val) {
@@ -3952,7 +3989,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (CENTERED PILL + 50/50 SPLIT)
+       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (DARKER TOP STRIP + STACKED UNITS)
        --------------------------------------------------------- */
     function renderIndividualTable() {
       let lastPts = null;
@@ -3975,9 +4012,9 @@
         const podiumClass = a.rank <= 3 ? `podium-${a.rank}` : "";
         const ordinalRank = formatOrdinal(a.rank);
 
-        const ovBigInline = a.overallBiggestCm > 0 ? ` • <span class="stat-big-txt">B${a.overallBiggestCm}</span>` : "";
-        const d1BigInline = (a.d1.biggestFishCm || 0) > 0 ? ` • <span class="stat-big-txt">B${a.d1.biggestFishCm}</span>` : "";
-        const d2BigInline = (a.d2.biggestFishCm || 0) > 0 ? ` • <span class="stat-big-txt">B${a.d2.biggestFishCm}</span>` : "";
+        const ovBigVal = a.overallBiggestCm > 0 ? `<span class="stat-big-txt">${a.overallBiggestCm}</span>` : "—";
+        const d1BigVal = (a.d1.biggestFishCm || 0) > 0 ? `<span class="stat-big-txt">${a.d1.biggestFishCm}</span>` : "—";
+        const d2BigVal = (a.d2.biggestFishCm || 0) > 0 ? `<span class="stat-big-txt">${a.d2.biggestFishCm}</span>` : "—";
 
         rowsHtml.push(`
           <tr class="ind-data-row ${groupAltClass} ${podiumClass}">
@@ -3995,21 +4032,31 @@
               <div class="ind-split-50-body">
                 <div class="ind-left-combined">
                   <span class="pts-pill-badge ind-hero-pts">${pts} pts</span>
-                  <div class="ind-combined-substats">
-                    <span class="stat-len-txt">${a.totals.cumulativeLengthCm}cm</span>
-                    <span style="color:var(--text-muted);">•</span>
-                    <span class="stat-fish-txt">${a.totals.cumulativeFish}f</span>${ovBigInline}
+                  <div class="ind-combined-stacks-row">
+                    ${buildStatStack(`<span class="stat-len-txt">${a.totals.cumulativeLengthCm}</span>`, "cm", true)}
+                    ${buildStatStack(`<span class="stat-fish-txt">${a.totals.cumulativeFish}</span>`, "fish", true)}
+                    ${buildStatStack(ovBigVal, "big", true)}
                   </div>
                 </div>
 
                 <div class="ind-right-sessions">
                   <div class="ind-session-mini-row">
                     <span class="sess-tag-pill d1">D1</span>
-                    <span><strong>${a.d1.zonePoints}p</strong> • <span class="stat-len-txt">${a.d1.totalLengthCm}cm</span> • <span class="stat-fish-txt">${a.d1.fishCount}f</span>${d1BigInline}</span>
+                    <div class="ind-session-stacks-group">
+                      ${buildStatStack(`<strong>${a.d1.zonePoints}</strong>`, "pts")}
+                      ${buildStatStack(`<span class="stat-len-txt">${a.d1.totalLengthCm}</span>`, "cm")}
+                      ${buildStatStack(`<span class="stat-fish-txt">${a.d1.fishCount}</span>`, "fish")}
+                      ${buildStatStack(d1BigVal, "big")}
+                    </div>
                   </div>
                   <div class="ind-session-mini-row">
                     <span class="sess-tag-pill d2">D2</span>
-                    <span><strong>${a.d2.zonePoints}p</strong> • <span class="stat-len-txt">${a.d2.totalLengthCm}cm</span> • <span class="stat-fish-txt">${a.d2.fishCount}f</span>${d2BigInline}</span>
+                    <div class="ind-session-stacks-group">
+                      ${buildStatStack(`<strong>${a.d2.zonePoints}</strong>`, "pts")}
+                      ${buildStatStack(`<span class="stat-len-txt">${a.d2.totalLengthCm}</span>`, "cm")}
+                      ${buildStatStack(`<span class="stat-fish-txt">${a.d2.fishCount}</span>`, "fish")}
+                      ${buildStatStack(d2BigVal, "big")}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -4026,7 +4073,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 3: TEAM LEADERBOARD (SINGLE-COLUMN FULL-WIDTH SCORECARDS)
+       RENDER VIEW 3: TEAM LEADERBOARD (STACKED UNITS & COMBINED FISH)
        --------------------------------------------------------- */
     function renderTeamsContributions() {
       document.getElementById("teamsTableHead").innerHTML = `
@@ -4067,9 +4114,9 @@
           return `
             <div class="team-member-data-row">
               <span class="team-member-fullname">${m.anglerName}</span>
-              <span class="team-member-stat-cell"><span class="pts-pill-badge member-pts">${m.totals.cumulativePoints}</span></span>
-              <span class="team-member-stat-cell stat-len-txt">${m.totals.cumulativeLengthCm}</span>
-              <span class="team-member-stat-cell stat-fish-txt">${m.totals.cumulativeFish}</span>
+              <span class="team-member-stat-cell">${buildStatStack(`<span class="pts-pill-badge member-pts">${m.totals.cumulativePoints}</span>`, "pts")}</span>
+              <span class="team-member-stat-cell">${buildStatStack(`<span class="stat-len-txt">${m.totals.cumulativeLengthCm}</span>`, "cm")}</span>
+              <span class="team-member-stat-cell">${buildStatStack(`<span class="stat-fish-txt">${m.totals.cumulativeFish}</span>`, "fish")}</span>
             </div>
           `;
         }).join("");
@@ -4084,17 +4131,12 @@
                 </div>
                 <div class="team-hdr-right">
                   <span class="pts-pill-badge team-total-pts">${team.totalPts} pts</span>
-                  <span class="stat-len-txt" style="font-size:0.86rem; font-weight:800;">${team.totalLengthCm}cm</span>
+                  ${buildStatStack(`<span class="stat-len-txt">${team.totalLengthCm}</span>`, "cm", true)}
+                  ${buildStatStack(`<span class="stat-fish-txt">${team.totalFish}</span>`, "fish", true)}
                 </div>
               </div>
 
               <div class="team-members-panel">
-                <div class="team-member-key-row">
-                  <span>Angler</span>
-                  <span>Pts</span>
-                  <span>cm</span>
-                  <span>Fish</span>
-                </div>
                 ${memberRowsHtml}
               </div>
             </td>
