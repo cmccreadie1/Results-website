@@ -1790,7 +1790,8 @@
       text-transform: uppercase;
       line-height: 1.2;
       white-space: normal;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .team-hdr-right {
@@ -1832,15 +1833,14 @@
       border-bottom: none;
     }
 
-    .team-member-fullname {
+   .team-member-fullname {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-primary);
       text-transform: uppercase;
-      line-height: 1.18;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: break-word;
       min-width: 0;
     }
 
@@ -3203,7 +3203,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.63",
+      version: "v3.8.64",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
