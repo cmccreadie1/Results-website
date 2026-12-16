@@ -212,11 +212,12 @@
     }
 
     .pts-pill-badge.team-total-pts {
-      padding: 0.18rem 0.54rem;
+      padding: 0.20rem 0.58rem;
       font-size: 0.84rem;
-      background: var(--accent-orange-bg);
-      border: 1.5px solid var(--accent-orange-border);
-      color: var(--accent-orange-dark);
+      font-weight: 900;
+      background: #faece0;
+      border: 1.5px solid #f3b074;
+      color: #a85513;
     }
 
     .pts-pill-badge.member-pts {
@@ -1556,15 +1557,30 @@
       margin-top: 2px;
     }
 
+    /* High-Contrast Stat Stacks Inside Dark Slate-Charcoal Team Header */
+    .team-card-header-bar .stat-stack-val {
+      color: #ffffff;
+    }
+
+    .team-card-header-bar .stat-stack-val .stat-len-txt {
+      color: #ffffff !important;
+    }
+
+    .team-card-header-bar .stat-stack-val .stat-fish-txt {
+      color: #f3b074 !important;
+    }
+
+    .team-card-header-bar .stat-stack-lbl {
+      color: #cbd5e1;
+    }
+
     /* =========================================================================
-       SINGLE-COLUMN INDIVIDUAL SCORECARD:
-       LINE 1: SLIGHTLY DARKER HEADER STRIP + CENTERED WHITE IDENTITY PILL
-       LINES 2 & 3: 50/50 SPLIT (LEFT = COMBINED HERO TOTALS | RIGHT = D1 & D2)
+       SINGLE-COLUMN INDIVIDUAL SCORECARD (OPTION A: SLATE-CHARCOAL HEADER STRIP)
        ========================================================================= */
     table.single-col-ind-table {
       table-layout: fixed;
       width: 100%;
-      border-spacing: 0 11px;
+      border-spacing: 0 12px;
     }
 
     table.single-col-ind-table thead th {
@@ -1582,25 +1598,21 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt td.ind-single-cell {
       background: var(--group-tint-alt);
     }
 
-    /* Line 1: Slightly Darker Cool-Slate Strip with Crisp White Centered Pill */
+    /* Line 1: Rich Slate-Charcoal Strip (#263140) with Crisp White Centered Pill */
     .ind-pill-header-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.42rem 0.56rem 0.40rem;
-      background: #e2e8f0;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
-    }
-
-    table.single-col-ind-table tbody tr.pts-group-alt .ind-pill-header-wrap {
-      background: #dbe3ed;
+      padding: 0.44rem 0.56rem 0.42rem;
+      background: #263140;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
     }
 
     .ind-identity-pill {
@@ -1609,11 +1621,11 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 0.34rem;
-      padding: 0.20rem 0.78rem;
+      padding: 0.21rem 0.80rem;
       border-radius: 999px;
       background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
       max-width: 100%;
       text-align: center;
       line-height: 1.22;
@@ -1621,8 +1633,8 @@
 
     .ind-pill-pos {
       font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 800;
+      color: var(--accent-orange);
       font-variant-numeric: tabular-nums;
     }
 
@@ -1716,7 +1728,8 @@
     }
 
     /* =========================================================================
-       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (STACKED UNITS & COMBINED FISH)
+       SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (OPTION A: SLATE-CHARCOAL HEADER
+       + ALTERNATING WHITE / COOL-SLATE ZEBRA MEMBER ROWS)
        ========================================================================= */
     table.single-col-team-table {
       table-layout: fixed;
@@ -1739,31 +1752,24 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
     }
 
-    table.single-col-team-table tbody tr.pts-group-alt td.team-single-cell {
-      background: var(--group-tint-alt);
-    }
-
-    /* Team Card Header (White Zone): Ordinal Pos + Full Team Name + Total Pts, cm & Fish */
+    /* Team Card Header (Matching Rich Slate-Charcoal #263140 Bar) */
     .team-card-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
-      padding: 0.54rem 0.65rem;
-      background: #ffffff;
-    }
-
-    table.single-col-team-table tbody tr.pts-group-alt .team-card-header-bar {
-      background: var(--group-tint-alt);
+      padding: 0.56rem 0.68rem;
+      background: #263140;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
     }
 
     .team-hdr-left {
       display: flex;
       align-items: center;
-      gap: 0.44rem;
+      gap: 0.46rem;
       min-width: 0;
       flex: 1;
     }
@@ -1771,7 +1777,7 @@
     .team-ordinal-badge {
       font-size: 0.84rem;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #f3b074;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -1780,7 +1786,7 @@
     .team-name-line {
       font-size: 0.94rem;
       font-weight: 800;
-      color: var(--text-primary);
+      color: #ffffff;
       text-transform: uppercase;
       line-height: 1.2;
       white-space: normal;
@@ -1795,14 +1801,9 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Team Card Member Zone (Soft Cool-Grey Panel with Stacked Numeral-Over-Label Cells) */
+    /* Team Card Member Zone (Crisp Alternating White & Cool-Slate Zebra Rows) */
     .team-members-panel {
-      background: var(--col2-panel-bg);
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    table.single-col-team-table tbody tr.pts-group-alt .team-members-panel {
-      background: var(--col2-panel-alt);
+      background: #ffffff;
     }
 
     .team-member-data-row {
@@ -1810,9 +1811,21 @@
       grid-template-columns: 1fr 48px 52px 42px;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.36rem 0.65rem 0.36rem 0.72rem;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.055);
+      padding: 0.38rem 0.68rem 0.38rem 0.72rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
       font-variant-numeric: tabular-nums;
+    }
+
+    .team-member-data-row:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    .team-member-data-row:nth-child(even) {
+      background: #f1f5f9;
+    }
+
+    .team-member-data-row:first-child {
+      border-left: 3px solid var(--accent-orange);
     }
 
     .team-member-data-row:last-child {
@@ -2680,11 +2693,11 @@
 
       /* Single-Column Individual Scorecard Mobile Proportions */
       table.single-col-ind-table {
-        border-spacing: 0 10px;
+        border-spacing: 0 11px;
       }
 
       .ind-pill-header-wrap {
-        padding: 0.36rem 0.34rem 0.34rem;
+        padding: 0.38rem 0.34rem 0.36rem;
       }
 
       .ind-identity-pill {
@@ -2733,7 +2746,7 @@
       }
 
       .team-card-header-bar {
-        padding: 0.46rem 0.44rem;
+        padding: 0.48rem 0.44rem;
         gap: 0.34rem;
       }
 
@@ -2756,7 +2769,7 @@
       .team-member-data-row {
         grid-template-columns: 1fr 40px 44px 36px;
         gap: 0.16rem;
-        padding: 0.30rem 0.44rem 0.30rem 0.50rem;
+        padding: 0.32rem 0.44rem 0.32rem 0.50rem;
       }
 
       .team-member-fullname {
@@ -2776,7 +2789,7 @@
 
       .pts-pill-badge.team-total-pts {
         font-size: 0.74rem;
-        padding: 0.12rem 0.40rem;
+        padding: 0.14rem 0.42rem;
       }
 
       .pts-pill-badge.member-pts {
@@ -3058,7 +3071,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: INDIVIDUAL LEADERBOARD (DARKER TOP STRIP + STACKED UNITS)
+         VIEW 2: INDIVIDUAL LEADERBOARD (SLATE-CHARCOAL TOP STRIP + STACKED UNITS)
          ========================================================= -->
     <section id="view-individual" class="view-section">
       <div class="glass-card" style="max-width: 960px; margin-left: auto; margin-right: auto;">
@@ -3078,7 +3091,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 3: TEAM LEADERBOARD (STACKED UNITS & COMBINED FISH)
+         VIEW 3: TEAM LEADERBOARD (SLATE-CHARCOAL HEADER + ZEBRA MEMBER ROWS)
          ========================================================= -->
     <section id="view-teams" class="view-section">
       <div class="glass-card" style="max-width: 980px; margin-left: auto; margin-right: auto;">
@@ -3190,7 +3203,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.62",
+      version: "v3.8.63",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3990,7 +4003,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (DARKER TOP STRIP + STACKED UNITS)
+       RENDER VIEW 2: INDIVIDUAL LEADERBOARD (SLATE-CHARCOAL TOP STRIP + STACKED UNITS)
        --------------------------------------------------------- */
     function renderIndividualTable() {
       let lastPts = null;
@@ -4074,7 +4087,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER VIEW 3: TEAM LEADERBOARD (STACKED UNITS & COMBINED FISH)
+       RENDER VIEW 3: TEAM LEADERBOARD (SLATE-CHARCOAL HEADER + ZEBRA MEMBER ROWS)
        --------------------------------------------------------- */
     function renderTeamsContributions() {
       document.getElementById("teamsTableHead").innerHTML = `
