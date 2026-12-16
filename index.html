@@ -1308,6 +1308,80 @@
       border-top: 1px dashed rgba(15, 23, 42, 0.08);
     }
 
+    /* Graphical Tug-of-War Split Bar for Zone & Daily Breakdowns */
+    .gfx-split-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .gfx-split-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 0 0.52rem;
+      white-space: nowrap;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gfx-split-seg.night {
+      background: #334155;
+      border-radius: 999px 4px 4px 999px;
+      justify-content: flex-start;
+    }
+
+    .gfx-split-seg.day {
+      background: #c86d1f;
+      border-radius: 4px 999px 999px 4px;
+      justify-content: flex-end;
+    }
+
+    .gfx-ruler-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 0.34rem;
+    }
+
+    .gfx-ruler-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .gfx-ruler-fill.night { background: #334155; }
+    .gfx-ruler-fill.day { background: #c86d1f; }
+
+    /* 10-Dot Visual Catch-Rate Pictogram */
+    .gfx-dot-strip {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 3px;
+      margin-top: 0.38rem;
+    }
+
+    .gfx-dot-cell {
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+
+    .gfx-dot-cell.active-night { background: #334155; }
+    .gfx-dot-cell.active-day { background: #c86d1f; }
+
     /* =========================================================================
        ZONE WINNERS PANELS — CLEAN WHITE CARDS WITH ZONE TOP STRIPE
        ========================================================================= */
@@ -3203,7 +3277,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.64",
+      version: "v3.8.65",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3845,7 +3919,13 @@
         return `<span class="sh2h-edge-badge even">Level</span>`;
       }
 
-      function buildModernMetricCard(title, badgeHtml, d1Num, d2Num, d1Main, d1Sub, d2Main, d2Sub, footerText) {
+    function buildSplitBarCard(title, badgeHtml, d1Num, d2Num, d1Main, d1Sub, d2Main, d2Sub) {
+        const sum = d1Num + d2Num;
+        const d1Pct = sum > 0 ? Math.round((d1Num / sum) * 100) : 50;
+        const d2Pct = 100 - d1Pct;
+        const d1BarW = Math.max(12, Math.min(88, d1Pct));
+        const d2BarW = 100 - d1BarW;
+
         return `
           <div class="sh2h-metric-card">
             <div class="sh2h-top-row">
@@ -3854,36 +3934,54 @@
             </div>
             <div class="sh2h-compare-cols">
               <div class="sh2h-side-box d1-accent ${d2Num > d1Num ? "dimmed" : ""}">
-                <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</div>
+                <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</div>
                 <div class="sh2h-side-val">${d1Main}</div>
                 <div class="sh2h-side-sub">${d1Sub}</div>
               </div>
               <div class="sh2h-side-box d2-accent ${d1Num > d2Num ? "dimmed" : ""}">
-                <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</div>
+                <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</div>
                 <div class="sh2h-side-val">${d2Main}</div>
                 <div class="sh2h-side-sub">${d2Sub}</div>
               </div>
             </div>
-            <div class="sh2h-footer-note">${footerText}</div>
+            <div class="gfx-split-track" aria-hidden="true">
+              <div class="gfx-split-seg night" style="width:${d1BarW}%;">${d1Pct}%</div>
+              <div class="gfx-split-seg day" style="width:${d2BarW}%;">${d2Pct}%</div>
+            </div>
           </div>
         `;
+      }
+
+      function buildDotStrip(pct, activeClass) {
+        const filled = Math.round((pct / 100) * 10);
+        return `<div class="gfx-dot-strip" aria-hidden="true">${Array.from({ length: 10 }, (_, i) =>
+          `<span class="gfx-dot-cell ${i < filled ? activeClass : ""}"></span>`
+        ).join("")}</div>`;
       }
 
       const zoneRowsHtml = zoneStats.map(z => {
         const zTotal = z.d1Len + z.d2Len;
         const d1RawPct = zTotal > 0 ? Math.round((z.d1Len / zTotal) * 100) : 50;
         const d2RawPct = 100 - d1RawPct;
+        const d1BarW = Math.max(14, Math.min(86, d1RawPct));
+        const d2BarW = 100 - d1BarW;
 
         return `
           <div class="zone-nd-row" data-zone="${z.zoneName}">
             <div class="zone-nd-summary-strip">
               <div class="zone-nd-combined-totals">
-                <span>${z.zoneName}:</span>
+                <span>${z.zoneName}</span>
+              </div>
+              <div class="zone-nd-combined-totals">
                 <span class="stat-len-txt">${(z.zoneLen / 100).toFixed(2)}m</span>
                 <span>•</span>
                 <span class="stat-fish-txt">${z.zoneFish} fish</span>
               </div>
-              <span class="zone-nd-split-pcts">Night ${d1RawPct}% / Day ${d2RawPct}%</span>
+            </div>
+
+            <div class="gfx-split-track" aria-label="Night ${d1RawPct} percent, Day ${d2RawPct} percent">
+              <div class="gfx-split-seg night" style="width:${d1BarW}%;">Night ${d1RawPct}%</div>
+              <div class="gfx-split-seg day" style="width:${d2BarW}%;">Day ${d2RawPct}%</div>
             </div>
 
             <div class="zone-nd-cols">
@@ -3916,12 +4014,8 @@
         zoneSlotEl.innerHTML = `
           <div class="sh2h-metric-card" style="background: #f3f4f6; box-shadow: none; border: 1px solid var(--border-glass);">
             <div class="sh2h-top-row">
-              <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
-              <span class="sh2h-edge-badge d2">Overall Top: ${shortZone(topLengthZone.zoneName)}</span>
-            </div>
-            <div class="zone-nd-header-row" aria-hidden="true">
-              <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</span>
-              <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</span>
+              <span class="sh2h-title">Zone Share: Night vs. Day</span>
+              <span class="sh2h-edge-badge d2">Top Zone: ${shortZone(topLengthZone.zoneName)}</span>
             </div>
             <div class="zone-nd-list">
               ${zoneRowsHtml}
@@ -3930,72 +4024,90 @@
         `;
       }
 
+      const d1AvgNum = Number(d1AvgFishSize);
+      const d2AvgNum = Number(d2AvgFishSize);
+      const maxAvgScale = Math.max(d1AvgNum, d2AvgNum, 45);
+      const d1RulerPct = Math.max(10, Math.round((d1AvgNum / maxAvgScale) * 100));
+      const d2RulerPct = Math.max(10, Math.round((d2AvgNum / maxAvgScale) * 100));
+
       document.getElementById("sessionComparisonGrid").innerHTML = `
-        ${buildModernMetricCard(
+        ${buildSplitBarCard(
           "Total Fish Caught",
-          buildEdgeBadge(totalD1Fish, totalD2Fish, `Night +${totalD1Fish - totalD2Fish} fish`, `Day +${totalD2Fish - totalD1Fish} fish`),
+          buildEdgeBadge(totalD1Fish, totalD2Fish, `Night +${totalD1Fish - totalD2Fish}`, `Day +${totalD2Fish - totalD1Fish}`),
           totalD1Fish,
           totalD2Fish,
           `<span class="stat-fish-txt">${totalD1Fish} fish</span>`,
-          `Avg ${d1AvgPerRod} / angler`,
+          `${d1AvgPerRod} / angler`,
           `<span class="stat-fish-txt">${totalD2Fish} fish</span>`,
-          `Avg ${d2AvgPerRod} / angler`,
-          totalFish > 0
-            ? `${Math.round((totalD1Fish / totalFish) * 100)}% caught at night vs ${Math.round((totalD2Fish / totalFish) * 100)}% during the day`
-            : "No fish recorded"
+          `${d2AvgPerRod} / angler`
         )}
 
-        ${buildModernMetricCard(
+        ${buildSplitBarCard(
           "Total Fish Length",
           buildEdgeBadge(totalD1LenCm, totalD2LenCm, `Night +${((totalD1LenCm - totalD2LenCm) / 100).toFixed(2)}m`, `Day +${((totalD2LenCm - totalD1LenCm) / 100).toFixed(2)}m`),
           totalD1LenCm,
           totalD2LenCm,
           `<span class="stat-len-txt">${totalD1Meters}m</span>`,
-          `${totalD1LenCm} cm total`,
+          `${totalD1LenCm} cm`,
           `<span class="stat-len-txt">${totalD2Meters}m</span>`,
-          `${totalD2LenCm} cm total`,
-          `Competition total length: ${totalLengthMeters}m (${totalLengthCm} cm)`
+          `${totalD2LenCm} cm`
         )}
 
-        ${buildModernMetricCard(
-          "Average Fish Size",
-          buildEdgeBadge(Number(d1AvgFishSize), Number(d2AvgFishSize), `Night +${(Number(d1AvgFishSize) - Number(d2AvgFishSize)).toFixed(1)}cm`, `Day +${(Number(d2AvgFishSize) - Number(d1AvgFishSize)).toFixed(1)}cm`),
-          Number(d1AvgFishSize),
-          Number(d2AvgFishSize),
-          `<span class="stat-len-txt">${d1AvgFishSize} cm</span>`,
-          `Per fish caught`,
-          `<span class="stat-len-txt">${d2AvgFishSize} cm</span>`,
-          `Per fish caught`,
-          `Compares average specimen size between darkness & daylight sessions`
-        )}
+        <div class="sh2h-metric-card">
+          <div class="sh2h-top-row">
+            <span class="sh2h-title">Average Fish Size</span>
+            ${buildEdgeBadge(d1AvgNum, d2AvgNum, `Night +${(d1AvgNum - d2AvgNum).toFixed(1)}cm`, `Day +${(d2AvgNum - d1AvgNum).toFixed(1)}cm`)}
+          </div>
+          <div class="sh2h-compare-cols">
+            <div class="sh2h-side-box d1-accent ${d2AvgNum > d1AvgNum ? "dimmed" : ""}">
+              <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</div>
+              <div class="sh2h-side-val"><span class="stat-len-txt">${d1AvgFishSize} cm</span></div>
+              <div class="gfx-ruler-track"><div class="gfx-ruler-fill night" style="width:${d1RulerPct}%;"></div></div>
+            </div>
+            <div class="sh2h-side-box d2-accent ${d1AvgNum > d2AvgNum ? "dimmed" : ""}">
+              <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</div>
+              <div class="sh2h-side-val"><span class="stat-len-txt">${d2AvgFishSize} cm</span></div>
+              <div class="gfx-ruler-track"><div class="gfx-ruler-fill day" style="width:${d2RulerPct}%;"></div></div>
+            </div>
+          </div>
+        </div>
 
-        ${buildModernMetricCard(
-          "Anglers Catching vs Blanking",
-          buildEdgeBadge(d1CatchingAnglers, d2CatchingAnglers, `+${d1CatchingAnglers - d2CatchingAnglers} more catching`, `+${d2CatchingAnglers - d1CatchingAnglers} more catching`),
-          d1CatchingAnglers,
-          d2CatchingAnglers,
-          `${d1CatchPct}% Caught`,
-          `${d1CatchingAnglers}/${totalAnglers} caught (${d1BlankingAnglers} blank)`,
-          `${d2CatchPct}% Caught`,
-          `${d2CatchingAnglers}/${totalAnglers} caught (${d2BlankingAnglers} blank)`,
-          `${anglers.filter(a => (a.d1.fishCount || 0) > 0 && (a.d2.fishCount || 0) > 0).length} anglers caught in both sessions • ${anglers.filter(a => (a.d1.fishCount || 0) === 0 && (a.d2.fishCount || 0) === 0).length} blanked both`
-        )}
+        <div class="sh2h-metric-card">
+          <div class="sh2h-top-row">
+            <span class="sh2h-title">Rod Weigh-In Rate</span>
+            ${buildEdgeBadge(d1CatchingAnglers, d2CatchingAnglers, `Night +${d1CatchingAnglers - d2CatchingAnglers} rods`, `Day +${d2CatchingAnglers - d1CatchingAnglers} rods`)}
+          </div>
+          <div class="sh2h-compare-cols">
+            <div class="sh2h-side-box d1-accent ${d2CatchingAnglers > d1CatchingAnglers ? "dimmed" : ""}">
+              <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</div>
+              <div class="sh2h-side-val">${d1CatchPct}%</div>
+              <div class="sh2h-side-sub">${d1CatchingAnglers} caught • ${d1BlankingAnglers} blank</div>
+              ${buildDotStrip(d1CatchPct, "active-night")}
+            </div>
+            <div class="sh2h-side-box d2-accent ${d1CatchingAnglers > d2CatchingAnglers ? "dimmed" : ""}">
+              <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</div>
+              <div class="sh2h-side-val">${d2CatchPct}%</div>
+              <div class="sh2h-side-sub">${d2CatchingAnglers} caught • ${d2BlankingAnglers} blank</div>
+              ${buildDotStrip(d2CatchPct, "active-day")}
+            </div>
+          </div>
+        </div>
 
         <div class="sh2h-metric-card full-span-card">
           <div class="sh2h-top-row">
-            <span class="sh2h-title">Top Individual Catch & Specimen</span>
-            ${buildEdgeBadge(d1BestBag.fish, d2BestBag.fish, `Night Top (${d1BestBag.fish})`, `Day Top (${d2BestBag.fish})`)}
+            <span class="sh2h-title">Session Highs: Best Bag & Specimen</span>
+            ${buildEdgeBadge(d1BestBag.fish, d2BestBag.fish, `Night Best (${d1BestBag.fish})`, `Day Best (${d2BestBag.fish})`)}
           </div>
           <div class="sh2h-compare-cols">
             <div class="sh2h-side-box d1-accent ${d2BestBag.fish > d1BestBag.fish ? "dimmed" : ""}">
-              <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</div>
-              <div class="sh2h-side-val"><span class="stat-fish-txt">${d1BestBag.fish} fish</span> — ${d1BestBag.angler}</div>
-              <div class="sh2h-side-sub">Longest: <span class="stat-big-txt">${d1SpecText}</span></div>
+              <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</div>
+              <div class="sh2h-side-val"><span class="stat-fish-txt">${d1BestBag.fish} fish</span> • ${d1BestBag.angler}</div>
+              <div class="sh2h-side-sub">Specimen: <span class="stat-big-txt">${d1SpecText}</span></div>
             </div>
             <div class="sh2h-side-box d2-accent ${d1BestBag.fish > d2BestBag.fish ? "dimmed" : ""}">
-              <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</div>
-              <div class="sh2h-side-val"><span class="stat-fish-txt">${d2BestBag.fish} fish</span> — ${d2BestBag.angler}</div>
-              <div class="sh2h-side-sub">Longest: <span class="stat-big-txt">${d2SpecText}</span></div>
+              <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</div>
+              <div class="sh2h-side-val"><span class="stat-fish-txt">${d2BestBag.fish} fish</span> • ${d2BestBag.angler}</div>
+              <div class="sh2h-side-sub">Specimen: <span class="stat-big-txt">${d2SpecText}</span></div>
             </div>
           </div>
         </div>
