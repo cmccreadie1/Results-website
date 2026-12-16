@@ -129,8 +129,8 @@
        DARK SLATE-CHARCOAL HEADER BANNER (CLEARLY NON-INTERACTIVE)
        ========================================================================= */
     .hero-splash-banner {
-      background: linear-gradient(180deg, #263140 0%, #1f2937 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(145deg, #1e293b 0%, #2b3a4f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
       border-radius: 26px;
       padding: 1.05rem 1.6rem;
@@ -802,34 +802,45 @@
       grid-column: 1 / -1;
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      margin: 0.35rem 0 0.15rem;
+      gap: 0.75rem;
+      margin: 0.45rem 0 0.9rem;
     }
 
     .daily-breakdown-divider.section-gap-divider {
-      margin: 1.15rem 0 0.85rem;
+      margin: 1.15rem 0 0.9rem;
     }
 
     .daily-breakdown-divider::before,
     .daily-breakdown-divider::after {
       content: "";
       flex: 1;
-      height: 1px;
-      background: rgba(15, 23, 42, 0.10);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(30, 41, 59, 0.22), transparent);
     }
 
     .daily-breakdown-divider span {
-      font-size: 0.68rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      color: #1e293b;
       background: #ffffff;
-      border: 1px solid var(--border-glass);
-      padding: 0.24rem 0.9rem;
+      border: 1.5px solid rgba(30, 41, 59, 0.28);
+      padding: 0.38rem 1.05rem;
       border-radius: 999px;
       white-space: nowrap;
-      box-shadow: var(--shadow-button);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+    }
+
+    .daily-breakdown-divider.daily-section-divider::before,
+    .daily-breakdown-divider.daily-section-divider::after {
+      background: linear-gradient(90deg, transparent, rgba(200, 109, 31, 0.28), transparent);
+    }
+
+    .daily-breakdown-divider.daily-section-divider span {
+      color: #9a3412;
+      background: #fbf7f3;
+      border-color: rgba(200, 109, 31, 0.34);
     }
 
     .session-donut-card-title {
@@ -1698,14 +1709,14 @@
       background: var(--group-tint-alt);
     }
 
-    /* Line 1: Rich Slate-Charcoal Strip (#263140) with Crisp White Centered Pill */
+    /* Line 1: Deep Slate-Blue Strip with Crisp White Centered Pill */
     .ind-pill-header-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0.44rem 0.56rem 0.42rem;
-      background: #263140;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+      background: linear-gradient(135deg, #1e293b 0%, #2b3a4f 100%);
+      border-bottom: 1px solid #334155;
     }
 
     .ind-identity-pill {
@@ -1848,15 +1859,15 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
     }
 
-    /* Team Card Header (Matching Rich Slate-Charcoal #263140 Bar) */
+  /* Team Card Header (Deep Slate-Blue Bar) */
     .team-card-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
       padding: 0.56rem 0.68rem;
-      background: #263140;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+      background: linear-gradient(135deg, #1e293b 0%, #2b3a4f 100%);
+      border-bottom: 1px solid #334155;
     }
 
     .team-hdr-left {
@@ -3130,10 +3141,15 @@
     </main>
 
     <!-- =========================================================
+       <!-- =========================================================
          VIEW 1: MATCH OVERVIEW
          ========================================================= -->
     <section id="view-overview" class="view-section">
       <div class="kpi-unified-card" id="overviewKpis"></div>
+
+      <div class="daily-breakdown-divider section-gap-divider" role="separator" aria-label="Zone Comparison">
+        <span>Zone Comparison</span>
+      </div>
 
       <div class="rings-strip-card">
         <div class="rings-strip-header">
@@ -3148,10 +3164,9 @@
         <div id="zoneNightDaySlot" style="margin-top: 0.78rem;"></div>
       </div>
 
-     <div class="daily-breakdown-divider section-gap-divider" role="separator" aria-label="Daily Comparison">
+     <div class="daily-breakdown-divider section-gap-divider daily-section-divider" role="separator" aria-label="Daily Comparison">
         <span>Daily Comparison</span>
       </div>
-
       <div class="daily-comparison-wrapper">
         <div class="session-sleek-header">
           <div class="session-sleek-title">Day 1 (Night) vs. Day 2 (Day) Performance</div>
@@ -3298,7 +3313,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.67",
+      version: "v3.8.68",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
