@@ -1001,6 +1001,25 @@
       font-weight: 700;
     }
 
+    /* Distinct Warm-Tinted Wrapper for Daily Comparison Section */
+    .daily-comparison-wrapper {
+      background: #fbf7f3;
+      border: 1px solid rgba(200, 109, 31, 0.22);
+      border-top: 3px solid #c86d1f;
+      border-radius: var(--radius-xl);
+      padding: 0.95rem 0.85rem 0.35rem;
+      box-shadow: var(--shadow-card);
+      width: 100%;
+    }
+
+    /* Distinct Cool-Slate Inset Container for Zone Breakdown */
+    .zone-breakdown-inset {
+      background: #eef2f6 !important;
+      border: 1px solid rgba(51, 65, 85, 0.16) !important;
+      border-top: 3px solid #334155 !important;
+      box-shadow: none !important;
+    }
+
     /* =========================================================================
        STRUCTURED SIDE-BY-SIDE METRIC CARDS (CHARCOAL NIGHT VS BURNT ORANGE DAY)
        ========================================================================= */
@@ -1009,7 +1028,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.78rem;
       width: 100%;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.65rem;
     }
 
     .sh2h-metric-card {
@@ -3129,19 +3148,21 @@
         <div id="zoneNightDaySlot" style="margin-top: 0.78rem;"></div>
       </div>
 
-      <div class="daily-breakdown-divider section-gap-divider" role="separator" aria-label="Daily Comparison">
+     <div class="daily-breakdown-divider section-gap-divider" role="separator" aria-label="Daily Comparison">
         <span>Daily Comparison</span>
       </div>
 
-      <div class="session-sleek-header">
-        <div class="session-sleek-title">Day 1 (Night) vs. Day 2 (Day) Performance</div>
-        <div class="session-sleek-legend">
-          <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</span>
-          <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</span>
+      <div class="daily-comparison-wrapper">
+        <div class="session-sleek-header">
+          <div class="session-sleek-title">Day 1 (Night) vs. Day 2 (Day) Performance</div>
+          <div class="session-sleek-legend">
+            <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</span>
+            <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</span>
+          </div>
         </div>
-      </div>
 
-      <div class="session-h2h-grid" id="sessionComparisonGrid"></div>
+        <div class="session-h2h-grid" id="sessionComparisonGrid"></div>
+      </div>
     </section>
 
     <!-- =========================================================
@@ -3277,7 +3298,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.66",
+      version: "v3.8.67",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -4009,10 +4030,10 @@
         `;
       }).join("");
 
-      const zoneSlotEl = document.getElementById("zoneNightDaySlot");
+     const zoneSlotEl = document.getElementById("zoneNightDaySlot");
       if (zoneSlotEl) {
         zoneSlotEl.innerHTML = `
-          <div class="sh2h-metric-card" style="background: #f3f4f6; box-shadow: none; border: 1px solid var(--border-glass);">
+          <div class="sh2h-metric-card zone-breakdown-inset">
             <div class="sh2h-top-row">
               <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
               <span class="sh2h-edge-badge d2">Top Zone: ${shortZone(topLengthZone.zoneName)}</span>
@@ -4078,21 +4099,21 @@
 
         <div class="sh2h-metric-card">
           <div class="sh2h-top-row">
-            <span class="sh2h-title">Rod Weigh-In Rate</span>
-            ${buildEdgeBadge(d1CatchingAnglers, d2CatchingAnglers, `Night +${d1CatchingAnglers - d2CatchingAnglers} rods`, `Day +${d2CatchingAnglers - d1CatchingAnglers} rods`)}
+            <span class="sh2h-title">Blank Rate</span>
+            ${buildEdgeBadge(d2BlankingAnglers, d1BlankingAnglers, `Night lower (-${d2BlankingAnglers - d1BlankingAnglers})`, `Day lower (-${d1BlankingAnglers - d2BlankingAnglers})`)}
           </div>
           <div class="sh2h-compare-cols">
-            <div class="sh2h-side-box d1-accent ${d2CatchingAnglers > d1CatchingAnglers ? "dimmed" : ""}">
+            <div class="sh2h-side-box d1-accent ${d1BlankingAnglers > d2BlankingAnglers ? "dimmed" : ""}">
               <div class="sh2h-side-lbl zt-lbl-d1"><span class="sh2h-dot-d1"></span>Night (D1)</div>
-              <div class="sh2h-side-val">${d1CatchPct}%</div>
-              <div class="sh2h-side-sub">${d1CatchingAnglers} caught • ${d1BlankingAnglers} blank</div>
-              ${buildDotStrip(d1CatchPct, "active-night")}
+              <div class="sh2h-side-val">${100 - d1CatchPct}%</div>
+              <div class="sh2h-side-sub">${d1BlankingAnglers} blank • ${d1CatchingAnglers} caught</div>
+              ${buildDotStrip(100 - d1CatchPct, "active-night")}
             </div>
-            <div class="sh2h-side-box d2-accent ${d1CatchingAnglers > d2CatchingAnglers ? "dimmed" : ""}">
+            <div class="sh2h-side-box d2-accent ${d2BlankingAnglers > d1BlankingAnglers ? "dimmed" : ""}">
               <div class="sh2h-side-lbl zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day (D2)</div>
-              <div class="sh2h-side-val">${d2CatchPct}%</div>
-              <div class="sh2h-side-sub">${d2CatchingAnglers} caught • ${d2BlankingAnglers} blank</div>
-              ${buildDotStrip(d2CatchPct, "active-day")}
+              <div class="sh2h-side-val">${100 - d2CatchPct}%</div>
+              <div class="sh2h-side-sub">${d2BlankingAnglers} blank • ${d2CatchingAnglers} caught</div>
+              ${buildDotStrip(100 - d2CatchPct, "active-day")}
             </div>
           </div>
         </div>
