@@ -3277,7 +3277,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.65",
+      version: "v3.8.66",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3843,8 +3843,15 @@
         const d1Catchers = d1Rows.filter(a => (a.d1.fishCount || 0) > 0).length;
         const d2Catchers = d2Rows.filter(a => (a.d2.fishCount || 0) > 0).length;
 
+        const d1Blanks = d1Rows.length - d1Catchers;
+        const d2Blanks = d2Rows.length - d2Catchers;
+        const totalZoneRods = d1Rows.length + d2Rows.length;
+
         const d1CatchPct = d1Rows.length > 0 ? Math.round((d1Catchers / d1Rows.length) * 100) : 0;
         const d2CatchPct = d2Rows.length > 0 ? Math.round((d2Catchers / d2Rows.length) * 100) : 0;
+        const d1BlankPct = d1Rows.length > 0 ? Math.round((d1Blanks / d1Rows.length) * 100) : 0;
+        const d2BlankPct = d2Rows.length > 0 ? Math.round((d2Blanks / d2Rows.length) * 100) : 0;
+        const zoneBlankPct = totalZoneRods > 0 ? Math.round(((d1Blanks + d2Blanks) / totalZoneRods) * 100) : 0;
 
         const d1PerRod = d1Rows.length > 0 ? (d1Fish / d1Rows.length).toFixed(1) : "0.0";
         const d2PerRod = d2Rows.length > 0 ? (d2Fish / d2Rows.length).toFixed(1) : "0.0";
@@ -3861,6 +3868,9 @@
           d2AvgSize,
           d1CatchPct,
           d2CatchPct,
+          d1BlankPct,
+          d2BlankPct,
+          zoneBlankPct,
           d1PerRod,
           d2PerRod
         };
@@ -3960,28 +3970,16 @@
       }
 
       const zoneRowsHtml = zoneStats.map(z => {
-        const zTotal = z.d1Len + z.d2Len;
-        const d1RawPct = zTotal > 0 ? Math.round((z.d1Len / zTotal) * 100) : 50;
-        const d2RawPct = 100 - d1RawPct;
-        const d1BarW = Math.max(14, Math.min(86, d1RawPct));
-        const d2BarW = 100 - d1BarW;
-
         return `
           <div class="zone-nd-row" data-zone="${z.zoneName}">
             <div class="zone-nd-summary-strip">
               <div class="zone-nd-combined-totals">
-                <span>${z.zoneName}</span>
-              </div>
-              <div class="zone-nd-combined-totals">
+                <span>${z.zoneName}:</span>
                 <span class="stat-len-txt">${(z.zoneLen / 100).toFixed(2)}m</span>
                 <span>•</span>
                 <span class="stat-fish-txt">${z.zoneFish} fish</span>
               </div>
-            </div>
-
-            <div class="gfx-split-track" aria-label="Night ${d1RawPct} percent, Day ${d2RawPct} percent">
-              <div class="gfx-split-seg night" style="width:${d1BarW}%;">Night ${d1RawPct}%</div>
-              <div class="gfx-split-seg day" style="width:${d2BarW}%;">Day ${d2RawPct}%</div>
+              <span class="zone-nd-split-pcts">Blank Rate: ${z.zoneBlankPct}%</span>
             </div>
 
             <div class="zone-nd-cols">
@@ -3992,6 +3990,7 @@
                 </div>
                 <div class="zone-nd-extra-row">
                   <span>Avg ${z.d1AvgSize}cm</span>
+                  <span>Blank ${z.d1BlankPct}%</span>
                 </div>
               </div>
 
@@ -4002,6 +4001,7 @@
                 </div>
                 <div class="zone-nd-extra-row">
                   <span>Avg ${z.d2AvgSize}cm</span>
+                  <span>Blank ${z.d2BlankPct}%</span>
                 </div>
               </div>
             </div>
@@ -4014,8 +4014,12 @@
         zoneSlotEl.innerHTML = `
           <div class="sh2h-metric-card" style="background: #f3f4f6; box-shadow: none; border: 1px solid var(--border-glass);">
             <div class="sh2h-top-row">
-              <span class="sh2h-title">Zone Share: Night vs. Day</span>
+              <span class="sh2h-title">Zone Breakdown: Night vs. Day</span>
               <span class="sh2h-edge-badge d2">Top Zone: ${shortZone(topLengthZone.zoneName)}</span>
+            </div>
+            <div class="zone-nd-header-row" aria-hidden="true">
+              <span class="zt-lbl-d1"><span class="sh2h-dot-d1"></span>Day 1 (Night)</span>
+              <span class="zt-lbl-d2"><span class="sh2h-dot-d2"></span>Day 2 (Day)</span>
             </div>
             <div class="zone-nd-list">
               ${zoneRowsHtml}
