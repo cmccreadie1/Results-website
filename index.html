@@ -4572,7 +4572,7 @@
       }
 
       selectEl.innerHTML =
-        `<option value="">— Select an angler —</option>` +
+        `<option value="">— Select your name —</option>` +
         sortedAlpha.map(a => `<option value="${a.anglerName}">${a.anglerName}</option>`).join("");
 
       selectEl.value = STATE.selectedAnglerName;
@@ -4588,8 +4588,8 @@
       if (!STATE.selectedAnglerName) {
         bannerEl.innerHTML = `
           <div class="report-empty-prompt">
-            <div class="report-empty-title">Choose an angler from the selector above</div>
-            <div class="report-empty-sub">View two-day championship trajectory, field ranking dials, and head-to-head comparisons.</div>
+            <div class="report-empty-title">Choose your from the selector above</div>
+            <div class="report-empty-sub">View your individaul performance and head-to-head comparisons angianst the rest of thefield .</div>
           </div>
         `;
         gaugesEl.innerHTML = "";
