@@ -2423,7 +2423,73 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
+/* Head-to-Head Popup Modal Overlay */
+    .h2h-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+    }
 
+    .h2h-modal-overlay.open {
+      display: flex;
+    }
+
+    .h2h-modal-sheet {
+      background: #f4f6f8;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.34);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .h2h-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.72rem 0.95rem;
+      background: linear-gradient(135deg, #334155 0%, #475569 100%);
+      color: #ffffff;
+      border-bottom: 1px solid #475569;
+      flex-shrink: 0;
+    }
+
+    .h2h-modal-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .h2h-modal-close-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .h2h-modal-body {
+      padding: 0.85rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
     /* Opt-In Head-to-Head Comparison */
     .h2h-selector-card {
       background: #ffffff;
@@ -3301,7 +3367,18 @@
             <select id="compareAnglerSelect" class="glass-select"></select>
           </div>
         </div>
-        <div id="h2hContainer"></div>
+        <!-- Head-to-Head Popup Modal -->
+      <div class="h2h-modal-overlay" id="h2hModalOverlay" role="dialog" aria-modal="true" aria-label="Head-to-Head Comparison">
+        <div class="h2h-modal-sheet">
+          <div class="h2h-modal-header">
+            <span class="h2h-modal-title">Head-to-Head Comparison</span>
+            <button type="button" class="h2h-modal-close-btn" id="h2hModalCloseBtn" aria-label="Close Head-to-Head">✕ Close</button>
+          </div>
+          <div class="h2h-modal-body">
+            <div id="h2hContainer"></div>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
   </div>
@@ -3313,7 +3390,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.68",
+      version: "v3.8.69",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -3844,9 +3921,9 @@
             <div class="kpi-sub">Avg ${(totalLengthCm / Math.max(1, totalFish)).toFixed(1)} cm / fish</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-label">Weigh-In Rate</div>
-            <div class="kpi-value">${anglersCaughtPct}%</div>
-            <div class="kpi-sub">${activeRodSessions} of ${totalRodSessions} rod-sessions</div>
+            <div class="kpi-label">Catch / Blank Rate</div>
+            <div class="kpi-value" style="font-size:1.18rem;">${anglersCaughtPct}% / ${100 - anglersCaughtPct}%</div>
+            <div class="kpi-sub">${activeRodSessions} caught • ${totalRodSessions - activeRodSessions} blank</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-label">Best Session Bag</div>
@@ -4870,20 +4947,51 @@
       renderSideBySideH2H(me);
     }
 
+    function openH2hModal() {
+      const overlay = document.getElementById("h2hModalOverlay");
+      if (overlay) {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function closeH2hModal() {
+      const overlay = document.getElementById("h2hModalOverlay");
+      if (overlay) {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      STATE.compareAnglerName = "";
+      const selectEl = document.getElementById("h2hRivalSelect") || document.getElementById("h2hSelect") || document.querySelector(".h2h-selector-card select");
+      if (selectEl) selectEl.value = "";
+    }
+
+    document.getElementById("h2hModalCloseBtn")?.addEventListener("click", closeH2hModal);
+    document.getElementById("h2hModalOverlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "h2hModalOverlay") closeH2hModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeH2hModal();
+    });
+
     function renderSideBySideH2H(me) {
       const h2hContainer = document.getElementById("h2hContainer");
       const rivalName = STATE.compareAnglerName;
 
       if (!rivalName) {
         h2hContainer.innerHTML = "";
+        closeH2hModal();
         return;
       }
 
       const rival = STATE.anglers.find(a => a.anglerName === rivalName);
       if (!rival) {
         h2hContainer.innerHTML = "";
+        closeH2hModal();
         return;
       }
+
+      openH2hModal();
 
       const meAvgRounded = Number(me.avgFishSize.toFixed(1));
       const rivalAvgRounded = Number(rival.avgFishSize.toFixed(1));
