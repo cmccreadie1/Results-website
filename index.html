@@ -2531,7 +2531,36 @@
       border-radius: 999px;
       cursor: pointer;
     }
+.h2h-modal-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.58rem 0.95rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
 
+    .h2h-modal-switcher label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #334155;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .h2h-modal-switcher select {
+      flex: 1;
+      min-width: 0;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
     .h2h-modal-body {
       padding: 0.85rem;
       overflow-y: auto;
@@ -3418,6 +3447,10 @@
             <span class="h2h-modal-title">Head-to-Head Comparison</span>
             <button type="button" class="h2h-modal-close-btn" id="h2hModalCloseBtn" aria-label="Close Head-to-Head">✕ Close</button>
           </div>
+          <div class="h2h-modal-switcher">
+            <label for="h2hModalRivalSelect">Compare vs:</label>
+            <select id="h2hModalRivalSelect" aria-label="Change rival angler to compare"></select>
+          </div>
           <div class="h2h-modal-body">
             <div id="h2hContainer"></div>
           </div>
@@ -3434,7 +3467,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.69",
+      version: "v3.8.71",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -5008,6 +5041,8 @@
       STATE.compareAnglerName = "";
       const selectEl = document.getElementById("h2hRivalSelect") || document.getElementById("h2hSelect") || document.querySelector(".h2h-selector-card select");
       if (selectEl) selectEl.value = "";
+      const modalSelectEl = document.getElementById("h2hModalRivalSelect");
+      if (modalSelectEl) modalSelectEl.value = "";
     }
 
     document.getElementById("h2hModalCloseBtn")?.addEventListener("click", closeH2hModal);
@@ -5017,6 +5052,28 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeH2hModal();
     });
+
+    function syncH2hModalDropdown(me, activeRivalName) {
+      const modalSelect = document.getElementById("h2hModalRivalSelect");
+      if (!modalSelect || !me) return;
+
+      const optionsHtml = STATE.anglers
+        .filter(a => a.anglerName !== me.anglerName)
+        .sort((a, b) => a.anglerName.localeCompare(b.anglerName))
+        .map(a => `<option value="${a.anglerName.replace(/"/g, """)}">${a.anglerName}</option>`)
+        .join("");
+
+      modalSelect.innerHTML = `<option value="">— Select rival —</option>${optionsHtml}`;
+      modalSelect.value = activeRivalName || "";
+
+      modalSelect.onchange = (e) => {
+        const chosen = e.target.value;
+        STATE.compareAnglerName = chosen;
+        const mainSelect = document.getElementById("h2hRivalSelect") || document.getElementById("h2hSelect") || document.querySelector(".h2h-selector-card select");
+        if (mainSelect) mainSelect.value = chosen;
+        renderSideBySideH2H(me);
+      };
+    }
 
     function renderSideBySideH2H(me) {
       const h2hContainer = document.getElementById("h2hContainer");
@@ -5035,6 +5092,7 @@
         return;
       }
 
+      syncH2hModalDropdown(me, rivalName);
       openH2hModal();
 
       const meAvgRounded = Number(me.avgFishSize.toFixed(1));
