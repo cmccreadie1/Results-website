@@ -2550,16 +2550,29 @@
       letter-spacing: 0.03em;
     }
 
-    .h2h-modal-switcher select {
+  .h2h-modal-switcher select {
       flex: 1;
       min-width: 0;
-      padding: 0.42rem 0.6rem;
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 0.44rem 2.1rem 0.44rem 0.68rem;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #0f172a;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c86d1f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 14px 14px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .h2h-modal-switcher select:focus {
+      outline: none;
+      border-color: #c86d1f;
+      box-shadow: 0 0 0 3px rgba(200, 109, 31, 0.14);
     }
     .h2h-modal-body {
       padding: 0.85rem;
@@ -3448,7 +3461,7 @@
             <button type="button" class="h2h-modal-close-btn" id="h2hModalCloseBtn" aria-label="Close Head-to-Head">✕ Close</button>
           </div>
           <div class="h2h-modal-switcher">
-            <label for="h2hModalRivalSelect">Compare vs:</label>
+            <label for="h2hModalRivalSelect">Switch Rival:</label>
             <select id="h2hModalRivalSelect" aria-label="Change rival angler to compare"></select>
           </div>
           <div class="h2h-modal-body">
@@ -3467,7 +3480,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.71",
+      version: "v3.8.72",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
@@ -4846,15 +4859,49 @@
       } else {
         const anglerAhead = [...anglers].reverse().find(a => a.rank < me.rank);
         const targetPos = anglerAhead ? anglerAhead.rank : (me.rank - 1);
-        marginTitle = `Next Spot (${formatOrdinal(targetPos)})`;
+        marginTitle = `Target (${formatOrdinal(targetPos)})`;
         if (anglerAhead) {
           const ptsGap = me.totals.cumulativePoints - anglerAhead.totals.cumulativePoints;
           if (ptsGap > 0) {
             marginVal = `${ptsGap} ${ptsGap === 1 ? "pt" : "pts"} behind`;
-            marginSub = `To reach ${formatOrdinal(targetPos)}`;
+
+            // Find the smallest length gap needed to gain 1 zone place in D1 or D2
+            const sessionTargets = [];
+            ["d1", "d2"].forEach(dayKey => {
+              const mySess = me[dayKey];
+              if (!mySess || !mySess.zone) return;
+              const myPos = dayKey === "d1" ? me.d1ZoneStanding.pos : me.d2ZoneStanding.pos;
+              if (myPos <= 1) return;
+
+              const zonePeers = anglers
+                .filter(a => a[dayKey]?.zone === mySess.zone)
+                .sort((a, b) =>
+                  (a[dayKey].zonePoints ?? 999) - (b[dayKey].zonePoints ?? 999) ||
+                  (b[dayKey].totalLengthCm ?? 0) - (a[dayKey].totalLengthCm ?? 0) ||
+                  (b[dayKey].fishCount ?? 0) - (a[dayKey].fishCount ?? 0) ||
+                  (b[dayKey].biggestFishCm ?? 0) - (a[dayKey].biggestFishCm ?? 0)
+                );
+
+              const peerAhead = [...zonePeers].reverse().find(a => (a[dayKey].zonePoints ?? 999) < (mySess.zonePoints ?? 999));
+              if (peerAhead) {
+                const cmNeeded = Math.max(1, (peerAhead[dayKey].totalLengthCm || 0) - (mySess.totalLengthCm || 0));
+                sessionTargets.push({
+                  cmNeeded,
+                  label: `${shortZone(mySess.zone)} ${dayKey.toUpperCase()}`
+                });
+              }
+            });
+
+            if (sessionTargets.length > 0) {
+              sessionTargets.sort((a, b) => a.cmNeeded - b.cmNeeded);
+              const bestTarget = sessionTargets[0];
+              marginSub = `+${bestTarget.cmNeeded}cm in ${bestTarget.label} gains 1pt`;
+            } else {
+              marginSub = `To reach ${formatOrdinal(targetPos)}`;
+            }
           } else {
             const cmGap = Math.max(1, anglerAhead.totals.cumulativeLengthCm - me.totals.cumulativeLengthCm);
-            marginVal = `${cmGap}cm behind`;
+            marginVal = `+${cmGap}cm overtakes`;
             marginSub = `Tied pts w/ ${formatOrdinal(targetPos)}`;
           }
         }
