@@ -5060,7 +5060,7 @@
       const optionsHtml = STATE.anglers
         .filter(a => a.anglerName !== me.anglerName)
         .sort((a, b) => a.anglerName.localeCompare(b.anglerName))
-        .map(a => `<option value="${a.anglerName.replace(/"/g, """)}">${a.anglerName}</option>`)
+     .map(a => `<option value="${a.anglerName.replace(/"/g, "&quot;")}">${a.anglerName}</option>`)
         .join("");
 
       modalSelect.innerHTML = `<option value="">— Select rival —</option>${optionsHtml}`;
