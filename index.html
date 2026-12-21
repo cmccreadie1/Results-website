@@ -200,24 +200,26 @@
       flex-shrink: 0;
     }
 
-    /* Hero Prominent Points Pill on Individual Left 50% Panel */
+  /* Hero Prominent Points Pill on Individual Left 50% Panel */
     .pts-pill-badge.ind-hero-pts {
-      padding: 0.22rem 0.60rem;
+      padding: 0.24rem 0.68rem;
       font-size: 0.92rem;
       font-weight: 900;
-      background: var(--accent-orange-bg);
-      border: 1.5px solid var(--accent-orange);
-      color: var(--accent-orange-dark);
+      background: linear-gradient(135deg, #c86d1f 0%, #ea580c 100%);
+      border: 1px solid #a85513;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(200, 109, 31, 0.28);
       letter-spacing: -0.01em;
     }
 
     .pts-pill-badge.team-total-pts {
-      padding: 0.20rem 0.58rem;
+      padding: 0.22rem 0.64rem;
       font-size: 0.84rem;
       font-weight: 900;
-      background: #faece0;
-      border: 1.5px solid #f3b074;
-      color: #a85513;
+      background: linear-gradient(135deg, #c86d1f 0%, #ea580c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
     }
 
     .pts-pill-badge.member-pts {
@@ -1728,20 +1730,29 @@
 
     /* =========================================================================
        SINGLE-COLUMN INDIVIDUAL SCORECARD (OPTION A: SLATE-CHARCOAL HEADER STRIP)
-       ========================================================================= */
-    table.single-col-ind-table {
+       /* Standalone Floating Card Containers (Remove Outer White Wrapper) */
+    #view-individual .glass-card,
+    #view-teams .glass-card {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }======================================================================== */
+    
+   table.single-col-ind-table {
       table-layout: fixed;
       width: 100%;
-      border-spacing: 0 12px;
+      border-spacing: 0 14px;
     }
 
     table.single-col-ind-table thead th {
       position: sticky;
       top: 0;
       z-index: 25;
-      padding: 0.44rem 0.62rem;
-      background: #f3f4f6;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      padding: 0.46rem 0.62rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       text-align: center;
     }
 
@@ -1750,21 +1761,35 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt td.ind-single-cell {
       background: var(--group-tint-alt);
     }
 
-    /* Line 1: Deep Slate-Blue Strip with Crisp White Centered Pill */
+    /* Line 1: Dynamic Slate-Indigo to Deep Teal-Slate Header (Podium Overrides Below) */
     .ind-pill-header-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.44rem 0.56rem 0.42rem;
-      background: linear-gradient(135deg, #334155 0%, #475569 100%);
-      border-bottom: 1px solid #475569;
+      padding: 0.52rem 0.62rem 0.48rem;
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a88 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    table.single-col-ind-table tbody tr.podium-1 .ind-pill-header-wrap {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+    }
+
+    table.single-col-ind-table tbody tr.podium-2 .ind-pill-header-wrap {
+      background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    }
+
+    table.single-col-ind-table tbody tr.podium-3 .ind-pill-header-wrap {
+      background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
     }
 
     .ind-identity-pill {
@@ -1820,21 +1845,21 @@
     }
 
     /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Stacked Totals */
-    .ind-left-combined {
+   .ind-left-combined {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 0.32rem;
       padding: 0.46rem 0.42rem;
-      background: #ffffff;
-      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      background: #fffaf5;
+      border-right: 1px solid rgba(200, 109, 31, 0.14);
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt .ind-left-combined {
-      background: var(--group-tint-alt);
+      background: #fdf6ef;
     }
 
     .ind-combined-stacks-row {
@@ -1893,9 +1918,10 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      padding: 0.44rem 0.62rem;
-      background: #f3f4f6;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      padding: 0.46rem 0.62rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       text-align: center;
     }
 
@@ -1904,18 +1930,32 @@
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
     }
 
-  /* Team Card Header (Deep Slate-Blue Bar) */
-   .team-card-header-bar {
+    /* Team Card Header (Dynamic Slate-Indigo to Deep Teal-Slate Bar + Podium Overrides) */
+    .team-card-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
-      padding: 0.56rem 0.68rem;
-      background: linear-gradient(135deg, #334155 0%, #475569 100%);
-      border-bottom: 1px solid #475569;
+      padding: 0.58rem 0.72rem;
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a88 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    table.single-col-team-table tbody tr.podium-1 .team-card-header-bar {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+    }
+
+    table.single-col-team-table tbody tr.podium-2 .team-card-header-bar {
+      background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    }
+
+    table.single-col-team-table tbody tr.podium-3 .team-card-header-bar {
+      background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
     }
 
     .team-hdr-left {
@@ -3480,7 +3520,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.72",
+      version: "v3.8.73",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
