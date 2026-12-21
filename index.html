@@ -4760,16 +4760,19 @@
           ? parseNumericCm(p.d2Total)
           : ((a1 ? (a1.d2?.totalLengthCm || 0) : 0) + (isGhost ? d2FieldAvg : (a2 ? (a2.d2?.totalLengthCm || 0) : 0)));
 
+       const a1TotalCm = a1 ? ((a1.d1?.totalLengthCm || 0) + (a1.d2?.totalLengthCm || 0)) : 0;
+        const a2TotalCm = isGhost
+          ? (d1FieldAvg + d2FieldAvg)
+          : (a2 ? ((a2.d1?.totalLengthCm || 0) + (a2.d2?.totalLengthCm || 0)) : 0);
+
         const combinedCm = d1Total + d2Total;
 
         return {
           angler1Name: a1 ? a1.anglerName : name1,
-          angler1Rank: rank1,
+          angler1TotalCm: a1TotalCm,
           angler2Name: isGhost ? "Ghost Partner (Field Avg)" : (a2 ? a2.anglerName : rawName2),
-          angler2Rank: rank2,
+          angler2TotalCm: a2TotalCm,
           isGhost,
-          d1Total,
-          d2Total,
           combinedCm
         };
       }).sort((a, b) => b.combinedCm - a.combinedCm);
@@ -4778,40 +4781,36 @@
 
       bodyEl.innerHTML = `
         <div class="table-wrap">
-          <table class="card-row-table">
+          <table class="card-row-table" style="table-layout:fixed; width:100%;">
             <thead>
               <tr>
-                <th style="width:44px; text-align:center;">Pos</th>
-                <th>Angler 1 (High Rank)</th>
-                <th>Angler 2 (Low Rank / Ghost)</th>
-                <th style="text-align:center;">Day 1</th>
-                <th style="text-align:center;">Day 2</th>
-                <th style="text-align:right;">Combined</th>
-                <th style="text-align:center;">Status</th>
+                <th style="width:92px; text-align:center;">Combined</th>
+                <th>Angler 1</th>
+                <th>Angler 2</th>
               </tr>
             </thead>
             <tbody>
               ${normalizedPairs.map((pair, i) => {
                 const rank = pairCompRanks[i];
                 const podiumClass = rank <= 3 ? `podium-${rank}` : "";
-                const a2Html = pair.isGhost
-                  ? `<span class="avg-score-badge">Ghost Partner (Field Avg)</span>`
-                  : `<div class="ind-angler-name">${pair.angler2Name} <span class="mp-rank-tag">(Rank ${pair.angler2Rank})</span></div>`;
-                const statusBadgeHtml = pair.isGhost
-                  ? `<span class="mp-status-badge guard" title="Contains Ghost Partner">Roll-Down Guard</span>`
-                  : `<span class="mp-status-badge eligible">Eligible</span>`;
+                const a2NameHtml = pair.isGhost
+                  ? `<span class="avg-score-badge">Ghost Partner</span>`
+                  : `<div class="ind-angler-name">${pair.angler2Name}</div>`;
 
                 return `
                   <tr class="${podiumClass}">
-                    <td class="pos-num" style="text-align:center;">${rank}</td>
-                    <td style="white-space:normal;">
-                      <div class="ind-angler-name">${pair.angler1Name} <span class="mp-rank-tag">(Rank ${pair.angler1Rank})</span></div>
+                    <td style="text-align:center; padding-left:0.3rem; padding-right:0.3rem;">
+                      <span class="pts-pill-badge">${pair.combinedCm} cm</span>
+                      <div class="ind-team-sub" style="margin-top:3px;">${formatOrdinal(rank)}</div>
                     </td>
-                    <td style="white-space:normal;">${a2Html}</td>
-                    <td class="stat-len-txt" style="text-align:center;">${pair.d1Total} cm</td>
-                    <td class="stat-len-txt" style="text-align:center;">${pair.d2Total} cm</td>
-                    <td style="text-align:right;"><span class="pts-pill-badge">${pair.combinedCm} cm</span></td>
-                    <td style="text-align:center;">${statusBadgeHtml}</td>
+                    <td style="white-space:normal;">
+                      <div class="ind-angler-name">${pair.angler1Name}</div>
+                      <div class="ind-team-sub stat-len-txt">${pair.angler1TotalCm} cm</div>
+                    </td>
+                    <td style="white-space:normal;">
+                      ${a2NameHtml}
+                      <div class="ind-team-sub stat-len-txt">${pair.angler2TotalCm} cm</div>
+                    </td>
                   </tr>
                 `;
               }).join("")}
@@ -4819,8 +4818,6 @@
           </table>
         </div>
       `;
-    }
-
     /* ---------------------------------------------------------
        RENDER VIEW 6: MY MATCH REPORT (HIVE RADIAL TICK-MARK DIALS)
        --------------------------------------------------------- */
