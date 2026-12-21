@@ -1663,20 +1663,34 @@
       border-left: 2.5px solid #9a3412;
     }
 
-    /* Clean Points-Bracket Divider Row Between Tied Points Groups */
+    /* Clean Labelled Points-Bracket Divider Row Between Tied Points Groups */
     table.card-row-table tbody tr.pts-bracket-divider td {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      padding: 2px 2px !important;
-      height: 10px;
+      padding: 8px 4px 2px !important;
+      height: auto;
       pointer-events: none;
     }
 
     .pts-divider-line {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
       width: 100%;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pts-divider-line::before,
+    .pts-divider-line::after {
+      content: "";
+      flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.12) 14%, rgba(15, 23, 42, 0.12) 86%, transparent 100%);
+      background: rgba(15, 23, 42, 0.16);
     }
 
     /* =========================================================================
@@ -1760,14 +1774,26 @@
       text-align: center;
     }
 
-    table.single-col-ind-table tbody tr td.ind-single-cell {
+   table.single-col-ind-table tbody tr td.ind-single-cell {
       padding: 0;
       white-space: normal;
       overflow: hidden;
       background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      border: 1.5px solid #2d5a88;
       border-radius: 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    table.single-col-ind-table tbody tr.podium-1 td.ind-single-cell {
+      border-color: #d97706;
+    }
+
+    table.single-col-ind-table tbody tr.podium-2 td.ind-single-cell {
+      border-color: #64748b;
+    }
+
+    table.single-col-ind-table tbody tr.podium-3 td.ind-single-cell {
+      border-color: #c2410c;
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt td.ind-single-cell {
@@ -1934,15 +1960,7 @@
       text-align: center;
     }
 
-    table.single-col-team-table tbody tr td.team-single-cell {
-      padding: 0;
-      white-space: normal;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
-    }
+   table.single-col-team-table tbody tr td.team-single-cell {
 
     /* Team Card Header (Dynamic Slate-Indigo to Deep Teal-Slate Bar + Podium Overrides) */
     .team-card-header-bar {
@@ -4380,11 +4398,12 @@
 
       STATE.anglers.forEach((a, idx) => {
         const pts = a.totals.cumulativePoints;
-        if (idx > 0 && pts !== lastPts) {
-          ptsGroupIndex++;
+        if (idx === 0 || pts !== lastPts) {
+          if (idx > 0) ptsGroupIndex++;
+          const ptsLabel = pts === 1 ? "1 Point" : `${pts} Points`;
           rowsHtml.push(`
             <tr class="pts-bracket-divider" aria-hidden="true">
-              <td><div class="pts-divider-line"></div></td>
+              <td><div class="pts-divider-line"><span>${ptsLabel}</span></div></td>
             </tr>
           `);
         }
