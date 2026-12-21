@@ -2171,59 +2171,73 @@
    /* Zone Jump-to Bar */
     .zone-jump-bar {
       grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 0.45rem;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
       background: #ffffff;
       border: 1px solid var(--border-glass);
       border-radius: 16px;
-      padding: 0.45rem;
+      padding: 0.62rem 0.58rem 0.66rem;
       box-shadow: var(--shadow-card);
+    }
+
+    .zone-jump-label {
+      font-size: 0.70rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .zone-jump-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.48rem;
     }
 
     .zone-jump-pill {
       appearance: none;
-      border: 1.5px solid transparent;
-      border-radius: 999px;
-      padding: 0.44rem 0.25rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.56rem 0.28rem;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.80rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
+      color: #ffffff;
       cursor: pointer;
       text-align: center;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.18), 0 4px 10px rgba(15, 23, 42, 0.10);
+      transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    }
+
+    .zone-jump-pill:hover {
+      filter: brightness(1.06);
     }
 
     .zone-jump-pill:active {
-      transform: scale(0.95);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18), 0 2px 4px rgba(15, 23, 42, 0.10);
     }
 
     .zone-jump-pill.Red {
-      background: var(--zone-red-bg);
-      color: var(--zone-red);
-      border-color: var(--zone-red-border);
+      background: #dc2626;
     }
 
     .zone-jump-pill.Yellow {
-      background: var(--zone-yellow-bg);
-      color: var(--zone-yellow);
-      border-color: var(--zone-yellow-border);
+      background: #ca8a04;
     }
 
     .zone-jump-pill.Green {
-      background: var(--zone-green-bg);
-      color: var(--zone-green);
-      border-color: var(--zone-green-border);
+      background: #16a34a;
     }
 
     .zone-jump-pill.Blue {
-      background: var(--zone-blue-bg);
-      color: var(--zone-blue);
-      border-color: var(--zone-blue-border);
+      background: #2563eb;
     }
-
     /* Zone Winners Grid */
     .zone-winners-grid {
       display: grid;
@@ -4656,13 +4670,16 @@
       const gridEl = document.getElementById(gridElementId);
       if (!gridEl) return;
 
-      const jumpBarHtml = `
+     const jumpBarHtml = `
         <nav class="zone-jump-bar" aria-label="Jump to zone">
-          ${MATCH_CONFIG.zones.map(zoneName => {
-            const zShort = shortZone(zoneName);
-            const targetId = `${gridElementId}-${zShort}`;
-            return `<button type="button" class="zone-jump-pill ${zShort}" onclick="document.getElementById('${targetId}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })">${zShort}</button>`;
-          }).join("")}
+          <div class="zone-jump-label">Jump to zone:</div>
+          <div class="zone-jump-buttons">
+            ${MATCH_CONFIG.zones.map(zoneName => {
+              const zShort = shortZone(zoneName);
+              const targetId = `${gridElementId}-${zShort}`;
+              return `<button type="button" class="zone-jump-pill ${zShort}" onclick="document.getElementById('${targetId}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })">${zShort}</button>`;
+            }).join("")}
+          </div>
         </nav>
       `;
 
