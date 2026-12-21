@@ -1742,6 +1742,8 @@
    table.single-col-ind-table {
       table-layout: fixed;
       width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       border-spacing: 0 14px;
     }
 
@@ -1836,12 +1838,14 @@
       text-transform: uppercase;
     }
 
-    /* Lines 2 & 3 Combined: 50% / 50% Horizontal Split */
+   /* Lines 2 & 3 Combined: 50% / 50% Horizontal Split */
     .ind-split-50-body {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: stretch;
       width: 100%;
+      box-sizing: border-box;
+    }
     }
 
     /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Stacked Totals */
@@ -1851,11 +1855,13 @@
       align-items: center;
       justify-content: center;
       gap: 0.32rem;
-      padding: 0.46rem 0.42rem;
+      padding: 0.46rem 0.36rem;
       background: #fffaf5;
       border-right: 1px solid rgba(200, 109, 31, 0.14);
       text-align: center;
       font-variant-numeric: tabular-nums;
+      min-width: 0;
+      box-sizing: border-box;
     }
 
     table.single-col-ind-table tbody tr.pts-group-alt .ind-left-combined {
@@ -1908,9 +1914,11 @@
        SINGLE-COLUMN FULL-WIDTH TEAM SCORECARDS (OPTION A: SLATE-CHARCOAL HEADER
        + ALTERNATING WHITE / COOL-SLATE ZEBRA MEMBER ROWS)
        ========================================================================= */
-    table.single-col-team-table {
+   table.single-col-team-table {
       table-layout: fixed;
       width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       border-spacing: 0 14px;
     }
 
@@ -3032,8 +3040,12 @@
       }
 
       .ind-session-mini-row {
-        padding: 0.28rem 0.22rem;
-        gap: 0.24rem;
+        padding: 0.28rem 0.18rem;
+        gap: 0.20rem;
+      }
+
+      .ind-session-stacks-group {
+        gap: 0.22rem;
       }
 
       .ind-session-stacks-group {
@@ -3520,7 +3532,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.73",
+      version: "v3.8.74",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
