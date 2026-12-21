@@ -102,7 +102,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-   * {
+  * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1961,6 +1961,26 @@
     }
 
    table.single-col-team-table tbody tr td.team-single-cell {
+      padding: 0;
+      white-space: normal;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #2d5a88;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    table.single-col-team-table tbody tr.podium-1 td.team-single-cell {
+      border-color: #d97706;
+    }
+
+    table.single-col-team-table tbody tr.podium-2 td.team-single-cell {
+      border-color: #64748b;
+    }
+
+    table.single-col-team-table tbody tr.podium-3 td.team-single-cell {
+      border-color: #c2410c;
+    }
 
     /* Team Card Header (Dynamic Slate-Indigo to Deep Teal-Slate Bar + Podium Overrides) */
     .team-card-header-bar {
@@ -3547,7 +3567,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.75",
+      version: "v3.8.76",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
