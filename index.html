@@ -2168,11 +2168,71 @@
       border: 1px solid var(--accent-orange-border);
     }
 
+   /* Zone Jump-to Bar */
+    .zone-jump-bar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.15rem;
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 0.45rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .zone-jump-pill {
+      appearance: none;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 0.44rem 0.25rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .zone-jump-pill:active {
+      transform: scale(0.95);
+    }
+
+    .zone-jump-pill.Red {
+      background: var(--zone-red-bg);
+      color: var(--zone-red);
+      border-color: var(--zone-red-border);
+    }
+
+    .zone-jump-pill.Yellow {
+      background: var(--zone-yellow-bg);
+      color: var(--zone-yellow);
+      border-color: var(--zone-yellow-border);
+    }
+
+    .zone-jump-pill.Green {
+      background: var(--zone-green-bg);
+      color: var(--zone-green);
+      border-color: var(--zone-green-border);
+    }
+
+    .zone-jump-pill.Blue {
+      background: var(--zone-blue-bg);
+      color: var(--zone-blue);
+      border-color: var(--zone-blue-border);
+    }
+
     /* Zone Winners Grid */
     .zone-winners-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.85rem;
+    }
+
+    .zone-winner-panel {
+      scroll-margin-top: 14px;
     }
 
     .zw-panel-header {
@@ -4596,7 +4656,17 @@
       const gridEl = document.getElementById(gridElementId);
       if (!gridEl) return;
 
-      gridEl.innerHTML = MATCH_CONFIG.zones.map(zoneName => {
+      const jumpBarHtml = `
+        <nav class="zone-jump-bar" aria-label="Jump to zone">
+          ${MATCH_CONFIG.zones.map(zoneName => {
+            const zShort = shortZone(zoneName);
+            const targetId = `${gridElementId}-${zShort}`;
+            return `<button type="button" class="zone-jump-pill ${zShort}" onclick="document.getElementById('${targetId}')?.scrollIntoView({ behavior: 'smooth', block: 'start' })">${zShort}</button>`;
+          }).join("")}
+        </nav>
+      `;
+
+      gridEl.innerHTML = jumpBarHtml + MATCH_CONFIG.zones.map(zoneName => {
         const zShort = shortZone(zoneName);
         const zoneAnglers = STATE.anglers
           .filter(a => a[dayKey]?.zone === zoneName)
@@ -4633,8 +4703,8 @@
           `;
         }).join("");
 
-        return `
-          <div class="zone-winner-panel" data-zone="${zoneName}">
+       return `
+          <div class="zone-winner-panel" id="${gridElementId}-${zShort}" data-zone="${zoneName}">
             <div class="zw-panel-header">
               <div class="zw-zone-title">${zoneName}</div>
               <span class="zone-chip ${zShort}">${zShort}</span>
