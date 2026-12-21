@@ -102,7 +102,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    * {
+   * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1728,16 +1728,18 @@
       color: #cbd5e1;
     }
 
-    /* =========================================================================
+   /* =========================================================================
        SINGLE-COLUMN INDIVIDUAL SCORECARD (OPTION A: SLATE-CHARCOAL HEADER STRIP)
-       /* Standalone Floating Card Containers (Remove Outer White Wrapper) */
+       ========================================================================= */
+
+    /* Standalone Floating Card Containers (Remove Outer White Wrapper) */
     #view-individual .glass-card,
     #view-teams .glass-card {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
       padding: 0 !important;
-    }======================================================================== */
+    }
     
    table.single-col-ind-table {
       table-layout: fixed;
@@ -1838,14 +1840,13 @@
       text-transform: uppercase;
     }
 
-   /* Lines 2 & 3 Combined: 50% / 50% Horizontal Split */
+  /* Lines 2 & 3 Combined: 50% / 50% Horizontal Split */
     .ind-split-50-body {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: stretch;
       width: 100%;
       box-sizing: border-box;
-    }
     }
 
     /* Left 50%: Spans Full Height of Lines 2 & 3 — Prominent Combined Points + Stacked Totals */
@@ -3048,10 +3049,6 @@
         gap: 0.22rem;
       }
 
-      .ind-session-stacks-group {
-        gap: 0.28rem;
-      }
-
       /* Single-Column Team Scorecards Mobile Proportions */
       table.single-col-team-table {
         border-spacing: 0 13px;
@@ -3532,7 +3529,7 @@
 
   <script>
     const MATCH_CONFIG = {
-      version: "v3.8.74",
+      version: "v3.8.75",
       title: "SPRA Scottish Shore Championship 2027",
       venue: "Arbroath & Elliot Beach",
       zones: ["Red Zone", "Yellow Zone", "Green Zone", "Blue Zone"],
