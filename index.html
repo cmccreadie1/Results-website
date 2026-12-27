@@ -3297,6 +3297,27 @@
         max-height: calc(100vh - 90px);
       }
     }
+    /* Clean up Team Results: hide redundant header & horizontal separators */
+    #view-teams table thead,
+    .team-table thead,
+    .team-results-table thead {
+      display: none !important;
+    }
+
+    #view-teams table tr,
+    #view-teams table td,
+    .team-table tr,
+    .team-table td,
+    .team-results-table tr,
+    .team-results-table td {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    #view-teams hr,
+    .team-results-divider {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
