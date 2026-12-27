@@ -3297,25 +3297,32 @@
         max-height: calc(100vh - 90px);
       }
     }
-    /* Clean up Team Results: hide redundant header & horizontal separators */
-    #view-teams table thead,
-    .team-table thead,
-    .team-results-table thead {
+    /* Clean up Team Results: hide header & horizontal dividers, add floating card borders */
+    table.single-col-team-table thead {
       display: none !important;
     }
 
-    #view-teams table tr,
-    #view-teams table td,
-    .team-table tr,
-    .team-table td,
-    .team-results-table tr,
-    .team-results-table td {
-      border-top: none !important;
-      border-bottom: none !important;
+    table.single-col-team-table {
+      border-collapse: separate !important;
+      border-spacing: 0 12px !important;
     }
 
-    #view-teams hr,
-    .team-results-divider {
+    table.single-col-team-table tbody tr td {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1.5px solid rgba(15, 23, 42, 0.22) !important;
+      border-left: 4px solid #475569 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10), 0 2px 5px rgba(15, 23, 42, 0.05) !important;
+      overflow: hidden !important;
+    }
+
+    /* Hide any horizontal divider lines between team cards */
+    #view-teams .pts-divider-row,
+    #view-teams .pts-divider-line,
+    #view-teams tr.divider-row,
+    #view-teams hr {
       display: none !important;
     }
   </style>
